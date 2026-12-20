@@ -11,12 +11,17 @@
 		"node": ">=26.0.0"
 	},
 	"scripts": {
-		"test": "pixl-unit lib/test.js",
+		"test": "node scripts/unit.js",
 		"postinstall": "if [ \"$(id -u)\" = 0 ]; then pixl-boot install; fi",
 		"preuninstall": "pixl-boot uninstall",
 		"boot": "pixl-boot install",
 		"unboot": "pixl-boot uninstall",
-		"changelog": "node bin/changelog.js"
+		"changelog": "node bin/changelog.js",
+		"typecheck": "tsc --noEmit && tsc -p tsconfig.browser.json --noEmit",
+		"build": "node scripts/build.js",
+		"pretest:e2e": "npm run build",
+		"test:e2e": "playwright test",
+		"verify": "npm run typecheck && npm test && npm run test:e2e"
 	},
 	"repository": {
 		"type": "git",
@@ -70,6 +75,10 @@
 		"zxcvbn": "3.5.0"
 	},
 	"devDependencies": {
-		"pixl-unit": "^2.0.1"
+		"@playwright/test": "^1.63.0",
+		"@types/jquery": "^4.0.1",
+		"@types/node": "^26.6.11",
+		"pixl-unit": "^2.0.1",
+		"typescript": "^5.9.3"
 	}
 }

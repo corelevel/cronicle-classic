@@ -23,7 +23,8 @@ var StandaloneStorage = require('pixl-server-storage/standalone');
 process.chdir( Path.dirname( __dirname ) );
 
 // load app's config file
-var config = require('../conf/config.json');
+/** @type {CronicleConfig} */
+var config = require(Path.resolve(__dirname, '../conf/config.json'));
 
 // CLI arg aliases
 args.dry = args.dry || args.dryrun || args.dry_run || false;
@@ -58,7 +59,7 @@ var StorageDoctor = {
 		// check pid file
 		if (config.pid_file) try {
 			var pid = fs.readFileSync( config.pid_file, 'utf8' );
-			if (pid && process.kill(pid, 0)) this.fatal("Please shut down Cronicle before repairing storage.");
+			if (pid && process.kill(Number(pid), 0)) this.fatal("Please shut down Cronicle before repairing storage.");
 		}
 		catch (e) {;}
 		

@@ -79,7 +79,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		
 		setTimeout( function() {
 			$('#fe_home_keywords').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().set_search_filters();
 				}
@@ -290,6 +290,7 @@ Class.subclass( Page.Base, "Page.Home", {
 					group.multiplex = 1;
 				}
 				
+				/** @type {TableRow} */
 				var tds = [
 					'<div class="td_big" style="white-space:nowrap;"><a href="#Schedule?sub=edit_event&id='+item.id+'">' + self.getNiceEvent('<b>' + item.title + '</b>', col_width) + '</a></div>',
 					self.getNiceCategory( cat, col_width ),
@@ -344,6 +345,7 @@ Class.subclass( Page.Base, "Page.Home", {
 			var cat = job.category ? find_object( app.categories || [], { id: job.category } ) : { title: 'n/a' };
 			// var group = item.target ? find_object( app.server_groups || [], { id: item.target } ) : null;
 			var plugin = job.plugin ? find_object( app.plugins || [], { id: job.plugin } ) : { title: 'n/a' };
+			/** @type {TableRow} */
 			var tds = null;
 			
 			if (job.pending && job.log_file) {
@@ -444,6 +446,7 @@ Class.subclass( Page.Base, "Page.Home", {
 				'<span class="link" onMouseUp="$P().flush_event_queue('+idx+')"><b>Flush Queue</b></span>'
 			];
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big" style="white-space:nowrap;"><a href="#Schedule?sub=edit_event&id='+item.id+'">' + self.getNiceEvent('<b>' + item.title + '</b>', col_width) + '</a></div>',
 				self.getNiceCategory( cat, col_width ),

@@ -77,10 +77,10 @@ stream.on('json', function(job) {
 		fs.unlink( script_file, function(err) {;} );
 	} );
 	
-	child.on('exit', function (code, signal) {
+	child.on('exit', function (exitCode, signal) {
 		// child exited
 		if (kill_timer) clearTimeout(kill_timer);
-		code = (code || signal || 0);
+		var code = exitCode || signal || 0;
 		
 		var data = {
 			complete: 1,

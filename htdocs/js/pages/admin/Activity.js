@@ -231,6 +231,7 @@ Class.add( Page.Admin, {
 				
 			} // action
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div style="white-space:nowrap;">' + get_nice_date_time( item.epoch || 0, false, true ) + '</div>',
 				'<div class="td_big" style="white-space:nowrap; font-size:12px; font-weight:normal;">' + item_type + '</div>',

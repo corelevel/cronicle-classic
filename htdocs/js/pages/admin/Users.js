@@ -76,7 +76,7 @@ Class.add( Page.Admin, {
 		
 		setTimeout( function() {
 			$('#fe_ul_search').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().do_user_search( $('#fe_ul_search').val() );
 				}
@@ -302,7 +302,7 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 		
 		setTimeout( function() {
-			$('#fe_eu_username').attr('disabled', true);
+			$('#fe_eu_username').prop('disabled', true);
 			
 			if (app.config.external_users) {
 				app.showMessage('warning', "Users are managed by an external system, so making changes here may have little effect.");
@@ -430,7 +430,7 @@ Class.add( Page.Admin, {
 		}
 		
 		// user can be limited to certain categories
-		var priv = { id: "cat_limit", title: "Limit to Categories" };
+		priv = { id: "cat_limit", title: "Limit to Categories" };
 		var has_priv = !!user.privileges[ priv.id ];
 		var priv_visible = !user_is_admin;
 		
@@ -450,7 +450,7 @@ Class.add( Page.Admin, {
 		
 		for (var idx = 0, len = categories.length; idx < len; idx++) {
 			var cat = categories[idx];
-			var priv = { id: 'cat_' + cat.id, title: cat.title };
+			let priv = { id: 'cat_' + cat.id, title: cat.title };
 			var has_priv = !!user.privileges[ priv.id ];
 			var priv_visible = !!user.privileges.cat_limit;
 			
@@ -464,7 +464,7 @@ Class.add( Page.Admin, {
 		priv_html += '</div>';
 		
 		// user can be limited to certain server groups
-		var priv = { id: "grp_limit", title: "Limit to Server Groups" };
+		priv = { id: "grp_limit", title: "Limit to Server Groups" };
 		var has_priv = !!user.privileges[ priv.id ];
 		var priv_visible = !user_is_admin;
 		
@@ -484,7 +484,7 @@ Class.add( Page.Admin, {
 		
 		for (var idx = 0, len = groups.length; idx < len; idx++) {
 			var group = groups[idx];
-			var priv = { id: 'grp_' + group.id, title: group.title };
+			let priv = { id: 'grp_' + group.id, title: group.title };
 			var has_priv = !!user.privileges[ priv.id ];
 			var priv_visible = !!user.privileges.grp_limit;
 			
@@ -551,7 +551,7 @@ Class.add( Page.Admin, {
 				var num_cat_privs = 0;
 				for (var idx = 0, len = app.categories.length; idx < len; idx++) {
 					var cat = app.categories[idx];
-					var priv = { id: 'cat_' + cat.id };
+					let priv = { id: 'cat_' + cat.id };
 					if ($('#fe_eu_priv_'+priv.id).is(':checked')) {
 						user.privileges[ priv.id ] = 1;
 						num_cat_privs++;
@@ -568,7 +568,7 @@ Class.add( Page.Admin, {
 				var num_grp_privs = 0;
 				for (var idx = 0, len = app.server_groups.length; idx < len; idx++) {
 					var grp = app.server_groups[idx];
-					var priv = { id: 'grp_' + grp.id };
+					let priv = { id: 'grp_' + grp.id };
 					if ($('#fe_eu_priv_'+priv.id).is(':checked')) {
 						user.privileges[ priv.id ] = 1;
 						num_grp_privs++;

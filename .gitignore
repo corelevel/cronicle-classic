@@ -12,3 +12,8 @@
 /htdocs/index.html
 /htdocs/js/common
 /htdocs/js/external/
+
+/dist/
+/.cronicle-build-*/
+/test-results/
+/playwright-report/

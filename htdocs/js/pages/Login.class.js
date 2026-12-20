@@ -68,7 +68,7 @@ Class.subclass( Page.Base, "Page.Login", {
 			$( app.getPref('username') ? '#fe_login_password' : '#fe_login_username' ).focus();
 			
 			 $('#fe_login_username, #fe_login_password').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().doLogin();
 				}
@@ -288,7 +288,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		
 		setTimeout( function() { 
 			$('#fe_pr_username, #fe_pr_email').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().doSendEmail();
 				}
@@ -360,7 +360,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		setTimeout( function() {
 			$( '#fe_reset_password' ).focus();
 			$('#fe_reset_password').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().doResetPassword();
 				}

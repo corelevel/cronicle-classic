@@ -231,6 +231,7 @@ var bundleCompress = exports.bundleCompress = function bundleCompress( args, cal
 		
 		files_raw.replace( /\b(src|href)\=[\"\']([^\"\']+)[\"\']/ig, function(m_all, m_g1, m_g2) {
 			files.push( path.join(html_dir, m_g2) );
+			return m_all;
 		} );
 		
 		if (files.length) {

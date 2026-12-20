@@ -64,6 +64,7 @@ async.eachSeries( steps, function(step, callback) {
 function(err) {
 	// done with iteration, check for error
 	if (err) {
+		process.exitCode = 1;
 		console.error("\nBuild Error: " + err + "\n");
 	}
 	else {

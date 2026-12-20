@@ -49,6 +49,7 @@ Class.add( Page.Admin, {
 			var cat_events = find_objects( app.schedule, { category: cat.id } );
 			var num_events = cat_events.length;
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big"><span class="link" onMouseUp="$P().edit_category('+idx+')">' + self.getNiceCategory(cat, col_width) + '</span></div>',
 				'<div class="ellip" style="max-width:'+col_width+'px;">' + encode_entities(cat.description || '(No description)') + '</div>',

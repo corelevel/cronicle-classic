@@ -5,7 +5,7 @@
 // Worker thread for the Home tab
 // Processes schedule to predict upcoming jobs
 
-var window = {};
+Object.assign(self, { window: {} });
 
 importScripts(
 	'external/moment.min.js',

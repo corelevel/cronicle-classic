@@ -116,7 +116,7 @@ if (is_preinstalled) {
 	var pid_file = log_dir + '/cronicled.pid';
 	try {
 		var pid = fs.readFileSync(pid_file, { encoding: 'utf8' });
-		is_running = process.kill( pid, 0 );
+		is_running = process.kill( Number(pid), 0 );
 	}
 	catch (err) {;}
 }

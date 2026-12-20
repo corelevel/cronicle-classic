@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 → 1.1.0 (expanded verification requirements)
+Version change: 1.1.0 → 1.2.0 (expanded distribution and browser verification)
 Modified principles: none. Added or removed sections: none.
-Modified section: Verification now adopts the testing guide's verification gates and evidence rules.
-Transition: package.json lacks typecheck and build scripts, and no Playwright suite was found.
-Code changes need working scripts and affected browser workflows need Playwright coverage.
+Modified section: Verification now requires private build and test installations, validation
+of packaged asset links with locked production dependencies, and three-engine browser checks.
+Deferred items: none.
 -->
 
 # Cronicle Classic Constitution
@@ -57,9 +57,17 @@ For authorization fixes, that test MUST verify both rejection and the absence of
 side effect.
 
 For code changes, contributors MUST run `npm run typecheck`, `npm test`, and `npm run build`.
-They MUST run `npm test` in an isolated installation with the service stopped. For affected
-browser workflows, contributors MUST also run the applicable Playwright checks using isolated
-storage.
+The distribution builder writes secrets and changes asset links. Unit tests remove their data
+directories. Contributors MUST run the builder and unit tests in separate private installations
+and MUST keep the service stopped in the unit-test installation.
+
+Before publishing a distribution, contributors MUST install its locked production dependencies
+in a clean copy and verify that its relative asset links resolve within that installation.
+Only a distribution that passes validation MAY be published.
+
+Playwright checks for packaging and affected browser workflows MUST run against disposable
+copies of the built distribution in Chromium, Firefox, and WebKit. Each engine MUST use its own
+copy with isolated storage so the checks exercise the packaged assets and workflows together.
 
 The review MUST record check results and explain any failures or checks that could not run.
 Contributors MUST identify mocked outcomes and report any explicitly authorized live verification
@@ -88,4 +96,4 @@ the original ratification date. Use a major version for removing or incompatibly
 rule, a minor version for adding a principle or materially expanding requirements, and a patch
 version for clarifications that leave obligations unchanged.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
+**Version**: 1.2.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20

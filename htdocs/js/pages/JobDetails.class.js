@@ -351,7 +351,8 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 						var col = row[idy];
 						html += '<td>';
 						if (typeof(col) != 'undefined') {
-							if (filters[idy] && window[filters[idy]]) html += encode_entities( window[filters[idy]](col) );
+							const formatter = filters[idy] && window[String(filters[idy])];
+							if (typeof formatter == "function") html += encode_entities( formatter.call(window, col) );
 							else if ((typeof(col) == 'string') && col.match(/^filter\:(\w+)\((.+)\)$/)) {
 								var filter = RegExp.$1;
 								var value = RegExp.$2;
@@ -465,9 +466,9 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		
 		var perf_keys = hash_keys_to_array(perf).sort();
 		
-		for (var idx = 0, len = perf_keys.length; idx < len; idx++) {
-			var key = perf_keys[idx];
-			var value = perf[key];
+		for (let idx = 0, len = perf_keys.length; idx < len; idx++) {
+			const key = perf_keys[idx];
+			let value = perf[key];
 			
 			p_data.push( short_float(value) );
 			p_colors.push( 'rgb(' + colors[color_idx] + ')' );
@@ -476,7 +477,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 			color_idx = (color_idx + 1) % colors.length;
 		}
 		
-		var ctx = $("#c_arch_perf").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_arch_perf").get(0)).getContext("2d");
 		
 		var perf_chart = new Chart(ctx, {
 			type: 'pie',
@@ -509,7 +510,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		
 		var legend_html = '';
 		legend_html += '<div class="pie-legend-container">';
-		for (var idx = 0, len = perf_keys.length; idx < len; idx++) {
+		for (let idx = 0, len = perf_keys.length; idx < len; idx++) {
 			legend_html += '<div class="pie-legend-item" style="background-color:' + p_colors[idx] + '">' + encode_entities(p_labels[idx]) + '</div>';
 		}
 		legend_html += '</div>';
@@ -528,7 +529,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 		
 		var jcm = 100;
-		var ctx = $("#c_arch_cpu").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_arch_cpu").get(0)).getContext("2d");
 		
 		var cpu_chart = new Chart(ctx, {
 			type: 'doughnut',
@@ -594,7 +595,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 		
 		var jmm = config.job_memory_max || 1073741824;
-		var ctx = $("#c_arch_mem").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_arch_mem").get(0)).getContext("2d");
 		
 		var mem_chart = new Chart(ctx, {
 			type: 'doughnut',
@@ -918,10 +919,10 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		
 		// live progress pie
 		if (!job.progress) job.progress = 0;
-		var progress = Math.min(1, Math.max(0, job.progress));
+		progress = Math.min(1, Math.max(0, job.progress));
 		var prog_pct = short_float( progress * 100 );
 		
-		var ctx = $("#c_live_progress").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_live_progress").get(0)).getContext("2d");
 		var progress_chart = new Chart(ctx, {
 			type: 'doughnut',
 			data: {
@@ -969,7 +970,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 			cpu_avg = short_float( job.cpu.total / job.cpu.count );
 		}
 		var jcm = 100;
-		var ctx = $("#c_live_cpu").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_live_cpu").get(0)).getContext("2d");
 		var cpu_chart = new Chart(ctx, {
 			type: 'doughnut',
 			data: {
@@ -1018,7 +1019,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 			mem_avg = short_float( job.mem.total / job.mem.count );
 		}
 		var jmm = config.job_memory_max || 1073741824;
-		var ctx = $("#c_live_mem").get(0).getContext("2d");
+		var ctx = /** @type {HTMLCanvasElement} */ ($("#c_live_mem").get(0)).getContext("2d");
 		var mem_chart = new Chart(ctx, {
 			type: 'doughnut',
 			data: {
@@ -1179,7 +1180,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		
 		// progress pie
 		if (!job.progress) job.progress = 0;
-		var progress = Math.min(1, Math.max(0, job.progress));
+		progress = Math.min(1, Math.max(0, job.progress));
 		var prog_pct = short_float( progress * 100 );
 		
 		if (prog_pct != this.charts.progress.__cronicle_prog_pct) {

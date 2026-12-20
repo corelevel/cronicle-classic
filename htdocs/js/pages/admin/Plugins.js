@@ -59,6 +59,7 @@ Class.add( Page.Admin, {
 			var plugin_events = find_objects( app.schedule, { plugin: plugin.id } );
 			var num_events = plugin_events.length;
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big"><a href="#Admin?sub=edit_plugin&id='+plugin.id+'">' + self.getNicePlugin(plugin, col_width) + '</a></div>',
 				self.getNiceUsername(plugin, true, col_width),
@@ -529,7 +530,7 @@ Class.add( Page.Admin, {
 				else {
 					// add new, check for unique id
 					if (find_object(self.plugin.params, { id: param.id })) {
-						return add.badField('fe_epp_id', "That parameter ID is already taken.  Please enter a unique value.");
+						return app.badField('fe_epp_id', "That parameter ID is already taken.  Please enter a unique value.");
 					}
 					
 					self.plugin.params.push( param );

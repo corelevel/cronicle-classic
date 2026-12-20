@@ -48,10 +48,8 @@ stream.on('json', function(job) {
 	var duration = 0;
 	
 	if (job.params.duration.toString().match(/^(\d+)\-(\d+)$/)) {
-		var low = RegExp.$1;
-		var high = RegExp.$2;
-		low = parseInt(low);
-		high = parseInt(high);
+		var low = parseInt(RegExp.$1);
+		var high = parseInt(RegExp.$2);
 		duration = Math.round( low + (Math.random() * (high - low)) );
 		logger.debug(9, "Chosen random duration: " + duration + " seconds");
 	}

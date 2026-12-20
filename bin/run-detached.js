@@ -38,6 +38,7 @@ if (child_cmd.match(/\s+(.+)$/)) {
 child_opts.stdio = ['pipe', 'pipe', fs.openSync(job.log_file, 'a')];
 var child = cp.spawn( child_cmd, child_args, child_opts );
 
+/** @type {Record<string, any>} */
 var updates = { detached_pid: child.pid };
 var kill_timer = null;
 var update_timer = null;
@@ -78,12 +79,12 @@ child.on('error', function (err) {
 	fs.renameSync( queue_file + '.tmp', queue_file );
 } );
 
-child.on('exit', function (code, signal) {
+child.on('exit', function (exitCode, signal) {
 	// child exited
 	if (kill_timer) clearTimeout(kill_timer);
 	if (update_timer) clearTimeout(update_timer);
 	
-	code = (code || signal || 0);
+	var code = exitCode || signal || 0;
 	if (code && !updates.code) {
 		updates.code = code;
 		updates.description = "Plugin exited with code: " + code;

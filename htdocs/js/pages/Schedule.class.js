@@ -55,6 +55,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} );
 		
 		// render table
+		/** @type {TableColumns} */
 		var cols = [
 			config.hide_schedule_checkboxes ? '&nbsp;' : '<i class="fa fa-check-square-o"></i>', 
 			'Event Name', 
@@ -178,6 +179,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			var toggle_html = '<input type="checkbox" style="cursor:pointer" onChange="$P().change_event_enabled('+idx+')" '+(item.enabled ? 'checked="checked"' : '')+'/>';
 			if (config.hide_schedule_checkboxes) toggle_html = '&nbsp;';
 			
+			/** @type {TableRow} */
 			var tds = [
 				toggle_html, 
 				'<div class="td_big"><span class="link" onMouseUp="$P().edit_event('+idx+')">' + self.getNiceEvent(item, col_width) + '</span></div>',
@@ -231,7 +233,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		
 		setTimeout( function() {
 			$('#fe_sch_keywords').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().set_search_filters();
 				}

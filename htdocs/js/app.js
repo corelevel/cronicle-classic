@@ -89,7 +89,7 @@ app.extend({
 		}
 		
 		// pop version into footer
-		$('#d_footer_version').html( "Version " + this.version || 0 );
+		$('#d_footer_version').html( "Version " + (this.version || 0) );
 		
 		// some css classing for browser-specific adjustments
 		var ua = navigator.userAgent;
@@ -752,7 +752,7 @@ function get_pretty_int_list(arr, ranges) {
 		}
 		if (group.length) groups.push(group);
 		arr = [];
-		for (var idx = 0, len = groups.length; idx < len; idx++) {
+		for (let idx = 0, len = groups.length; idx < len; idx++) {
 			var group = groups[idx];
 			if (group.length == 1) arr.push( group[0] );
 			else if (group.length == 2) {
@@ -969,21 +969,21 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 			// simple range, e.g. 25-30
 			var start = parseInt( RegExp.$1 );
 			var end = parseInt( RegExp.$2 );
-			for (var idy = start; idy <= end; idy++) { values[idy] = 1; }
+			for (let idy = start; idy <= end; idy++) { values[idy] = 1; }
 		}
 		else if (bit.match(/^\*\/(\d+)$/)) {
 			// simple step interval, e.g. */5
 			var step = parseInt( RegExp.$1 );
-			var start = min;
-			var end = max;
-			for (var idy = start; idy <= end; idy += step) { values[idy] = 1; }
+			let start = min;
+			let end = max;
+			for (let idy = start; idy <= end; idy += step) { values[idy] = 1; }
 		}
 		else if (bit.match(/^(\d+)\-(\d+)\/(\d+)$/)) {
 			// range step inverval, e.g. 1-31/5
 			var start = parseInt( RegExp.$1 );
 			var end = parseInt( RegExp.$2 );
 			var step = parseInt( RegExp.$3 );
-			for (var idy = start; idy <= end; idy += step) { values[idy] = 1; }
+			for (let idy = start; idy <= end; idy += step) { values[idy] = 1; }
 		}
 		else {
 			throw new Error("Invalid crontab format: " + bit + " (" + raw + ")");
@@ -993,8 +993,8 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	// min max
 	var to_add = {};
 	var to_del = {};
-	for (var value in values) {
-		value = parseInt( value );
+	for (const key in values) {
+		let value = parseInt( key );
 		if (value < min) {
 			to_del[value] = 1;
 			to_add[min] = 1;
@@ -1012,7 +1012,7 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	
 	// convert to sorted array
 	var list = hash_keys_to_array(values);
-	for (var idx = 0, len = list.length; idx < len; idx++) {
+	for (let idx = 0, len = list.length; idx < len; idx++) {
 		list[idx] = parseInt( list[idx] );
 	}
 	list = list.sort( function(a, b) { return a - b; } );

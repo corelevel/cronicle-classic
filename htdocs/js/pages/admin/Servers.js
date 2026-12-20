@@ -58,6 +58,7 @@ Class.add( Page.Admin, {
 			
 			// render nearby servers differently
 			if (server.nearby) {
+				/** @type {TableRow} */
 				var tds = [
 					'<div class="td_big" style="font-weight:normal"><div class="ellip" style="max-width:'+col_width+'px;"><i class="fa fa-eye">&nbsp;</i>' + server.hostname.replace(/\.[\w\-]+\.\w+$/, '') + '</div></div>',
 					(server.ip || 'n/a').replace(/^\:\:ffff\:(\d+\.\d+\.\d+\.\d+)$/, '$1'),
@@ -79,7 +80,7 @@ Class.add( Page.Admin, {
 			
 			var group_names = [];
 			var eligible = false;
-			for (var idx = 0, len = app.server_groups.length; idx < len; idx++) {
+			for (let idx = 0, len = app.server_groups.length; idx < len; idx++) {
 				var group = app.server_groups[idx];
 				var regexp = new RegExp( group.regexp, "i" );
 				if (server.hostname.match(regexp)) {
@@ -101,6 +102,7 @@ Class.add( Page.Admin, {
 				if (job.mem && job.mem.current) mem += job.mem.current;
 			}
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big">' + self.getNiceGroup(null, server.hostname, col_width) + '</div>',
 				(server.ip || 'n/a').replace(/^\:\:ffff\:(\d+\.\d+\.\d+\.\d+)$/, '$1'),
@@ -327,7 +329,7 @@ Class.add( Page.Admin, {
 		// make sure user isn't deleting final master group
 		if (group.master) {
 			var num_masters = 0;
-			for (var idx = 0, len = this.server_groups.length; idx < len; idx++) {
+			for (let idx = 0, len = this.server_groups.length; idx < len; idx++) {
 				if (this.server_groups[idx].master) num_masters++;
 			}
 			if (num_masters == 1) {

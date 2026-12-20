@@ -231,7 +231,7 @@ Class.subclass( Page, "Page.Base", {
 		// items should be array for use in render_menu_options(), with an increasing numerical value
 		if (!class_name) class_name = 'std_combo_unit_table';
 		var units = 0;
-		var value = parseInt( value || 0 );
+		value = parseInt( value || 0 );
 		
 		for (var idx = items.length - 1; idx >= 0; idx--) {
 			var max = items[idx][0];
@@ -409,8 +409,8 @@ Class.subclass( Page, "Page.Base", {
 				
 				// we just need one group to match, then the user has permission to target the server
 				for (var idx = 0, len = groups.length; idx < len; idx++) {
-					priv_id = 'grp_' + groups[idx].id;
-					result = app.hasPrivilege(priv_id);
+					var priv_id = 'grp_' + groups[idx].id;
+					var result = app.hasPrivilege(priv_id);
 					if (result) return true;
 				}
 				return false;

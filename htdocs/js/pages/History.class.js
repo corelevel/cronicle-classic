@@ -107,6 +107,7 @@ Class.subclass( Page.Base, "Page.History", {
 			var job_link = '<div class="td_big">--</div>';
 			if (job.id) job_link = '<div class="td_big"><a href="#JobDetails?id='+job.id+'"><b>' + self.getNiceJob(job) + '</b></a></div>';
 			
+			/** @type {TableRow} */
 			var tds = [
 				job_link,
 				event_link,
@@ -379,7 +380,7 @@ Class.subclass( Page.Base, "Page.History", {
 			datasets.push( dataset );
 		} // foreach key
 		
-		this.charts.perf = new Chart( $('#c_graph_hist_perf').get(0).getContext('2d'), {
+		this.charts.perf = new Chart( /** @type {HTMLCanvasElement} */ ($('#c_graph_hist_perf').get(0)).getContext('2d'), {
 			type: 'line',
 			data: { datasets: datasets },
 			options: {
@@ -434,6 +435,7 @@ Class.subclass( Page.Base, "Page.History", {
 					intersect: false,
 					callbacks: {
 						label: function(tooltip, data) {
+							/** @type {number | string} */
 							var value = short_float(tooltip.yLabel);
 							if (value >= 60) value = get_text_from_seconds( Math.floor(value), 1, 0 ).replace(/&nbsp\;/ig, ' ');
 							else value = '' + value + " sec";
@@ -488,7 +490,7 @@ Class.subclass( Page.Base, "Page.History", {
 			}
 		];
 		
-		this.charts.cpu = new Chart( $('#c_graph_hist_cpu').get(0).getContext('2d'), {
+		this.charts.cpu = new Chart( /** @type {HTMLCanvasElement} */ ($('#c_graph_hist_cpu').get(0)).getContext('2d'), {
 			type: 'line',
 			data: { datasets: datasets },
 			options: {
@@ -593,7 +595,7 @@ Class.subclass( Page.Base, "Page.History", {
 			}
 		];
 		
-		this.charts.mem = new Chart( $('#c_graph_hist_mem').get(0).getContext('2d'), {
+		this.charts.mem = new Chart( /** @type {HTMLCanvasElement} */ ($('#c_graph_hist_mem').get(0)).getContext('2d'), {
 			type: 'line',
 			data: { datasets: datasets },
 			options: {
@@ -707,6 +709,7 @@ Class.subclass( Page.Base, "Page.History", {
 			if (job.cpu) cpu_avg = short_float( (job.cpu.total || 0) / (job.cpu.count || 1) );
 			if (job.mem) mem_avg = short_float( (job.mem.total || 0) / (job.mem.count || 1) );
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big"><a href="#JobDetails?id=' + job.id + '"><b>' + self.getNiceJob(job) + '</b></a></div>',
 				self.getNiceGroup( null, job.hostname, col_width ),

@@ -6,7 +6,8 @@
 	* [Installing Dev Tools](#installing-dev-tools)
 	* [Manual Installation](#manual-installation)
 	* [Starting in Debug Mode](#starting-in-debug-mode)
-	* [Running Unit Tests](#running-unit-tests)
+	* [Local verification](#local-verification)
+	* [Production distribution](#production-distribution)
 
 # Development
 
@@ -109,20 +110,34 @@ Do not use the `--master` switch on multiple servers in a cluster. For multi-ser
 
 Please note that when starting Cronicle Classic in debug mode, all existing events with [Run All Mode](WebUI.md#run-all-mode) set will instantly be "caught up" to the current time, and not run any previous jobs. Also, some features are not available in debug mode, namely the "Restart" and "Shut Down" links in the UI.
 
-## Running Unit Tests
+## Local verification
 
-Cronicle Classic comes with a full unit test suite, which runs via the [pixl-unit](https://www.npmjs.com/package/pixl-unit) module (which should be installed automatically). To run the unit tests, make sure Cronicle Classic isn't already running, and type this:
+Use Node.js 26 or newer. From a fresh checkout, install the locked dependencies and browser engines as a regular user.
 
-```
-npm test
-```
-
-If any tests fail, please open a [GitHub issue](https://github.com/corelevel/cronicle-classic/issues) and include the full unit test log, which can be found here:
-
-```
-/opt/cronicle/logs/unit.log
+```sh
+npm ci
+npx playwright install chromium firefox webkit
+npm run verify
 ```
 
-<hr/>
+On Linux, use `npx playwright install --with-deps chromium firefox webkit` if system libraries are missing. Installing system packages may require administrator privileges. If WebKit reports a symbol lookup error under `/snap/core20/` in VS Code, run from a regular terminal or try `env -u GIO_MODULE_DIR npm run test:e2e -- --project=webkit`.
 
-*[Return to the main document](../README.md)*
+| Command | What it checks |
+| --- | --- |
+| `npm run typecheck` | TypeScript checks first-party Node and browser JavaScript with `checkJs`, plus the Playwright TypeScript files. It emits no files. |
+| `npm test` | Runs the pixl-unit suite in a disposable installation with its own server, queue, logs and storage. |
+| `npm run build` | Builds and validates the production distribution in `dist/`. |
+| `npm run test:e2e` | Builds a fresh distribution, then runs the browser tests in Chromium, Firefox and WebKit. |
+| `npm run verify` | Runs the type check, unit suite, build and browser tests in order. Stops on failure. |
+
+Use `npm run test:e2e -- --project=firefox` to run a single engine. Substitute `chromium` or `webkit` as needed. Each Playwright worker runs its own temporary copy, initializes the default test administrator and binds to a loopback port. The tests exercise login, logout, protected navigation, plugin validation and the lifecycle of an on-demand event. The bundled Test Plugin runs a one-second job whose result must appear in Completed.
+
+Both test commands work while a separate development installation is running. They disable UDP discovery, discard inherited `CRONICLE_` settings and remove temporary installations after the run. Use the npm commands to get this isolation. Playwright writes failure details under `test-results/`.
+
+The type checker uses separate Node and browser configurations. Keep declarations for Pixl globals in `types/` and add JSDoc where more precise types are available. Generated bundles and linked vendor scripts are excluded.
+
+## Production distribution
+
+`npm run build` stages application sources and `sample_conf/`, runs the distribution builder there and checks the bundled script syntax, HTML references and gzip contents. This preserves the checkout's configuration and development links. Build from clean sample files because the distribution includes their contents and a newly generated secret.
+
+Treat `dist/` as disposable output. Copy the entire directory to a fresh deployment location, preserving relative symlinks. Run `npm ci --omit=dev` there to populate `node_modules/` and resolve the linked assets. Then follow [first-time setup](Setup.md#setup). Keep deployment configuration and live data outside the build output. See the [isolation decision](adr/0001-isolated-verification.md).

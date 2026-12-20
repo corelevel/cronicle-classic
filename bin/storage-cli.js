@@ -19,7 +19,8 @@ var StandaloneStorage = require('pixl-server-storage/standalone');
 process.chdir( path.dirname( __dirname ) );
 
 // load app's config file
-var config = require('../conf/config.json');
+/** @type {CronicleConfig} */
+var config = require(path.resolve(__dirname, '../conf/config.json'));
 
 // shift commands off beginning of arg array
 var argv = JSON.parse( JSON.stringify(process.argv.slice(2)) );
@@ -72,7 +73,7 @@ if (!cmd.toString().match(/^(export|get|fetch|view|cat|list_get|list_info)$/)) {
 	var pid_file = config.log_dir + '/cronicled.pid';
 	try {
 		var pid = fs.readFileSync(pid_file, { encoding: 'utf8' });
-		is_running = process.kill( pid, 0 );
+		is_running = process.kill( Number(pid), 0 );
 	}
 	catch (err) {;}
 	if (is_running && !args.force) {
@@ -102,8 +103,7 @@ else {
 	process.exit(1);
 }
 
-// util.isArray is DEPRECATED??? Nooooooooode!
-var isArray = Array.isArray || util.isArray;
+var isArray = Array.isArray;
 
 // prevent logging transactions to STDOUT
 config.Storage.log_event_types = {};
@@ -113,6 +113,7 @@ var env_regex = new RegExp( "^CRONICLE_(.+)$" );
 for (var env_key in process.env) {
 	if (env_key.match(env_regex)) {
 		var env_path = RegExp.$1.trim().replace(/^_+/, '').replace(/_+$/, '').replace(/__/g, '/');
+		/** @type {string | number | boolean} */
 		var env_value = process.env[env_key].toString();
 		
 		// massage value into various types
@@ -472,6 +473,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 function export_data(file) {
 	// export data to file or stdout (except for completed jobs, logs, and sessions)
 	// one record per line: KEY - JSON
+	/** @type {import("stream").Writable} */
 	var stream = file ? fs.createWriteStream(file) : process.stdout;
 	
 	// file header (for humans)
