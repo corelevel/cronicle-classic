@@ -1,8 +1,7 @@
-&larr; *[Return to the main document](https://github.com/jhuckaby/Cronicle/blob/master/README.md)*
+*[Return to the main document](../README.md)*
 
 <hr/>
 
-<!-- toc -->
 - [API Reference](#api-reference)
 	* [JSON REST API](#json-rest-api)
 		+ [Redirects](#redirects)
@@ -32,39 +31,39 @@
 
 ## JSON REST API
 
-All API calls expect JSON as input (unless they are simple HTTP GETs), and will return JSON as output.  The main API endpoint is:
+All API calls expect JSON as input (unless they are simple HTTP GETs), and will return JSON as output. The main API endpoint is:
 
 ```
 /api/app/NAME/v1
 ```
 
-Replace `NAME` with the specific API function you are calling (see below for list).  All requests should be HTTP GET or HTTP POST as the API dictates, and should be directed at the Cronicle primary server on the correct TCP port (the default is `3012` but is often reconfigured to be `80`).  Example URL:
+Replace `NAME` with the specific API function you are calling (see below for list). All requests should be HTTP GET or HTTP POST as the API dictates, and should be directed at the Cronicle Classic primary server on the correct TCP port (the default is `3012` but is often reconfigured to be `80`). Example URL:
 
 ```
 http://myserver.com:3012/api/app/get_schedule/v1
 ```
 
-For web browser access, [JSONP](https://en.wikipedia.org/wiki/JSONP) response style is supported for all API calls, by including a `callback` query parameter.  However, all responses include a `Access-Control-Allow-Origin: *` header, so cross-domain [XHR](https://en.wikipedia.org/wiki/XMLHttpRequest) requests will work as well.
+For web browser access, [JSONP](https://en.wikipedia.org/wiki/JSONP) response style is supported for all API calls, by including a `callback` query parameter. However, all responses include a `Access-Control-Allow-Origin: *` header, so cross-domain [XHR](https://en.wikipedia.org/wiki/XMLHttpRequest) requests will work as well.
 
 ### Redirects
 
-If you are running a multi-server Cronicle cluster with multiple primary backup servers behind a load balancer, you may receive a `HTTP 302` response if you hit a non-primary server for an API request.  In this case, the `Location` response header will contain the proper primary server hostname.  Please repeat your request pointed at the correct server.  Most HTTP request libraries have an option to automatically follow redirects, so you can make this process automatic.
+If you are running a multi-server Cronicle Classic cluster with multiple primary backup servers behind a load balancer, you may receive a `HTTP 302` response if you hit a non-primary server for an API request. In this case, the `Location` response header will contain the proper primary server hostname. Please repeat your request pointed at the correct server. Most HTTP request libraries have an option to automatically follow redirects, so you can make this process automatic.
 
-It is recommended (although not required) that you cache the primary server hostname if you receive a 302 redirect response, so you can make subsequent calls to the primary server directly, without requiring a round trip.  
+It is recommended (although not required) that you cache the primary server hostname if you receive a 302 redirect response, so you can make subsequent calls to the primary server directly, without requiring a round trip. 
 
 ## API Keys
 
-API Keys allow you to register external applications or services to use the REST API.  These can be thought of as special user accounts specifically for applications.  API calls include running jobs on-demand, monitoring job status, and managing the schedule (creating, editing and/or deleting events).  Each API key can be granted a specific set of privileges.
+API Keys allow you to register external applications or services to use the REST API. These can be thought of as special user accounts specifically for applications. API calls include running jobs on-demand, monitoring job status, and managing the schedule (creating, editing and/or deleting events). Each API key can be granted a specific set of privileges.
 
-To create an API Key, you must first be an administrator level user.  Login to the Cronicle UI, proceed to the [API Keys Tab](WebUI.md#api-keys-tab), and click the "Add API Key..." button.  Fill out the form and click the "Create Key" button at the bottom of the page.
+To create an API Key, you must first be an administrator level user. Login to the Cronicle Classic UI, proceed to the [API Keys Tab](WebUI.md#api-keys-tab), and click the "Add API Key..." button. Fill out the form and click the "Create Key" button at the bottom of the page.
 
-API Keys are randomly generated hexadecimal strings, and are 32 characters in length.  Example:
+API Keys are randomly generated hexadecimal strings, and are 32 characters in length. Example:
 
 ```
 0095f5b664b93304d5f8b1a61df605fb
 ```
 
-Except for the IP-restricted [status](#status) endpoint, you must include a valid API Key with every API request documented here.  There are three ways to do this: include a `X-API-Key` HTTP request header, an `api_key` query string parameter, or an `api_key` JSON property.
+Except for the IP-restricted [status](#status) endpoint, you must include a valid API Key with every API request documented here. There are three ways to do this: include a `X-API-Key` HTTP request header, an `api_key` query string parameter, or an `api_key` JSON property.
 
 Here is a raw HTTP request showing all three methods of passing the API Key (only one of these is required):
 
@@ -79,7 +78,7 @@ Content-Type: application/json
 
 ## Standard Response Format
 
-Regardless of the specific API call you requested, all responses will be in JSON format, and include at the very least a `code` property.  This will be set to `0` upon success, or any other value if an error occurred.  In the event of an error, a `description` property will also be included, containing the error message itself.  Individual API calls may include additional properties, but these two are standard fare in all cases.  Example successful response:
+Regardless of the specific API call you requested, all responses will be in JSON format, and include at the very least a `code` property. This will be set to `0` upon success, or any other value if an error occurred. In the event of an error, a `description` property will also be included, containing the error message itself. Individual API calls may include additional properties, but these two are standard fare in all cases. Example successful response:
 
 ```js
 { "code": 0 }
@@ -101,11 +100,11 @@ Here is the list of supported API calls:
 /api/app/status/v1
 ```
 
-This returns runtime information for the server receiving the request, including its Cronicle and Node.js versions, hostname, IP address, process ID, current time, uptime, last tick time, tick age, CPU usage and memory usage.  Both HTTP GET and HTTP POST are supported, and `/api/app/status` also works.  No API key is required.  Successful responses include `code: 0`; `tick_age` is the number of seconds since the last scheduler tick.
+This returns runtime information for the server receiving the request, including its Cronicle Classic and Node.js versions, hostname, IP address, process ID, current time, uptime, last tick time, tick age, CPU usage and memory usage. Both HTTP GET and HTTP POST are supported, and `/api/app/status` also works. No API key is required. Successful responses include `code: 0`; `tick_age` is the number of seconds since the last scheduler tick.
 
-Access is restricted by `WebServer.default_acl`, which allows loopback and private network addresses by default.  All client and proxy IP addresses must be allowed, or the endpoint returns HTTP 403 without runtime details.  An API key does not bypass this restriction.  See [Web Server Configuration](Configuration.md#web-server-configuration) to allow external monitoring tools.
+Access is restricted by `WebServer.default_acl`, which allows loopback and private network addresses by default. All client and proxy IP addresses must be allowed, or the endpoint returns HTTP 403 without runtime details. An API key does not bypass this restriction. See [Web Server Configuration](Configuration.md#web-server-configuration) to allow external monitoring tools.
 
-**Upgrade note:** This endpoint previously allowed public access.  Before upgrading, add any public monitoring addresses and cluster peer addresses to the ACL on every server they contact.  Cronicle also uses this endpoint during primary-server election, so cluster peers must retain access.
+**Upgrade note:** This endpoint previously allowed public access. Before upgrading, add any public monitoring addresses and cluster peer addresses to the ACL on every server they contact. Cronicle Classic also uses this endpoint during primary-server election, so cluster peers must retain access.
 
 ### get_schedule
 
@@ -113,7 +112,7 @@ Access is restricted by `WebServer.default_acl`, which allows loopback and priva
 /api/app/get_schedule/v1
 ```
 
-This fetches scheduled events and returns details about them.  It supports pagination to fetch chunks, with the default being the first 50 events.  Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable.  Parameters:
+This fetches scheduled events and returns details about them. It supports pagination to fetch chunks, with the default being the first 50 events. Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable. Parameters:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -176,9 +175,9 @@ Example response:
 
 In addition to the [Standard Response Format](APIReference.md#standard-response-format), this API will include the following:
 
-The `rows` array will contain an element for every matched event in the requested set.  It will contain up to `limit` elements.  See the [Event Data Format](APIReference.md#event-data-format) section below for details on the event object properties themselves.
+The `rows` array will contain an element for every matched event in the requested set. It will contain up to `limit` elements. See the [Event Data Format](APIReference.md#event-data-format) section below for details on the event object properties themselves.
 
-The `list` object contains internal metadata about the list structure in storage.  You can probably ignore this, except perhaps the `list.length` property, which will contain the total number of events in the schedule, regardless if your `offset` and `limit` parameters.  This can be useful for building pagination systems.
+The `list` object contains internal metadata about the list structure in storage. You can probably ignore this, except perhaps the `list.length` property, which will contain the total number of events in the schedule, regardless if your `offset` and `limit` parameters. This can be useful for building pagination systems.
 
 ### get_event
 
@@ -186,7 +185,7 @@ The `list` object contains internal metadata about the list structure in storage
 /api/app/get_event/v1
 ```
 
-This fetches details about a single event, given its ID or exact title.  Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable.  Parameters:
+This fetches details about a single event, given its ID or exact title. Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable. Parameters:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -245,11 +244,11 @@ Example response:
 
 In addition to the [Standard Response Format](APIReference.md#standard-response-format), this API will include the following:
 
-The `event` object will contain the details for the requested event.  See the [Event Data Format](APIReference.md#event-data-format) section below for details on the event object properties themselves.
+The `event` object will contain the details for the requested event. See the [Event Data Format](APIReference.md#event-data-format) section below for details on the event object properties themselves.
 
 If [Allow Queued Jobs](WebUI.md#allow-queued-jobs) is enabled on the event, the API response will also include a `queue` property, which will be set to the number of jobs currently queued up.
 
-If there are any active jobs currently running for the event, they will also be included in the response, in a `jobs` array.  Each job object will contain detailed information about the running job.  See [get_job_status](APIReference.md#get_job_status) below for more details.
+If there are any active jobs currently running for the event, they will also be included in the response, in a `jobs` array. Each job object will contain detailed information about the running job. See [get_job_status](APIReference.md#get_job_status) below for more details.
 
 ### create_event
 
@@ -257,13 +256,13 @@ If there are any active jobs currently running for the event, they will also be 
 /api/app/create_event/v1
 ```
 
-This creates a new event and adds it to the schedule.  API Keys require the `create_events` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The required parameters are as follows:
+This creates a new event and adds it to the schedule. API Keys require the `create_events` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The required parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
 | `title` | **(Required)** A display name for the event, shown on the [Schedule Tab](WebUI.md#schedule-tab) as well as in reports and e-mails. |
-| `enabled` | **(Required)** Specifies whether the event is enabled (active in the scheduler) or not.  Should be set to 1 or 0. |
-| `category` | **(Required)** The Category ID to which the event will be assigned.  See [Categories Tab](WebUI.md#categories-tab). |
+| `enabled` | **(Required)** Specifies whether the event is enabled (active in the scheduler) or not. Should be set to 1 or 0. |
+| `category` | **(Required)** The Category ID to which the event will be assigned. See [Categories Tab](WebUI.md#categories-tab). |
 | `plugin` | **(Required)** The ID of the Plugin which will run jobs for the event. See [Plugins Tab](WebUI.md#plugins-tab). |
 | `target` | **(Required)** Events can target a [Server Group](WebUI.md#server-groups) (Group ID), or an individual server (hostname). |
 
@@ -308,7 +307,7 @@ Example request:
 }
 ```
 
-In the above example we've included a `timing` object, and set it to run daily at 9:20 PM and 9:40 PM in the `America/New_York` timezone.  If you omit the `timing` object entirely, the event becomes "on demand", and can only be run manually via user or API.  If you do include a `timing` object but keep it empty (no properties inside it), the event will run **every** minute of **every** day of **every** month of **every** year.
+In the above example we've included a `timing` object, and set it to run daily at 9:20 PM and 9:40 PM in the `America/New_York` timezone. If you omit the `timing` object entirely, the event becomes "on demand", and can only be run manually via user or API. If you do include a `timing` object but keep it empty (no properties inside it), the event will run **every** minute of **every** day of **every** month of **every** year.
 
 Example response:
 
@@ -327,7 +326,7 @@ In addition to the [Standard Response Format](APIReference.md#standard-response-
 /api/app/update_event/v1
 ```
 
-This updates an existing event given its ID, replacing any properties you specify.  API Keys require the `edit_events` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The parameters are as follows:
+This updates an existing event given its ID, replacing any properties you specify. API Keys require the `edit_events` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -404,7 +403,7 @@ See the [Standard Response Format](APIReference.md#standard-response-format) for
 /api/app/delete_event/v1
 ```
 
-This deletes an existing event given its ID.  Note that the event must not have any active jobs still running (or else an error will be returned).  API Keys require the `delete_events` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The parameters are as follows:
+This deletes an existing event given its ID. Note that the event must not have any active jobs still running (or else an error will be returned). API Keys require the `delete_events` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -434,12 +433,12 @@ See the [Standard Response Format](APIReference.md#standard-response-format) for
 /api/app/get_event_history/v1
 ```
 
-This fetches the event history (i.e. previously completed jobs) for a specific event.  The response array is sorted by reverse timestamp (descending), so the latest jobs are listed first.  The parameters are as follows:
+This fetches the event history (i.e. previously completed jobs) for a specific event. The response array is sorted by reverse timestamp (descending), so the latest jobs are listed first. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
-| `id` | The **Event ID** of the scheduled event you want to get history for.  You can find this on the Edit Event page at the very top of the form, above the event title.  |
-| `offset` | The offset into the data.  Passing `0` means get the latest jobs. |
+| `id` | The **Event ID** of the scheduled event you want to get history for. You can find this on the Edit Event page at the very top of the form, above the event title. |
+| `offset` | The offset into the data. Passing `0` means get the latest jobs. |
 | `limit` | The number of jobs to fetch. |
 
 Example request:
@@ -462,7 +461,7 @@ Example response:
 }
 ```
 
-In addition to the [Standard Response Format](APIReference.md#standard-response-format), the `rows` array contains information about the completed jobs, each one following the [Event Data Format](#event-data-format).  The `list.length` property contains the full list of all available items, regardless of your `offset` and `limit` parameters.
+In addition to the [Standard Response Format](APIReference.md#standard-response-format), the `rows` array contains information about the completed jobs, each one following the [Event Data Format](#event-data-format). The `list.length` property contains the full list of all available items, regardless of your `offset` and `limit` parameters.
 
 This API requires authentication, so please setup an [API Key](#api-keys) and pass it in using any of the methods available.
 
@@ -472,11 +471,11 @@ This API requires authentication, so please setup an [API Key](#api-keys) and pa
 /api/app/get_history/v1
 ```
 
-This fetches previously completed jobs for **all** events.  The response array is sorted by reverse timestamp (descending), so the latest jobs are listed first.  The parameters are as follows:
+This fetches previously completed jobs for **all** events. The response array is sorted by reverse timestamp (descending), so the latest jobs are listed first. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
-| `offset` | The offset into the data.  Passing `0` means get the latest jobs. |
+| `offset` | The offset into the data. Passing `0` means get the latest jobs. |
 | `limit` | The number of jobs to fetch. |
 
 Example request:
@@ -498,7 +497,7 @@ Example response:
 }
 ```
 
-In addition to the [Standard Response Format](APIReference.md#standard-response-format), the `rows` array contains information about the completed jobs, each one following the [Event Data Format](#event-data-format).  The `list.length` property contains the full list of all available items, regardless of your `offset` and `limit` parameters.
+In addition to the [Standard Response Format](APIReference.md#standard-response-format), the `rows` array contains information about the completed jobs, each one following the [Event Data Format](#event-data-format). The `list.length` property contains the full list of all available items, regardless of your `offset` and `limit` parameters.
 
 For users and API Keys with category restrictions, jobs in unauthorized categories are omitted entirely from `rows`. Filtering happens within the requested page, so a page may contain fewer than `limit` rows or be empty. The `offset` and `list.length` still refer to the global history, including hidden jobs. Advance by the requested `limit` when fetching the next page, even if fewer rows are returned.
 
@@ -510,18 +509,18 @@ This API requires authentication, so please setup an [API Key](#api-keys) and pa
 /api/app/run_event/v1
 ```
 
-This immediately starts an on-demand job for an event, regardless of the schedule.  This is effectively the same as a user clicking the "Run Now" button in the UI.  API Keys require the `run_events` privilege to use this API.  Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable.  You can specify the target event by its ID or exact title:
+This immediately starts an on-demand job for an event, regardless of the schedule. This is effectively the same as a user clicking the "Run Now" button in the UI. API Keys require the `run_events` privilege to use this API. Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable. You can specify the target event by its ID or exact title:
 
 | Parameter Name | Description |
 |----------------|-------------|
 | `id` | The ID of the event you wish to run a job for. |
 | `title` | The exact title of the event you wish to run a job for (case-sensitive). |
 
-You can customize the job using these per-run overrides from the [Event Data Object](APIReference.md#event-data-format): `algo`, `cpu_limit`, `cpu_sustain`, `log_max_size`, `memory_limit`, `memory_sustain`, `notify_fail`, `notify_success`, `notes`, `params`, `retries`, `retry_delay`, `target`, `timeout`, `timezone`, and `web_hook`.  You can also pass `now` to override the job's event time (Unix epoch seconds), or `post_data` to provide custom job data.  Anything omitted is pulled from the saved event.  A `target` override must be accessible to the calling user or API Key.
+You can customize the job using these per-run overrides from the [Event Data Object](APIReference.md#event-data-format): `algo`, `cpu_limit`, `cpu_sustain`, `log_max_size`, `memory_limit`, `memory_sustain`, `notify_fail`, `notify_success`, `notes`, `params`, `retries`, `retry_delay`, `target`, `timeout`, `timezone`, and `web_hook`. You can also pass `now` to override the job's event time (Unix epoch seconds), or `post_data` to provide custom job data. Anything omitted is pulled from the saved event. A `target` override must be accessible to the calling user or API Key.
 
 Restricted callers cannot run events with saved success or failure chains. Otherwise their jobs receive `chain_disabled: true`, even with `job_read_only`, without modifying the saved event. Jobs also inherit a saved event's permanent flag. See [Chain reactions and restricted accounts](Security.md#chain-reactions-and-restricted-accounts).
 
-Other top-level fields are ignored as overrides, including `plugin`, `command`, `category`, `chain`, `chain_error`, `chain_disabled`, and `update_event`.  The job always uses the saved event's Plugin.  Users with the `job_read_only` privilege cannot customize runs.  Example request:
+Other top-level fields are ignored as overrides, including `plugin`, `command`, `category`, `chain`, `chain_error`, `chain_disabled`, and `update_event`. The job always uses the saved event's Plugin. Users with the `job_read_only` privilege cannot customize runs. Example request:
 
 ```js
 {
@@ -554,9 +553,9 @@ Example request with customized job settings:
 }
 ```
 
-Note that the `params` object can be omitted entirely, or sparsely populated, and any missing properties that are defined in the event are automatically merged in.  This allows your API client to only specify the `params` it needs to.  Only parameters declared by the saved event's Plugin are passed to the job, and hidden parameters always use the Plugin defaults.  Query strings also support `params/name=value`; slash notation is only supported for Plugin parameters.
+Note that the `params` object can be omitted entirely, or sparsely populated, and any missing properties that are defined in the event are automatically merged in. This allows your API client to only specify the `params` it needs to. Only parameters declared by the saved event's Plugin are passed to the job, and hidden parameters always use the Plugin defaults. Query strings also support `params/name=value`; slash notation is only supported for Plugin parameters.
 
-The `script` Plugin parameter cannot be overridden through `run_event`, including by administrators.  Both JSON `params.script` and legacy `params/script` overrides are silently ignored, and the saved event's script is used instead (or the Plugin default if the event has no saved script).  This applies to any Plugin parameter named exactly `script`.  Save script changes to the event before using **Run Now** in the editor.  **Run Again** also uses the event's current saved script rather than the previous job's script.
+The `script` Plugin parameter cannot be overridden through `run_event`, including by administrators. Both JSON `params.script` and legacy `params/script` overrides are silently ignored, and the saved event's script is used instead (or the Plugin default if the event has no saved script). This applies to any Plugin parameter named exactly `script`. Save script changes to the event before using **Run Now** in the editor. **Run Again** also uses the event's current saved script rather than the previous job's script.
 
 Example response:
 
@@ -567,7 +566,7 @@ Example response:
 }
 ```
 
-In addition to the [Standard Response Format](APIReference.md#standard-response-format), the IDs of all the launched jobs will be returned in the `ids` array.  Typically only a single job is launched, but it may be multiple if the event has [Multiplexing](WebUI.md#multiplexing) enabled and targets a group with multiple servers.
+In addition to the [Standard Response Format](APIReference.md#standard-response-format), the IDs of all the launched jobs will be returned in the `ids` array. Typically only a single job is launched, but it may be multiple if the event has [Multiplexing](WebUI.md#multiplexing) enabled and targets a group with multiple servers.
 
 If [Allow Queued Jobs](WebUI.md#allow-queued-jobs) is enabled on the event, the API response will also include a `queue` property, which will be set to the number of jobs currently queued up.
 
@@ -579,7 +578,7 @@ If [Allow Queued Jobs](WebUI.md#allow-queued-jobs) is enabled on the event, the 
 /api/app/get_job_status/v1
 ```
 
-This fetches status for a job currently in progress, or one already completed.  Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable.  Parameters:
+This fetches status for a job currently in progress, or one already completed. Both HTTP GET (query string) or HTTP POST (JSON data) are acceptable. Parameters:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -610,8 +609,8 @@ Example response:
 		"category": "43f8c57e",
 		"retries": 0,
 		"detached": 0,
-		"notify_success": "jhuckaby@test.com",
-		"notify_fail": "jhuckaby@test.com",
+		"notify_success": "user@example.com",
+		"notify_fail": "user@example.com",
 		"web_hook": "http://myserver.com/notify-chronos.php",
 		"notes": "Joe testing.",
 		"multiplex": 0,
@@ -673,14 +672,14 @@ In the `job` object you'll find all the standard [Event Data Object](APIReferenc
 | `pid` | The main PID of the job process that was spawned. |
 | `progress` | Current progress of the job, from `0.0` to `1.0`, as reported by the Plugin (optional). |
 | `complete` | Will be set to `1` when the job is complete, omitted if still in progress. |
-| `code` | A code representing job success (`0`) or failure (any other value).  Only applicable for completed jobs. |
-| `description` | If the job failed, this will contain the error message.  Only applicable for completed jobs. |
+| `code` | A code representing job success (`0`) or failure (any other value). Only applicable for completed jobs. |
+| `description` | If the job failed, this will contain the error message. Only applicable for completed jobs. |
 | `perf` | [Performance metrics](Plugins.md#performance-metrics) for the job, if reported by the Plugin (optional). Only applicable for completed jobs. |
 | `time_start` | A Unix Epoch timestamp of when the job started. |
 | `time_end` | A Unix Epoch timestamp of when the job completed. Only applicable for completed jobs. |
 | `elapsed` | The elapsed time of the job, in seconds. |
-| `cpu` | An object representing the CPU use of the job.  See below. |
-| `mem` | An object representing the memory use of the job.  See below. |
+| `cpu` | An object representing the CPU use of the job. See below. |
+| `mem` | An object representing the memory use of the job. See below. |
 
 Throughout the course of a job, its process CPU and memory usage are measured periodically, and tracked in these objects:
 
@@ -703,9 +702,9 @@ Throughout the course of a job, its process CPU and memory usage are measured pe
 }
 ```
 
-The CPU is measured as percentage of one CPU core, so 100 means that a full CPU core is in use.  It may also go above 100, if multiple threads or sub-processes are in use.  The current value can be found in `current`, and the minimum (`min`) and maximum (`max`) readings are also tracked.  To compute the average, divide the `total` value by the `count`.
+The CPU is measured as percentage of one CPU core, so 100 means that a full CPU core is in use. It may also go above 100, if multiple threads or sub-processes are in use. The current value can be found in `current`, and the minimum (`min`) and maximum (`max`) readings are also tracked. To compute the average, divide the `total` value by the `count`.
 
-The memory usage is measured in bytes.  The current value can be found in `current`, and the minimum (`min`) and maximum (`max`) readings are also tracked.  To compute the average, divide the `total` value by the `count`.
+The memory usage is measured in bytes. The current value can be found in `current`, and the minimum (`min`) and maximum (`max`) readings are also tracked. To compute the average, divide the `total` value by the `count`.
 
 ### get_active_jobs
 
@@ -713,7 +712,7 @@ The memory usage is measured in bytes.  The current value can be found in `curre
 /api/app/get_active_jobs/v1
 ```
 
-This fetches status for **all active** jobs, and returns them all at once.  It takes no parameters (except an [API Key](APIReference.md#api-keys) of course).  The response format is as follows:
+This fetches status for **all active** jobs, and returns them all at once. It takes no parameters (except an [API Key](APIReference.md#api-keys) of course). The response format is as follows:
 
 ```js
 {
@@ -729,7 +728,7 @@ This fetches status for **all active** jobs, and returns them all at once.  It t
 }
 ```
 
-In addition to the [Standard Response Format](APIReference.md#standard-response-format), the response object will contain a `jobs` object.  This object will have zero or more nested objects, each representing one active job.  The inner property names are the Job IDs, and the contents are the status, progress, and other information about the active job.  For details on the job objects, see the [get_job_status](APIReference.md#get_job_status) API call above, as the parameters of each job will be the same as that API.
+In addition to the [Standard Response Format](APIReference.md#standard-response-format), the response object will contain a `jobs` object. This object will have zero or more nested objects, each representing one active job. The inner property names are the Job IDs, and the contents are the status, progress, and other information about the active job. For details on the job objects, see the [get_job_status](APIReference.md#get_job_status) API call above, as the parameters of each job will be the same as that API.
 
 ### update_job
 
@@ -737,7 +736,7 @@ In addition to the [Standard Response Format](APIReference.md#standard-response-
 /api/app/update_job/v1
 ```
 
-This updates a job that is already in progress.  Only certain job properties may be changed when the job is running, and those are listed below.  This is typically used to adjust timeouts, resource limits, or user notification settings.  API Keys require the `edit_events` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The parameters are as follows:
+This updates a job that is already in progress. Only certain job properties may be changed when the job is running, and those are listed below. This is typically used to adjust timeouts, resource limits, or user notification settings. API Keys require the `edit_events` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -763,7 +762,7 @@ Allowed properties use the same value validation as event updates. The same prop
 
 A successful update by a restricted caller permanently sets the job's `chain_disabled` flag. Restricted callers and flagged jobs cannot receive nonempty `chain` or `chain_error` settings. Neither an administrator nor a plugin can clear the flag. Empty chain values are allowed. The same policy applies to `update_jobs`, which validates every matching job before applying any updates. See [Chain reactions and restricted accounts](Security.md#chain-reactions-and-restricted-accounts).
 
-As shown above, you can include *some* of the properties from the [Event Data Object](APIReference.md#event-data-format) to customize the job in progress.  Example request:
+As shown above, you can include *some* of the properties from the [Event Data Object](APIReference.md#event-data-format) to customize the job in progress. Example request:
 
 ```js
 {
@@ -813,7 +812,7 @@ A successful response contains `code: 0` and a `count` of the jobs updated. No m
 /api/app/abort_job/v1
 ```
 
-This aborts a running job given its ID.  API Keys require the `abort_events` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The parameters are as follows:
+This aborts a running job given its ID. API Keys require the `abort_events` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -843,7 +842,7 @@ See the [Standard Response Format](APIReference.md#standard-response-format) for
 /api/app/get_master_state/v1
 ```
 
-This fetches the current application "state", which contains information like the status of the scheduler (enabled or disabled).  The API accepts no parameters.  Example response:
+This fetches the current application "state", which contains information like the status of the scheduler (enabled or disabled). The API accepts no parameters. Example response:
 
 ```js
 {
@@ -852,7 +851,7 @@ This fetches the current application "state", which contains information like th
 }
 ```
 
-In addition to the [Standard Response Format](APIReference.md#standard-response-format), the response object will contain a `state` object.  This will contain an `enabled` property, which indicates the current state of the scheduler (enabled or disabled).  It may also contain other properties, but they are for internal use and can be ignored.
+In addition to the [Standard Response Format](APIReference.md#standard-response-format), the response object will contain a `state` object. This will contain an `enabled` property, which indicates the current state of the scheduler (enabled or disabled). It may also contain other properties, but they are for internal use and can be ignored.
 
 ### update_master_state
 
@@ -860,7 +859,7 @@ In addition to the [Standard Response Format](APIReference.md#standard-response-
 /api/app/update_master_state/v1
 ```
 
-This updates the master application state, i.e. toggling the scheduler on/off.  API Keys require the `state_update` privilege to use this API.  Only HTTP POST (JSON data) is acceptable.  The parameters are as follows:
+This updates the master application state, i.e. toggling the scheduler on/off. API Keys require the `state_update` privilege to use this API. Only HTTP POST (JSON data) is acceptable. The parameters are as follows:
 
 | Parameter Name | Description |
 |----------------|-------------|
@@ -894,9 +893,9 @@ Here are descriptions of all the properties in the event object, which is common
 | `api_key_id` | String | The non-secret ID of the API Key that originally created the event (if created via API). |
 | `api_title` | String | The title of the API Key that originally created the event (if created via API). |
 | `catch_up` | Boolean | Specifies whether the event has [Run All Mode](WebUI.md#run-all-mode) enabled or not. |
-| `category` | String | The Category ID to which the event is assigned.  See [Categories Tab](WebUI.md#categories-tab). |
-| `chain` | String | The chain reaction event ID to launch when jobs complete successfully.  See [Chain Reaction](WebUI.md#chain-reaction). |
-| `chain_error` | String | The chain reaction event ID to launch when jobs fail.  See [Chain Reaction](WebUI.md#chain-reaction). |
+| `category` | String | The Category ID to which the event is assigned. See [Categories Tab](WebUI.md#categories-tab). |
+| `chain` | String | The chain reaction event ID to launch when jobs complete successfully. See [Chain Reaction](WebUI.md#chain-reaction). |
+| `chain_error` | String | The chain reaction event ID to launch when jobs fail. See [Chain Reaction](WebUI.md#chain-reaction). |
 | `chain_disabled` | Boolean | Read-only, permanent restriction on outgoing chains. Set by the server when a restricted account creates or edits an event; propagated to its jobs. Cannot be cleared through the UI, API, or plugin output. See [Security](Security.md#chain-reactions-and-restricted-accounts). |
 | `cpu_limit` | Number | Limit the CPU to the specified percentage (100 = 1 core), abort if exceeded. See [Event Resource Limits](WebUI.md#event-resource-limits). |
 | `cpu_sustain` | Number | Only abort if the CPU limit is exceeded for this many seconds. See [Event Resource Limits](WebUI.md#event-resource-limits). |
@@ -904,7 +903,7 @@ Here are descriptions of all the properties in the event object, which is common
 | `detached` | Boolean | Specifies whether [Detached Mode](WebUI.md#detached-mode) is enabled or not. |
 | `enabled` | Boolean | Specifies whether the event is enabled (active in the scheduler) or not. |
 | `id` | String | A unique ID assigned to the event when it was first created. |
-| `log_max_size` | Number | Limit the job log file size to the specified amount, in bytes.  See [Event Resource Limits](WebUI.md#event-resource-limits). |
+| `log_max_size` | Number | Limit the job log file size to the specified amount, in bytes. See [Event Resource Limits](WebUI.md#event-resource-limits). |
 | `max_children` | Number | The total amount of concurrent jobs allowed to run. See [Event Concurrency](WebUI.md#event-concurrency). |
 | `memory_limit` | Number | Limit the memory usage to the specified amount, in bytes. See [Event Resource Limits](WebUI.md#event-resource-limits). |
 | `memory_sustain` | Number | Only abort if the memory limit is exceeded for this many seconds. See [Event Resource Limits](WebUI.md#event-resource-limits). |
@@ -922,15 +921,15 @@ Here are descriptions of all the properties in the event object, which is common
 | `stagger` | Number | If [Multiplexing](WebUI.md#multiplexing) is enabled, this specifies the number of seconds to wait between job launches. |
 | `target` | String | Events can target a [Server Group](WebUI.md#server-groups) (Group ID), or an individual server (hostname). |
 | `timeout` | Number | The maximum allowed run time for jobs, specified in seconds. See [Event Timeout](WebUI.md#event-timeout). |
-| `timezone` | String | The timezone for interpreting the event timing settings. Needs to be an [IANA timezone string](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).  See [Event Timing](WebUI.md#event-timing). |
-| `timing` | Object | An object describing when to run scheduled jobs.  See [Event Timing Object](APIReference.md#event-timing-object) below for details. |
+| `timezone` | String | The timezone for interpreting the event timing settings. Needs to be an [IANA timezone string](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). See [Event Timing](WebUI.md#event-timing). |
+| `timing` | Object | An object describing when to run scheduled jobs. See [Event Timing Object](APIReference.md#event-timing-object) below for details. |
 | `title` | String | A display name for the event, shown on the [Schedule Tab](WebUI.md#schedule-tab) as well as in reports and e-mails. |
 | `username` | String | The username of the user who originally created the event (if created in the UI). |
 | `web_hook` | String | An optional URL to hit for the start and end of each job. See [Event Web Hook](WebUI.md#event-web-hook). |
 
 ### Event Timing Object
 
-The `timing` object describes the event's timing settings (when and how frequent it should run jobs).  It works similarly to the [Unix Cron](https://en.wikipedia.org/wiki/Cron) system, with selections of years, months, days, weekdays, hours and/or minutes.  Each property should be an array of numerical values.  If omitted, it means the same as "all" in that category (i.e. asterisk `*` in Cron syntax).
+The `timing` object describes the event's timing settings (when and how frequent it should run jobs). It works similarly to the [Unix Cron](https://en.wikipedia.org/wiki/Cron) system, with selections of years, months, days, weekdays, hours and/or minutes. Each property should be an array of numerical values. If omitted, it means the same as "all" in that category (i.e. asterisk `*` in Cron syntax).
 
 For example, an event with this timing object would run once per hour, on the hour:
 
@@ -940,7 +939,7 @@ For example, an event with this timing object would run once per hour, on the ho
 }
 ```
 
-It essentially means every year, every month, every day, every hour, but only on the "0" minute.  The scheduler ticks only once a minute, so this only results in running one job for each matching minute.
+It essentially means every year, every month, every day, every hour, but only on the "0" minute. The scheduler ticks only once a minute, so this only results in running one job for each matching minute.
 
 For another example, this would run twice daily, at 4:30 AM and 4:30 PM:
 
@@ -977,4 +976,4 @@ Here is a list of all the timing object properties and their descriptions:
 
 <hr/>
 
-&larr; *[Return to the main document](https://github.com/jhuckaby/Cronicle/blob/master/README.md)*
+*[Return to the main document](../README.md)*

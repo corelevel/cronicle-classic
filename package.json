@@ -1,15 +1,14 @@
 {
-	"name": "Cronicle",
-	"version": "0.9.149",
+	"name": "cronicle-classic",
+	"version": "0.1.0",
 	"private": true,
 	"description": "A simple, distributed task scheduler and runner with a web based UI.",
-	"author": "Joseph Huckaby <jhuckaby@gmail.com>",
-	"homepage": "https://github.com/jhuckaby/Cronicle",
+	"homepage": "https://github.com/corelevel/cronicle-classic",
 	"license": "MIT",
 	"main": "lib/main.js",
 	"bin": "bin/control.sh",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=26.0.0"
 	},
 	"scripts": {
 		"test": "pixl-unit lib/test.js",
@@ -21,10 +20,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/jhuckaby/Cronicle"
+		"url": "https://github.com/corelevel/cronicle-classic"
 	},
 	"bugs": {
-		"url": "https://github.com/jhuckaby/Cronicle/issues"
+		"url": "https://github.com/corelevel/cronicle-classic/issues"
 	},
 	"keywords": [
 		"cron",

@@ -1,5 +1,4 @@
 // Cronicle Web App
-// Author: Joseph Huckaby
 // Copyright (c) 2015 Joseph Huckaby and PixlCore.com
 
 if (!window.app) throw new Error("App Framework is not present.");
@@ -952,7 +951,7 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	if (raw == '*') { return; } // wildcard
 	if (raw == 'h') {
 		// unique value over accepted range, but locked to random seed
-		// https://github.com/jhuckaby/Cronicle/issues/6
+		// Upstream issue #6
 		raw = min + (parseInt( hex_md5(rand_seed), 16 ) % ((max - min) + 1));
 		raw = '' + raw;
 	}

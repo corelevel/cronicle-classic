@@ -1,9 +1,9 @@
-// Cronicle Auto Installer
+// Cronicle Classic Auto Installer
 // Copyright (c) 2015 - 2023 Joseph Huckaby, MIT License.
-// https://github.com/jhuckaby/Cronicle
+// https://github.com/corelevel/cronicle-classic
 
 // To install, issue this command as root:
-// curl -s "https://raw.githubusercontent.com/jhuckaby/Cronicle/master/bin/install.js" | node
+// curl -s "https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js" | node
 
 var path = require('path');
 var fs = require('fs');
@@ -15,37 +15,30 @@ var installer_version = '1.5';
 var base_dir = '/opt/cronicle';
 var log_dir = base_dir + '/logs';
 var log_file = '';
-var gh_repo_url = 'http://github.com/jhuckaby/Cronicle';
-var gh_releases_url = 'https://api.github.com/repos/jhuckaby/Cronicle/releases';
-var gh_head_tarball_url = 'https://github.com/jhuckaby/Cronicle/archive/master.tar.gz';
+var gh_repo = 'corelevel/cronicle-classic';
+var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
+var gh_head_tarball_url = 'https://github.com/' + gh_repo + '/archive/refs/heads/master.tar.gz';
 
 // don't allow npm to delete these (ugh)
 var packages_to_check = ['couchbase', 'redis', 'ioredis', 'ioredis-timeout', 'sqlite3'];
 var packages_to_rescue = {};
 
-// sanitize-html v2.17.6+ depends on the ESM-only htmlparser2 v12 package.
-// Node.js v22.12.0 is the first supported release that can require it from CommonJS without a flag.
-var node_version = process.version.match(/^v?(\d+)\.(\d+)/);
-var node_major = node_version ? parseInt(node_version[1], 10) : 0;
-var node_minor = node_version ? parseInt(node_version[2], 10) : 0;
-var node_too_old = node_version && ((node_major < 22) || ((node_major === 22) && (node_minor < 12)));
-
-// Fail before downloading or installing anything when the runtime cannot start Cronicle.
-if (node_too_old) {
-	console.error("\nERROR: You are using an incompatible version of Node.js (" + process.version + ").  Cronicle requires v22.12.0 or later.  Instructions: https://nodejs.org/en/download/package-manager\n");
+// Fail before downloading or installing anything when the runtime cannot start Cronicle Classic.
+if (parseInt(process.versions.node, 10) < 26) {
+	console.error("\nERROR: You are using an incompatible version of Node.js (" + process.version + ").  Cronicle Classic requires v26.0.0 or later.  Instructions: https://nodejs.org/en/download/package-manager\n");
 	process.exit(1);
 }
 
 // Error out if we have low memory
 if ((os.totalmem() < 64 * 1024 * 1024) && !process.env['CRONICLE_DANGER']) {
-	console.error("\nERROR: The current machine has less than 64 MB of total RAM.  Cronicle will likely fail to install successfully under such low memory conditions.\n\nTo ignore this error and attempt the install anyway, set a CRONICLE_DANGER environment variable.  Do this at your own risk.\n");
+	console.error("\nERROR: The current machine has less than 64 MB of total RAM.  Cronicle Classic will likely fail to install successfully under such low memory conditions.\n\nTo ignore this error and attempt the install anyway, set a CRONICLE_DANGER environment variable.  Do this at your own risk.\n");
 	process.exit(1);
 }
 
 // make sure we have NPM available
 try { cp.execSync('which npm'); }
 catch (err) {
-	console.error("\nERROR: NPM cannot be found.  Cronicle requires both Node.js and NPM to be preinstalled.  Instructions: https://nodejs.org/en/download/\n");
+	console.error("\nERROR: NPM cannot be found.  Cronicle Classic requires both Node.js and NPM to be preinstalled.  Instructions: https://nodejs.org/en/download/\n");
 	process.exit(1);
 }
 
@@ -82,7 +75,7 @@ var logonly = function(msg) {
 };
 
 if (process.getuid() != 0) {
-	die( "The Cronicle auto-installer must be run as root." );
+	die( "The Cronicle Classic auto-installer must be run as root." );
 }
 
 // create base and log directories
@@ -164,8 +157,9 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 	if (!release) {
 		// no release found -- use HEAD rev?
 		if (!new_version || new_version.match(/HEAD/i)) {
+			new_version = 'HEAD';
 			release = {
-				version: 'HEAD',
+				version: new_version,
 				tarball_url: gh_head_tarball_url
 			};
 		}
@@ -182,13 +176,13 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 	}
 	
 	// proceed with installation
-	if (is_preinstalled) print("Upgrading Cronicle from v"+cur_version+" to v"+new_version+"...\n");
-	else print("Installing Cronicle v"+new_version+"...\n");
+	if (is_preinstalled) print("Upgrading Cronicle Classic from v"+cur_version+" to v"+new_version+"...\n");
+	else print("Installing Cronicle Classic v"+new_version+"...\n");
 	
 	if (is_running) {
 		print("\n");
 		try { cp.execSync( base_dir + "/bin/control.sh stop", { stdio: 'inherit' } ); }
-		catch (err) { die("Failed to stop Cronicle: " + err); }
+		catch (err) { die("Failed to stop Cronicle Classic: " + err); }
 		print("\n");
 	}
 	
@@ -257,7 +251,7 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 						
 						if (is_running) {
 							try { cp.execSync( base_dir + "/bin/control.sh start", { stdio: 'inherit' } ); }
-							catch (err) { die("Failed to start Cronicle: " + err); }
+							catch (err) { die("Failed to start Cronicle Classic: " + err); }
 							print("\n");
 						}
 					}

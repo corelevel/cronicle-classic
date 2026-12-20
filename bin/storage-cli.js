@@ -243,7 +243,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'view':
 		case 'cat':
 			// get storage key
-			// Usage: ./storage-cli.js get users/jhuckaby
+			// Usage: ./storage-cli.js get users/example
 			var key = commands.shift();
 			storage.get( key, function(err, data) {
 				if (err) throw err;
@@ -259,7 +259,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'save':
 		case 'store':
 			// put storage key (read data from STDIN)
-			// Usage: cat USER.json | ./storage-cli.js put users/jhuckaby
+			// Usage: cat USER.json | ./storage-cli.js put users/example
 			var key = commands.shift();
 			var json_raw = '';
 			var rl = require('readline').createInterface({ input: process.stdin });
@@ -340,7 +340,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		
 		case 'delete':
 			// delete storage key
-			// Usage: ./storage-cli.js delete users/jhuckaby
+			// Usage: ./storage-cli.js delete users/example
 			var key = commands.shift();
 			storage.delete( key, function(err, data) {
 				if (err) throw err;

@@ -49,7 +49,7 @@ tags.forEach( function(tag, idx) {
 		if (!matches) return;
 		if (matches[4].match(/\b(CHANGELOG)\b/)) return;
 		
-		var url = 'https://github.com/jhuckaby/cronicle/commit/' + matches[2];
+		var url = 'https://github.com/corelevel/cronicle-classic/commit/' + matches[2];
 		
 		if (first) {
 			md += `> ` + Tools.formatDate( matches[3] + ' 00:00:00', '[mmmm] [mday], [yyyy]' ) + "\n\n";

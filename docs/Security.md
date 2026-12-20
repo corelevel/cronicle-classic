@@ -2,11 +2,11 @@
 
 ## Overview
 
-The Cronicle team takes security very seriously. Due to the nature of how Cronicle is installed on large server fleets a lot of decisions are made with security being the priority, and we always aim to implement security by design.
+The Cronicle Classic team takes security very seriously. Due to the nature of how Cronicle Classic is installed on large server fleets a lot of decisions are made with security being the priority, and we always aim to implement security by design.
 
 ## API key attribution and older records
 
-Cronicle uses the non-secret API key ID and title for object and audit attribution. Authentication keys supplied in request headers, query strings, or JSON bodies are removed from request data before authenticated API operations proceed.
+Cronicle Classic uses the non-secret API key ID and title for object and audit attribution. Authentication keys supplied in request headers, query strings, or JSON bodies are removed from request data before authenticated API operations proceed.
 
 Older releases stored raw API keys in categories, events, and audit records. Category and event responses, login data, browser updates, and job detail responses now omit the legacy `api_key` attribution field. This response filtering does not erase historical storage, logs, backups, or copies already retrieved by a user.
 
@@ -24,7 +24,7 @@ Please upgrade all servers in the cluster together and reload open browser pages
 
 Chain reactions are unavailable to non-administrator users and API Keys with either category restrictions (`cat_limit`) or server group restrictions (`grp_limit`) enabled. This applies even if the allowlist currently includes every category or server group. Administrators are exempt from the account restriction, but cannot remove an event or job's permanent restriction.
 
-Cronicle enforces this policy with a server-owned Boolean field named `chain_disabled`:
+Cronicle Classic enforces this policy with a server-owned Boolean field named `chain_disabled`:
 
 | Action | Result |
 |--------|--------|
@@ -55,9 +55,9 @@ There is no UI or API operation to re-enable chaining on a flagged event. If cha
 
 ## Coordinated vulnerability disclosure
 
-Cronicle follows the [coordinated vulnerability disclosure](https://en.wikipedia.org/wiki/Coordinated_vulnerability_disclosure) model when dealing with security vulnerabilities. This was previously known as responsible disclosure. We strongly urge anyone reporting vulnerabilities to Cronicle or any other project to follow this model as it is considered as a best practice by many in the security industry.
+Cronicle Classic follows the [coordinated vulnerability disclosure](https://en.wikipedia.org/wiki/Coordinated_vulnerability_disclosure) model when dealing with security vulnerabilities. This was previously known as responsible disclosure. We strongly urge anyone reporting vulnerabilities to Cronicle Classic or any other project to follow this model as it is considered as a best practice by many in the security industry.
 
-If you believe you have identified a security vulnerability or security related bug with Cronicle please make every effort to contact us privately using one of the contact options below. Please do not open an issue, do not notify us in public, and do not disclose this issue to third parties.
+If you believe you have identified a security vulnerability or security related bug with Cronicle Classic please make every effort to contact us privately using one of the contact options below. Please do not open an issue, do not notify us in public, and do not disclose this issue to third parties.
 
 Using this process helps ensure that users affected have an avenue to fixing the issue as close to the issue being made public as possible. This mitigates the increasing the attack surface (via improving attacker knowledge) for diligent administrators simply via the act of disclosing the security issue.
 
@@ -67,30 +67,30 @@ Several contact options exist however it's important you specifically use a secu
 
 ### GitHub Security
 
-Users can utilize GitHub's security vulnerability system to privately [report a vulnerability](https://github.com/jhuckaby/cronicle/security/advisories/new). This is an easy method for users who have a GitHub account.
+Users can utilize GitHub's security vulnerability system to privately [report a vulnerability](https://github.com/corelevel/cronicle-classic/security/advisories/new). This is an easy method for users who have a GitHub account.
 
-### Email
+### Upstream Cronicle email
 
 Users can utilize the [security@pixlcore.com](mailto:security@pixlcore.com) email address to privately report a vulnerability. This is an easy method of users who do not have a GitHub account.
 
-This email account is only accessible by members of the core team for the purpose of disclosing security vulnerabilities and issues within the Cronicle code base.
+This email account is only accessible by members of the core team for the purpose of disclosing security vulnerabilities and issues within the upstream Cronicle code base.
 
 ## Process
 
 1. The user privately reports a potential vulnerability.
 2. The report is acknowledged as received.
 3. The report is reviewed to ascertain if additional information is required. If it is required:
-   1. The user is informed that the additional information is required.
-   2. The user privately adds the additional information.
-   3. The process begins at step 3 again, proceeding to step 4 if the additional information provided is sufficient.
+  1. The user is informed that the additional information is required.
+  2. The user privately adds the additional information.
+  3. The process begins at step 3 again, proceeding to step 4 if the additional information provided is sufficient.
 4. The vulnerability is reproduced.
 5. The vulnerability is patched, and if possible the user reporting the bug is given access to a fixed binary, docker image, and git patch.
 6. The patch is confirmed to resolve the vulnerability.
 7. The fix is released and users are notified that they should update urgently.
-8. The [security advisory](https://github.com/jhuckaby/cronicle/security/advisories) is published when (whichever happens sooner):
-  - The CVE details are published by [MITRE](https://www.mitre.org/), [NIST](https://www.nist.gov/), etc.
-  - Roughly 7 days after users have been notified the update is available.
+8. The [security advisory](https://github.com/corelevel/cronicle-classic/security/advisories) is published when (whichever happens sooner):
+ - The CVE details are published by [MITRE](https://www.mitre.org/), [NIST](https://www.nist.gov/), etc.
+ - Roughly 7 days after users have been notified the update is available.
 
 ## Credit
 
-Users who report bugs will at their discretion (i.e. they do not have to be if they wish to remain anonymous) be credited for the discovery. Both in the [security advisory](https://github.com/jhuckaby/cronicle/security/advisories) and in our documentation.
+Users who report bugs will at their discretion (i.e. they do not have to be if they wish to remain anonymous) be credited for the discovery. Both in the [security advisory](https://github.com/corelevel/cronicle-classic/security/advisories) and in our documentation.

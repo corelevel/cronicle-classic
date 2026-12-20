@@ -1,5 +1,4 @@
 // Cronicle App
-// Author: Joseph Huckaby
 // Copyright (c) 2015 - 2018 Joseph Huckaby and PixlCore.com
 // MIT License
 

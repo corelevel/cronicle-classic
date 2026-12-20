@@ -4,7 +4,7 @@
 			"username": "admin",
 			"password": "$2a$10$VAF.FNvz1JqhCAB5rCh9GOa965eYWH3fcgWIuQFAmsZnnVS/.ye1y",
 			"full_name": "Administrator",
-			"email": "admin@cronicle.com",
+			"email": "admin@example.invalid",
 			"active": 1,
 			"modified": 1434125333,
 			"created": 1434125333,
@@ -146,7 +146,7 @@
 			{
 				"action": "bundleCompress",
 				"uglify": false,
-				"header": "/* Copyright (c) PixlCore.com, MIT License. https://github.com/jhuckaby/Cronicle */",
+				"header": "/* Copyright (c) PixlCore.com, MIT License. https://github.com/corelevel/cronicle-classic */",
 				"dest_bundle": "htdocs/js/_combo.js",
 				"html_file": "htdocs/index.html",
 				"match_key": "COMBINE_SCRIPT",
@@ -163,11 +163,11 @@
 			{
 				"action": "printMessage",
 				"lines": [
-					"Welcome to Cronicle!",
+					"Welcome to Cronicle Classic!",
 					"First time installing?  You should configure your settings in '/opt/cronicle/conf/config.json'.",
 					"Next, if this is a master server, type: '/opt/cronicle/bin/control.sh setup' to init storage.",
 					"Then, to start the service, type: '/opt/cronicle/bin/control.sh start'.",
-					"For full docs, please visit: http://github.com/jhuckaby/Cronicle",
+					"For full docs, please visit: https://github.com/corelevel/cronicle-classic",
 					"Enjoy!"
 				]
 			}
