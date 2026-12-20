@@ -92,7 +92,7 @@
 		"http_max_upload_size": 104857600,
 		"http_static_ttl": 3600,
 		"http_static_index": "index.html",
-		"http_server_signature": "Cronicle 1.0",
+		"http_server_signature": "Cronicle Classic",
 		"http_gzip_text": true,
 		"http_timeout": 30,
 		"http_regex_json": "(text|javascript|js|json)",
