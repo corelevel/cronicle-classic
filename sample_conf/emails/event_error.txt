@@ -1,6 +1,6 @@
 To: [/notify_fail]
 From: [/config/email_from]
-Subject: ⚠️ Cronicle Classic Event Error: [/title]
+Subject: Cronicle Classic Event Error: [/title]
 
 Date/Time: [/nice_date_time]
 Event Title: [/title]

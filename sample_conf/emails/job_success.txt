@@ -1,6 +1,6 @@
 To: [/notify_success]
 From: [/config/email_from]
-Subject: ✅ Cronicle Classic Job Completed Successfully: [/event_title]
+Subject: Cronicle Classic Job Completed Successfully: [/event_title]
 
 Date/Time: [/nice_date_time]
 Event Title: [/event_title]

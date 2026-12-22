@@ -604,7 +604,7 @@ Cronicle Classic has an embedded web server which handles serving up the user in
 
 Changing the `http_port` is probably the most common thing you will want to customize. For example, if you don't have anything else running on port 80, you will probably want to change it to that, so you can access the UI without entering a port number.
 
-This is also where you can enable HTTPS, if you want the UI to be SSL encrypted. Set the `https` property to `1` to enable, and configure the `https_port` as you see fit (the standard HTTPS port is `443`). You will have to supply your own SSL certificate files (sample self-signed certs are provided for testing, but they will generate browser warnings).
+This is also where you can enable HTTPS, if you want the UI to be SSL encrypted. Set the `https` property to `1` to enable, and configure the `https_port` as you see fit (the standard HTTPS port is `443`). You will have to supply your own SSL certificate files. Refer to the [OpenSSL](https://openssl-library.org) documentation for instructions on how to generate a certificate.
 
 When both `https` and `https_force` are enabled, outgoing worker API requests and cluster Socket.IO connections also use HTTPS and the `https_port`, unless `remote_server_port` overrides the port. Enabling `https` alone leaves these connections on HTTP. Worker certificates must be trusted by the connecting server and valid for the hostname or IP address used to connect.
 
