@@ -54,7 +54,7 @@ As soon as your Plugin is launched as a sub-process, a JSON document is piped to
 	"command": "/usr/local/bin/my-plugin.js",
 	"event": "3c182051",
 	"now": 1449431125,
-	"log_file": "/opt/cronicle/logs/jobs/jihuxvagi01.log",
+	"log_file": "/opt/cronicle-classic/logs/jobs/jihuxvagi01.log",
 	"params": {
 		"myparam1": "90",
 		"myparam2": "Value"

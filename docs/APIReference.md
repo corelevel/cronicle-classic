@@ -632,7 +632,7 @@ Example response:
 		"plugin_title": "Test Plugin",
 		"category_title": "Test Cat",
 		"nice_target": "joeretina.local",
-		"log_file": "/opt/cronicle/logs/jobs/jiiqjexr701.log",
+		"log_file": "/opt/cronicle-classic/logs/jobs/jiiqjexr701.log",
 		"pid": 11743,
 		"progress": 1,
 		"cpu": {

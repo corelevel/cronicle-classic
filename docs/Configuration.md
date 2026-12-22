@@ -59,10 +59,10 @@
 The main Cronicle Classic configuration file is in JSON format, and can be found here:
 
 ```
-/opt/cronicle/conf/config.json
+/opt/cronicle-classic/conf/config.json
 ```
 
-Please edit this file directly. It will not be touched by any upgrades. A pristine copy of the default configuration can always be found here: `/opt/cronicle/sample_conf/config.json`.
+Please edit this file directly. It will not be touched by any upgrades. A pristine copy of the default configuration can always be found here: `/opt/cronicle-classic/sample_conf/config.json`.
 
 ## Basics
 
@@ -126,7 +126,7 @@ The install script will automatically set to this to a random string for you, bu
 
 ### log_dir
 
-The directory where logs will be written, before they are archived. This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle`) or a full path to a custom location. It defaults to `logs` (i.e. `/opt/cronicle/logs`).
+The directory where logs will be written, before they are archived. This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle-classic`) or a full path to a custom location. It defaults to `logs` (i.e. `/opt/cronicle-classic/logs`).
 
 ### log_filename
 
@@ -140,19 +140,19 @@ This is an array of column IDs to log. You are free to reorder or remove some of
 
 Every night at midnight (local server time), the logs can be archived (gzipped) to a separate location. This parameter specifies the path, and the directory naming / filenaming convention of the archive files. It can utilize date placeholders including `[yyyy]`, `[mm]` and `[dd]`.
 
-This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle`) or a full path to a custom location. It defaults to `logs/archives/[yyyy]/[mm]/[dd]/[filename]-[yyyy]-[mm]-[dd].log.gz`.
+This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle-classic`) or a full path to a custom location. It defaults to `logs/archives/[yyyy]/[mm]/[dd]/[filename]-[yyyy]-[mm]-[dd].log.gz`.
 
 ### copy_job_logs_to
 
 Your job logs (i.e. the output from Plugins) are stored separately from the main Cronicle Classic log files. They are actually written to the Cronicle Classic storage system, and made available in the UI. This parameter allows you to copy them to a separate directory on disk, presumably for some kind of log processing system (such as [Splunk](http://www.splunk.com/)) to then pick them up, index them, etc. It is optional, and defaults to disabled.
 
-This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle`) or a full path to a custom location.
+This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle-classic`) or a full path to a custom location.
 
 ### queue_dir
 
 The queue directory is used internally for misc. background tasks, such as handling detached jobs sending messages back to the daemon. You shouldn't ever have to deal with this directly, and the directory is auto-created on install. 
 
-This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle`) or a full path to a custom location.
+This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle-classic`) or a full path to a custom location.
 
 Cronicle Classic sets this directory to mode `0700` at startup, owned by the daemon account. Queue files contain trusted internal instructions, so please keep the directory and its parent directories under trusted administrator control. The detached job helper runs as the daemon account to send updates, while the plugin itself uses its configured user, group, working directory, and environment.
 
@@ -162,7 +162,7 @@ When upgrading from a release with a world-writable queue, let existing detached
 
 The PID file is simply a text file containing the Process ID of the main Cronicle Classic daemon. It is used by the `control.sh` script to stop the daemon, and detect if it is running. You should never have to deal with this file directly, and it defaults to living in the `logs` directory which is auto-created.
 
-This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle`) or a full path to a custom location. However, it should probably not be changed, as the `control.sh` script expects it to live in `logs/cronicled.pid`.
+This can be a partial path, relative to the Cronicle Classic base directory (`/opt/cronicle-classic`) or a full path to a custom location. However, it should probably not be changed, as the `control.sh` script expects it to live in `logs/cronicled.pid`.
 
 ### debug_level
 
@@ -436,7 +436,7 @@ The default storage method is to use local disk (can also be an NFS mount, for m
 }
 ```
 
-The `base_dir` is the base directory to store everything under. It can be a fully-qualified filesystem path, or a relative path to the Cronicle Classic base directory (e.g. `/opt/cronicle`). In this case it will be `/opt/cronicle/data`.
+The `base_dir` is the base directory to store everything under. It can be a fully-qualified filesystem path, or a relative path to the Cronicle Classic base directory (e.g. `/opt/cronicle-classic`). In this case it will be `/opt/cronicle-classic/data`.
 
 For more details on using the Filesystem as a backing store, please read the [Local Filesystem section in the pixl-server-storage docs](https://github.com/jhuckaby/pixl-server-storage#local-filesystem).
 
@@ -472,14 +472,14 @@ Note that for Couchbase Server v5.0+ (Couchbase Node SDK 2.5+), you will have to
 You'll also need to install the npm [couchbase](https://www.npmjs.com/package/couchbase) module, but it **must be version 2**:
 
 ```
-cd /opt/cronicle
+cd /opt/cronicle-classic
 npm install couchbase@2.6.12
 ```
 
 After configuring Couchbase, you'll need to run the Cronicle Classic setup script manually, to recreate all the base storage records needed to bootstrap the system:
 
 ```
-/opt/cronicle/bin/control.sh setup
+/opt/cronicle-classic/bin/control.sh setup
 ```
 
 ### Amazon S3
@@ -526,7 +526,7 @@ It is recommended that you always set the S3 `fileExtensions` property to `true`
 After configuring S3, you'll need to run the Cronicle Classic setup script manually, to recreate all the base storage records needed to bootstrap the system:
 
 ```
-/opt/cronicle/bin/control.sh setup
+/opt/cronicle-classic/bin/control.sh setup
 ```
 
 Regarding S3 costs, with a typical setup running ~30 events per hour (about ~25,000 events per month), this translates to approximately 350,000 S3 PUTs plus 250,000 S3 GETs, or about $2 USD per month. Add in 100GB of data storage and it's another $3.

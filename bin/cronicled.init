@@ -17,4 +17,8 @@
 
 PATH=/sbin:/bin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:$PATH
 
-/opt/cronicle/bin/control.sh $1
+install_dir=/opt/cronicle-classic
+if [ ! -x "$install_dir/bin/control.sh" ]; then
+	install_dir=/opt/cronicle
+fi
+exec "$install_dir/bin/control.sh" "$@"

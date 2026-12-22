@@ -12,8 +12,8 @@ var os = require('os');
 var cp = require('child_process');
 
 var installer_version = '1.5';
-var base_dir = '/opt/cronicle';
-var log_dir = base_dir + '/logs';
+var base_dir = '/opt/cronicle-classic';
+var legacy_dir = '/opt/cronicle';
 var log_file = '';
 var gh_repo = 'corelevel/cronicle-classic';
 var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
@@ -78,6 +78,27 @@ if (process.getuid() != 0) {
 	die( "The Cronicle Classic auto-installer must be run as root." );
 }
 
+function installedPackage(dir) {
+	var manifest = path.join(dir, 'package.json');
+	try {
+		var pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+		if (pkg && (pkg.name === 'cronicle' || pkg.name === 'cronicle-classic') && pkg.version) return pkg;
+		if (dir === base_dir) die("Unrecognized application in " + manifest);
+	}
+	catch (err) {
+		if (err.code !== 'ENOENT') die("Cannot read " + manifest + ": " + err);
+	}
+	return null;
+}
+
+var installed = installedPackage(base_dir);
+if (!installed) {
+	installed = installedPackage(legacy_dir);
+	if (installed) base_dir = legacy_dir;
+}
+var log_dir = base_dir + '/logs';
+print("Installation directory: " + base_dir + "\n");
+
 // create base and log directories
 try { cp.execSync( "mkdir -p " + base_dir + " && chmod 775 " + base_dir ); }
 catch (err) { die("Failed to create base directory: " + base_dir + ": " + err); }
@@ -97,19 +118,9 @@ print(
 
 process.chdir( base_dir );
 
-var is_preinstalled = false;
-var cur_version = '';
+var is_preinstalled = !!installed;
+var cur_version = installed && installed.version;
 var new_version = process.argv[2] || '';
-
-try {
-	var stats = fs.statSync( base_dir + '/package.json' );
-	var json = require( base_dir + '/package.json' );
-	if (json && json.version) {
-		cur_version = json.version;
-		is_preinstalled = true;
-	}
-}
-catch (err) {;}
 
 var is_running = false;
 if (is_preinstalled) {
@@ -169,7 +180,7 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 	}
 	
 	// sanity check
-	if (is_preinstalled && (cur_version == new_version)) {
+	if (is_preinstalled && installed.name === 'cronicle-classic' && (cur_version == new_version)) {
 		if (process.argv[2]) print( "\nVersion " + cur_version + " is already installed.\n\n" );
 		else print( "\nVersion " + cur_version + " is already installed, and is the latest.\n\n" );
 		process.exit(0);

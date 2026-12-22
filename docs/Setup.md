@@ -16,11 +16,11 @@ Please note that Cronicle Classic currently only works on POSIX-compliant operat
 
 Cronicle Classic also requires NPM to be preinstalled. Now, this is typically bundled with and automatically installed with Node.js, but if you install Node.js by hand, you may have to install NPM yourself.
 
-To install Cronicle Classic under `/opt/cronicle/`, run these commands as root:
+To install Cronicle Classic under `/opt/cronicle-classic/`, run these commands as root:
 
 ```
-mkdir -p /opt/cronicle
-cd /opt/cronicle
+mkdir -p /opt/cronicle-classic
+cd /opt/cronicle-classic
 curl -fL https://github.com/corelevel/cronicle-classic/archive/refs/heads/master.tar.gz | tar zxvf - --strip-components 1
 npm install
 node bin/build.js dist
@@ -30,7 +30,7 @@ This installs the fork's `master` branch. For a tagged release, use its source a
 
 # Setup
 
-If this is your first time installing, please read the [Configuration](Configuration.md) section first. You'll likely want to customize a few configuration parameters in the `/opt/cronicle/conf/config.json` file before proceeding. At the very least, you should set these properties:
+If this is your first time installing, please read the [Configuration](Configuration.md) section first. You'll likely want to customize a few configuration parameters in the `/opt/cronicle-classic/conf/config.json` file before proceeding. At the very least, you should set these properties:
 
 | Key | Description |
 |-----|-------------|
@@ -46,7 +46,7 @@ Now then, the only other decision you have to make is what to use as a storage b
 With that out of the way, run the following script to initialize the storage system. You only need to do this once, *and only on the primary server*. Do not run this on any worker servers:
 
 ```
-/opt/cronicle/bin/control.sh setup
+/opt/cronicle-classic/bin/control.sh setup
 ```
 
 Among other things, this creates an administrator user account you can use to login right away. The username is `admin` and the password is `admin`. It is recommended you change the password as soon as possible, for security purposes (or just create your own administrator account and delete `admin`).
@@ -54,7 +54,7 @@ Among other things, this creates an administrator user account you can use to lo
 At this point you should be able to start the service and access the web UI. Enter this command:
 
 ```
-/opt/cronicle/bin/control.sh start
+/opt/cronicle-classic/bin/control.sh start
 ```
 
 Give it a minute to decide to become primary, then send your browser to the server on the correct port:
@@ -107,7 +107,7 @@ You must set the [web_direct_connect](Configuration.md#web_direct_connect) confi
 
 For teams setting up multi-server clusters, here are some operational concerns to keep in mind:
 
-* All servers should have the same exact configuration file (`/opt/cronicle/conf/config.json`).
+* All servers should have the same exact configuration file (`/opt/cronicle-classic/conf/config.json`).
 * All servers need to have correct clocks (timezones do not matter, clock sync does).
 * Server auto-discovery happens via UDP broadcast on port 3014 (by default). This is not required.
 * The primary server will also open TCP [WebSocket](https://en.wikipedia.org/wiki/WebSocket) connections to each worker on the web server port.

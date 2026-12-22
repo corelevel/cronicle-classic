@@ -17,8 +17,10 @@
 Here are all the Cronicle Classic services available to you on the command line. Most of these are accessed via the following shell script:
 
 ```
-/opt/cronicle/bin/control.sh [COMMAND]
+/opt/cronicle-classic/bin/control.sh [COMMAND]
 ```
+
+For installations upgraded in place under `/opt/cronicle`, use that directory in the examples below.
 
 Here are all the accepted commands:
 
@@ -42,25 +44,25 @@ Here are all the accepted commands:
 To start the service, use the `start` command:
 
 ```
-/opt/cronicle/bin/control.sh start
+/opt/cronicle-classic/bin/control.sh start
 ```
 
 And to stop it, the `stop` command:
 
 ```
-/opt/cronicle/bin/control.sh stop
+/opt/cronicle-classic/bin/control.sh stop
 ```
 
 You can also issue a quick stop + start with the `restart` command:
 
 ```
-/opt/cronicle/bin/control.sh restart
+/opt/cronicle-classic/bin/control.sh restart
 ```
 
 The `status` command will tell you if the service is running or not:
 
 ```
-/opt/cronicle/bin/control.sh status
+/opt/cronicle-classic/bin/control.sh status
 ```
 
 ## Environment Variables
@@ -91,14 +93,14 @@ Almost every [configuration property](Configuration.md) can be overridden using 
 Storage maintenance automatically runs every morning at 4 AM local server time (this is [configurable](Configuration.md#maintenance) if you want to change it). The operation is mainly for deleting expired records, and pruning lists that have grown too large. However, if the Cronicle Classic service was stopped and you missed a day or two, you can force it to run at any time. Just execute this command on your primary server:
 
 ```
-/opt/cronicle/bin/control.sh maint
+/opt/cronicle-classic/bin/control.sh maint
 ```
 
 This will run maintenance for the current day. However, if the service was down for more than one day, please run the command for each missed day, providing the date in `YYYY-MM-DD` format:
 
 ```
-/opt/cronicle/bin/control.sh maint 2015-10-29
-/opt/cronicle/bin/control.sh maint 2015-10-30
+/opt/cronicle-classic/bin/control.sh maint 2015-10-29
+/opt/cronicle-classic/bin/control.sh maint 2015-10-30
 ```
 
 ## Recover Admin Access
@@ -106,7 +108,7 @@ This will run maintenance for the current day. However, if the service was down 
 Lost access to your admin account? You can create a new temporary administrator account on the command-line. Just execute this command on your primary server:
 
 ```
-/opt/cronicle/bin/control.sh admin USERNAME PASSWORD
+/opt/cronicle-classic/bin/control.sh admin USERNAME PASSWORD
 ```
 
 Replace `USERNAME` with the desired username, and `PASSWORD` with the desired password for the new account. Note that the new user will not show up in the main list of users in the UI. But you will be able to login using the provided credentials. This is more of an emergency operation, just to allow you to get back into the system. *This is not a good way to create permanent users*. Once you are logged back in, you should consider creating another account from the UI, then deleting the emergency admin account.
@@ -118,14 +120,14 @@ Cronicle Classic will automatically register itself as a system service when it 
 If you do **not** want Cronicle Classic to automatically start itself on boot, you can disable it with this command:
 
 ```sh
-cd /opt/cronicle
+cd /opt/cronicle-classic
 npm run unboot
 ```
 
 If you change your mind and want to reenable it, use this command:
 
 ```sh
-cd /opt/cronicle
+cd /opt/cronicle-classic
 npm run boot
 ```
 
@@ -133,10 +135,20 @@ npm run boot
 
 ## Upgrading Cronicle Classic
 
+The Classic auto-installer first checks `/opt/cronicle-classic` for an installed application, then checks `/opt/cronicle`. It upgrades the first Cronicle or Cronicle Classic installation it finds. A fresh installation uses `/opt/cronicle-classic`. The installer prints the selected directory before making changes.
+
+To switch an original Cronicle installation to Classic, back up the installation and its storage, then run the **Classic** installer as root on each server:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js | node
+```
+
+For the commands below, use the path to your installed Classic control script.
+
 Run the following command on each server to upgrade from the [Cronicle Classic repository](https://github.com/corelevel/cronicle-classic):
 
 ```
-/opt/cronicle/bin/control.sh upgrade
+/opt/cronicle-classic/bin/control.sh upgrade
 ```
 
 The installer selects the newest release in the fork’s release list. If the list is empty, it installs the fork’s `master` branch. It will not affect your data storage, users, or configuration settings. All those will be preserved and imported to the new version.
@@ -144,13 +156,13 @@ The installer selects the newest release in the fork’s release list. If the li
 Alternately, you can specify the exact version you want to upgrade (or downgrade) to:
 
 ```
-/opt/cronicle/bin/control.sh upgrade <version>
+/opt/cronicle-classic/bin/control.sh upgrade <version>
 ```
 
 If you upgrade to the `HEAD` version, this will install the latest code from the fork’s `master` branch. Note that this is primarily for developers or beta-testers, and is likely going to contain bugs. Use at your own risk:
 
 ```
-/opt/cronicle/bin/control.sh upgrade HEAD
+/opt/cronicle-classic/bin/control.sh upgrade HEAD
 ```
 
 ## Data Import and Export
@@ -160,7 +172,7 @@ Cronicle Classic can import and export data via the command-line, to/from a plai
 To export your Cronicle Classic data, issue this command on your primary server:
 
 ```
-/opt/cronicle/bin/control.sh export /path/to/cronicle-data-backup.txt --verbose
+/opt/cronicle-classic/bin/control.sh export /path/to/cronicle-data-backup.txt --verbose
 ```
 
 The `--verbose` flag makes it emit some extra information to the console. Omit that if you want it to run silently. Omit the filename if you want it to export the data to STDOUT instead of a file.
@@ -168,7 +180,7 @@ The `--verbose` flag makes it emit some extra information to the console. Omit t
 To import data back into the system, **first make sure Cronicle Classic is stopped on all servers**, and then run this command:
 
 ```
-/opt/cronicle/bin/control.sh import /path/to/cronicle-data-backup.txt
+/opt/cronicle-classic/bin/control.sh import /path/to/cronicle-data-backup.txt
 ```
 
 If you want daily backups of the data which auto-expire after a year, a simple shell script can do it for ya:
@@ -180,7 +192,7 @@ BACKUP_DIR="/backup/cronicle/data"
 BACKUP_FILE="$BACKUP_DIR/backup-$DATE_STAMP.txt"
 
 mkdir -p $BACKUP_DIR
-/opt/cronicle/bin/control.sh export $BACKUP_FILE --verbose
+/opt/cronicle-classic/bin/control.sh export $BACKUP_FILE --verbose
 find $BACKUP_DIR -mtime +365 -type f -exec rm -v {} \;
 ```
 
@@ -233,7 +245,7 @@ When you are ready to proceed, make sure you **shut down Cronicle Classic** on a
 All good? Okay then, on your Cronicle Classic primary server as root (superuser), issue this command:
 
 ```
-/opt/cronicle/bin/control.sh migrate
+/opt/cronicle-classic/bin/control.sh migrate
 ```
 
 The following command-line arguments are supported:
