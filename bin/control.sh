@@ -134,7 +134,8 @@ do
 		exit
 	;;
 	upgrade)
-		node $HOMEDIR/bin/install.js $2 || exit 1
+		shift
+		node "$HOMEDIR/bin/install.js" "$@" || exit 1
 		exit
 	;;
 	migrate)

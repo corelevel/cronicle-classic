@@ -6,7 +6,6 @@
 
 var path = require('path');
 var fs = require('fs');
-var util = require('util');
 var os = require('os');
 var cp = require('child_process');
 
@@ -22,7 +21,24 @@ var legacy_dir = '/opt/cronicle';
 var log_file = '';
 var gh_repo = 'corelevel/cronicle-classic';
 var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
-var gh_head_tarball_url = 'https://github.com/' + gh_repo + '/archive/refs/heads/master.tar.gz';
+var args = process.argv.slice(2);
+var branch = 'master';
+var requestedVersion = '';
+if (args.length === 2 && args[0] === '--branch') {
+	branch = args[1];
+	var invalidPart = branch.split('/').some(part => !part || part.startsWith('.') || part.endsWith('.lock'));
+	if (invalidPart || branch.startsWith('-') || branch.endsWith('.') || branch === '@' ||
+		branch.includes('..') || branch.includes('@{') || /[\x00-\x20\x7f~^:?*\[\\]/.test(branch)) {
+		console.error('Invalid branch name: ' + branch);
+		process.exit(1);
+	}
+}
+else if (args.length === 1 && /^\d/.test(args[0])) requestedVersion = args[0];
+else if (args.length && !(args.length === 1 && args[0].toUpperCase() === 'HEAD')) {
+	console.error('Usage: node install.js [--branch <name> | <version> | HEAD]');
+	process.exit(1);
+}
+
 
 // don't allow npm to delete these (ugh)
 var packages_to_check = ['couchbase', 'redis', 'ioredis', 'ioredis-timeout', 'sqlite3'];
@@ -126,7 +142,7 @@ process.chdir( base_dir );
 
 var is_preinstalled = !!installed;
 var cur_version = installed && installed.version;
-var new_version = process.argv[2] || '';
+var new_version = requestedVersion || branch;
 
 var is_running = false;
 if (is_preinstalled) {
@@ -138,63 +154,34 @@ if (is_preinstalled) {
 	catch (err) {;}
 }
 
-print( "Fetching release list...\n");
-logonly( "Releases URL: " + gh_releases_url + "\n" );
+if (requestedVersion) {
+	print("Fetching release list...\n");
+	logonly("Releases URL: " + gh_releases_url + "\n");
+	cp.exec('curl -fsSL "' + gh_releases_url + '"', function(err, stdout) {
+		if (err) die("Failed to fetch release list: " + err);
+		var releases;
+		try { releases = JSON.parse(stdout); }
+		catch (err) { die("Failed to parse JSON from GitHub: " + err); }
+		if (!Array.isArray(releases)) die("Unexpected response from GitHub Releases API");
+		var release = releases.find(rel => rel.tag_name.replace(/^\D+/, '') === requestedVersion);
+		if (!release) die("Release not found: " + requestedVersion);
+		install(release.tarball_url.replace(/[^\w:/.-]+/g, ''));
+	});
+}
+else {
+	install('https://github.com/' + gh_repo + '/archive/refs/heads/' + branch.split('/').map(encodeURIComponent).join('/') + '.tar.gz');
+}
 
-cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
-	if (err) {
-		print( stdout.toString() );
-		warn( stderr.toString() );
-		die("Failed to fetch release list: " + gh_releases_url + ": " + err);
-	}
-	
-	var releases = null;
-	try { releases = JSON.parse( stdout.toString() ); }
-	catch (err) {
-		die("Failed to parse JSON from GitHub: " + gh_releases_url + ": " + err);
-	}
-	
-	// util.isArray is DEPRECATED??? Nooooooooode!
-	var isArray = Array.isArray || util.isArray;
-	if (!isArray(releases)) die("Unexpected response from GitHub Releases API: " + gh_releases_url + ": Not an array");
-	
-	var release = null;
-	for (var idx = 0, len = releases.length; idx < len; idx++) {
-		var rel = releases[idx];
-		var ver = rel.tag_name.replace(/^\D+/, '');
-		rel.version = ver;
-		
-		if (!new_version || (ver == new_version)) { 
-			release = rel; 
-			new_version = ver; 
-			idx = len; 
-		}
-	} // foreach release
-	
-	if (!release) {
-		// no release found -- use HEAD rev?
-		if (!new_version || new_version.match(/HEAD/i)) {
-			new_version = 'HEAD';
-			release = {
-				version: new_version,
-				tarball_url: gh_head_tarball_url
-			};
-		}
-		else {
-			die("Release not found: " + new_version);
-		}
-	}
-	
+function install(tarball_url) {
 	// sanity check
-	if (is_preinstalled && installed.name === 'cronicle-classic' && (cur_version == new_version)) {
-		if (process.argv[2]) print( "\nVersion " + cur_version + " is already installed.\n\n" );
-		else print( "\nVersion " + cur_version + " is already installed, and is the latest.\n\n" );
+	if (requestedVersion && is_preinstalled && installed.name === 'cronicle-classic' && cur_version === requestedVersion) {
+		print("\nVersion " + cur_version + " is already installed.\n\n");
 		process.exit(0);
 	}
 	
 	// proceed with installation
-	if (is_preinstalled) print("Upgrading " + displayName + " from v"+cur_version+" to v"+new_version+"...\n");
-	else print("Installing " + displayName + " v"+new_version+"...\n");
+	if (is_preinstalled) print("Upgrading " + displayName + " from v"+cur_version+" to "+new_version+"...\n");
+	else print("Installing " + displayName + " "+new_version+"...\n");
 	
 	if (is_running) {
 		print("\n");
@@ -204,10 +191,9 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 	}
 	
 	// download tarball and expand into current directory
-	var tarball_url = release.tarball_url.replace(/[^\w\:\/\.\-]+/g, '');
 	logonly( "Tarball URL: " + tarball_url + "\n" );
 	
-	cp.exec('curl -L "' + tarball_url + '" | tar zxf - --strip-components 1', function (err, stdout, stderr) {
+	cp.exec('curl -fL "' + tarball_url + '" | tar zxf - --strip-components 1', function (err, stdout, stderr) {
 		if (err) {
 			print( stdout.toString() );
 			warn( stderr.toString() );
@@ -292,4 +278,4 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 			} ); // build.js
 		} ); // npm
 	} ); // download
-} ); // releases api
+}

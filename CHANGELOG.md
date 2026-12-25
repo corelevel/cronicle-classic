@@ -10,7 +10,7 @@ Cronicle Classic starts its release series at v0.1.0, based on Cronicle v0.9.149
 
 - **Node.js 26.0.0 or later is required** on every primary and worker. The daemon and installer exit on older versions.
 - The generated systemd unit is now `cronicleclassic.service`. On an in-place upgrade, check whether `cronicle.service` is still enabled and update scripts or monitoring that use the old name. Non-root npm installs now skip startup service registration.
-- To switch from upstream Cronicle, install the fork explicitly. The existing `bin/control.sh upgrade` command uses the installer already on disk. After migration, it fetches Cronicle Classic releases, and `upgrade HEAD` fetches the fork’s `master` branch.
+- To switch from upstream Cronicle, install the fork explicitly. The existing `bin/control.sh upgrade` command uses the installer already on disk. After migration, `upgrade` defaults to the fork’s `master` branch. Use `upgrade --branch dev` for the development branch or `upgrade <version>` for a tagged release.
 
 ### Dependencies
 

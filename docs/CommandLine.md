@@ -143,6 +143,12 @@ To switch an original Cronicle installation to Classic, back up the installation
 curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js | node
 ```
 
+The installer uses the `master` branch by default. To install from `dev`, pass `--branch dev` to the installer. The dash after `node` tells Node.js to read the installer from standard input.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js | node - --branch dev
+```
+
 For the commands below, use the path to your installed Classic control script.
 
 Run the following command on each server to upgrade from the [Cronicle Classic repository](https://github.com/corelevel/cronicle-classic):
@@ -151,7 +157,7 @@ Run the following command on each server to upgrade from the [Cronicle Classic r
 /opt/cronicle-classic/bin/control.sh upgrade
 ```
 
-The installer selects the newest release in the fork’s release list. If the list is empty, it installs the fork’s `master` branch. It will not affect your data storage, users, or configuration settings. All those will be preserved and imported to the new version.
+This upgrades to the latest code on `master`. To upgrade from another branch, run `bin/control.sh upgrade --branch dev` with the desired branch name. Branch selection applies to one invocation. It will not affect your data storage, users, or configuration settings. All those will be preserved and imported to the new version.
 
 Alternately, you can specify the exact version you want to upgrade (or downgrade) to:
 
