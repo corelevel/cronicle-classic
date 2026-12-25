@@ -62,7 +62,7 @@ The main Cronicle Classic configuration file is in JSON format, and can be found
 /opt/cronicle-classic/conf/config.json
 ```
 
-Please edit this file directly. It will not be touched by any upgrades. A pristine copy of the default configuration can always be found here: `/opt/cronicle-classic/sample_conf/config.json`.
+Please edit this file directly. When converting an upstream Cronicle installation, the installer removes the stock `client.name` value of `Cronicle` so the web interface uses the Classic display name. Custom titles are preserved. A pristine copy of the default configuration can always be found here: `/opt/cronicle-classic/sample_conf/config.json`.
 
 ## Basics
 

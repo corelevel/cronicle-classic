@@ -172,6 +172,32 @@ else {
 	install('https://github.com/' + gh_repo + '/archive/refs/heads/' + branch.split('/').map(encodeURIComponent).join('/') + '.tar.gz');
 }
 
+function migrateClientTitle() {
+	var configFile = fs.realpathSync(path.join(base_dir, 'conf/config.json'));
+	var source = fs.readFileSync(configFile, 'utf8');
+	// Preserve numeric literals, including values outside JS integer precision.
+	var config = JSON.parse(source, (key, value, context) =>
+		typeof value === 'number' ? JSON.rawJSON(context.source) : value
+	);
+	if (config.client?.name !== 'Cronicle') return;
+
+	// Classic supplies its display name when the title has no explicit override.
+	delete config.client.name;
+	var stat = fs.statSync(configFile);
+	var tempDir = fs.mkdtempSync(path.join(path.dirname(configFile), '.cronicle-title-'));
+	var tempFile = path.join(tempDir, 'config.json');
+	try {
+		fs.writeFileSync(tempFile, JSON.stringify(config, null, '\t') + '\n', { mode: 0o600 });
+		fs.chownSync(tempFile, stat.uid, stat.gid);
+		fs.chmodSync(tempFile, stat.mode & 0o7777);
+		fs.renameSync(tempFile, configFile);
+	}
+	finally {
+		fs.rmSync(tempDir, { recursive: true, force: true });
+	}
+	print("Migrated the default web title to " + displayName + ".\n");
+}
+
 function install(tarball_url) {
 	// sanity check
 	if (requestedVersion && is_preinstalled && installed.name === 'cronicle-classic' && cur_version === requestedVersion) {
@@ -250,6 +276,10 @@ function install(tarball_url) {
 					}
 					else {
 						if (is_preinstalled) restore_packages();
+						if (installed.name === 'Cronicle') {
+							try { migrateClientTitle(); }
+							catch (err) { die("Failed to migrate the web title in conf/config.json: " + (err.code || err.name)); }
+						}
 						print("Upgrade complete.\n\n");
 						
 						if (is_running) {
