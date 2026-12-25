@@ -195,7 +195,6 @@ function migrateClientTitle() {
 	finally {
 		fs.rmSync(tempDir, { recursive: true, force: true });
 	}
-	print("Migrated the default web title to " + displayName + ".\n");
 }
 
 function install(tarball_url) {
