@@ -103,7 +103,7 @@ function installedPackage(dir) {
 	var manifest = path.join(dir, 'package.json');
 	try {
 		var pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-		if (pkg && (pkg.name === 'cronicle' || pkg.name === 'cronicle-classic') && pkg.version) return pkg;
+		if (pkg && (pkg.name === 'Cronicle' || pkg.name === 'cronicle-classic') && pkg.version) return pkg;
 		if (dir === base_dir) die("Unrecognized application in " + manifest);
 	}
 	catch (err) {
