@@ -33,7 +33,7 @@ app.extend({
 		
 		// allow visible app name to be changed in config
 		this.name = config.name;
-		$('#d_header_title').html( '<b>' + this.name + '</b>' );
+		$('#d_header_title b, #d_footer_name').text(this.name);
 		
 		// hit the master server directly from now on
 		this.setMasterHostname( resp.master_hostname );

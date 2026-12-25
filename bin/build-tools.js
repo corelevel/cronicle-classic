@@ -5,6 +5,7 @@
 // Can also compact & bundle JS/CSS together for distribution.
 // Copyright (c) 2015 Joseph Huckaby, MIT License.
 
+const { displayName } = require('../package.json');
 var path = require('path');
 var fs = require('fs');
 var zlib = require('zlib');
@@ -339,5 +340,6 @@ var addToServerStartup = exports.addToServerStartup = function addToServerStartu
 var printMessage = exports.printMessage = function printMessage( args, callback ) {
 	// output a message to the console
 	// use process.stdout.write because console.log has been redirected to a file.
-	process.stdout.write( "\n" + args.lines.join("\n") + "\n\n" );
+	const message = args.lines.join("\n").replaceAll("[displayName]", () => displayName);
+	process.stdout.write( "\n" + message + "\n\n" );
 };

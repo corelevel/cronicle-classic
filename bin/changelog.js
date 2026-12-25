@@ -2,6 +2,7 @@
 
 // Build Cronicle CHANGELOG.md file
 
+const { displayName } = require('../package.json');
 var fs = require('fs');
 var Path = require('path');
 var cp = require('child_process');
@@ -23,7 +24,7 @@ if (!debug && porcelain.length) {
 var tags = cp.execSync('git tag --list --sort=version:refname', { encoding: 'utf8' }).trim().split(/\n/).reverse();
 
 var md = '';
-md += "# Cronicle Changelog\n";
+md += "# " + displayName + " Changelog\n";
 
 var last_tag = tags.pop();
 if (!tags.length) {

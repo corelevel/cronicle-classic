@@ -6,6 +6,8 @@ import path from 'node:path';
 import os from 'node:os';
 import { configureTestServer, testEnv } from '../scripts/installation';
 
+import { displayName } from '../package.json';
+
 const test = base.extend<{}, { serverURL: string }>({
 	serverURL: [async ({}, use) => {
 		const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'cronicle-browser-'));
@@ -21,7 +23,7 @@ const test = base.extend<{}, { serverURL: string }>({
 			const stopped = once(server, 'exit');
 			try {
 				await expect.poll(async () => {
-					if (server.exitCode !== null) throw Error('Cronicle exited during startup');
+					if (server.exitCode !== null) throw Error(displayName + ' exited during startup');
 					return fetch(url).then(res => res.ok).catch(() => false);
 				}).toBe(true);
 				await use(url);

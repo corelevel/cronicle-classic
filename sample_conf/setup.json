@@ -163,7 +163,7 @@
 			{
 				"action": "printMessage",
 				"lines": [
-					"Welcome to Cronicle Classic!",
+					"Welcome to [displayName]!",
 					"First time installing?  You should configure your settings in '/opt/cronicle-classic/conf/config.json'.",
 					"Next, if this is a master server, type: '/opt/cronicle-classic/bin/control.sh setup' to init storage.",
 					"Then, to start the service, type: '/opt/cronicle-classic/bin/control.sh start'.",

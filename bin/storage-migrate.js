@@ -5,7 +5,7 @@
 // Released under the MIT License
 
 // Instructions:
-// Edit your Cronicle conf/config.json file, and make a copy of the `Storage` element.
+// Edit your Cronicle Classic conf/config.json file, and make a copy of the `Storage` element.
 // Name the copy `NewStorage`, and put all the new settings in there, that you are migrating to.
 
 // Command-Line Usage:
@@ -16,6 +16,7 @@
 
 // After completion, delete `Storage`, and rename `NewStorage` to `Storage`, and you're migrated.
 
+const { displayName } = require('../package.json');
 var Path = require('path');
 var os = require('os');
 var fs = require('fs');
@@ -52,11 +53,11 @@ var StorageMigrator = {
 		} );
 		
 		print("\n");
-		this.logPrint(1, "Cronicle Storage Migration Script v" + this.version + " starting up");
+		this.logPrint(1, displayName + " Storage Migration Script v" + this.version + " starting up");
 		this.logPrint(2, "Starting storage engines");
 		
-		if (!config.Storage) this.fatal("Your Cronicle configuration lacks a 'Storage' property");
-		if (!config.NewStorage) this.fatal("Your Cronicle configuration lacks a 'NewStorage' property.");
+		if (!config.Storage) this.fatal("Your " + displayName + " configuration lacks a 'Storage' property");
+		if (!config.NewStorage) this.fatal("Your " + displayName + " configuration lacks a 'NewStorage' property.");
 		
 		if (config.uid && (process.getuid() != 0)) {
 			this.fatal( "Must be root to use the storage migration script." );
@@ -65,7 +66,7 @@ var StorageMigrator = {
 		// check pid file
 		if (config.pid_file) try {
 			var pid = fs.readFileSync( config.pid_file, 'utf8' );
-			if (pid && process.kill(Number(pid), 0)) this.fatal("Please shut down Cronicle before migrating storage.");
+			if (pid && process.kill(Number(pid), 0)) this.fatal("Please shut down " + displayName + " before migrating storage.");
 		}
 		catch (e) {;}
 		
@@ -230,7 +231,7 @@ var StorageMigrator = {
 				
 				// Note: we are deliberately skipping the cleanup master hash, e.g. _cleanup/expires
 				// This is only needed for records that CHANGE their expiration after the fact,
-				// which never happens with Cronicle.
+				// which never happens with Cronicle Classic.
 				
 				self.waitForQueue();
 			}

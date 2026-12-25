@@ -1,6 +1,5 @@
-// Cronicle Classic Auto Installer
+// Cronicle Auto Installer
 // Copyright (c) 2015 - 2023 Joseph Huckaby, MIT License.
-// https://github.com/corelevel/cronicle-classic
 
 // To install, issue this command as root:
 // curl -s "https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js" | node
@@ -11,6 +10,12 @@ var util = require('util');
 var os = require('os');
 var cp = require('child_process');
 
+// The bootstrap installer can also be piped to Node before a package exists.
+var displayName = 'Scheduler';
+var localManifest = path.resolve(__dirname, '../package.json');
+if (path.isAbsolute(__filename) && fs.existsSync(localManifest)) {
+	displayName = JSON.parse(fs.readFileSync(localManifest, 'utf8')).displayName || displayName;
+}
 var installer_version = '1.5';
 var base_dir = '/opt/cronicle-classic';
 var legacy_dir = '/opt/cronicle';
@@ -25,20 +30,20 @@ var packages_to_rescue = {};
 
 // Fail before downloading or installing anything when the runtime cannot start Cronicle Classic.
 if (parseInt(process.versions.node, 10) < 26) {
-	console.error("\nERROR: You are using an incompatible version of Node.js (" + process.version + ").  Cronicle Classic requires v26.0.0 or later.  Instructions: https://nodejs.org/en/download/package-manager\n");
+	console.error("\nERROR: You are using an incompatible version of Node.js (" + process.version + ").  " + displayName + " requires v26.0.0 or later.  Instructions: https://nodejs.org/en/download/package-manager\n");
 	process.exit(1);
 }
 
 // Error out if we have low memory
 if ((os.totalmem() < 64 * 1024 * 1024) && !process.env['CRONICLE_DANGER']) {
-	console.error("\nERROR: The current machine has less than 64 MB of total RAM.  Cronicle Classic will likely fail to install successfully under such low memory conditions.\n\nTo ignore this error and attempt the install anyway, set a CRONICLE_DANGER environment variable.  Do this at your own risk.\n");
+	console.error("\nERROR: The current machine has less than 64 MB of total RAM.  " + displayName + " will likely fail to install successfully under such low memory conditions.\n\nTo ignore this error and attempt the install anyway, set a CRONICLE_DANGER environment variable.  Do this at your own risk.\n");
 	process.exit(1);
 }
 
 // make sure we have NPM available
 try { cp.execSync('which npm'); }
 catch (err) {
-	console.error("\nERROR: NPM cannot be found.  Cronicle Classic requires both Node.js and NPM to be preinstalled.  Instructions: https://nodejs.org/en/download/\n");
+	console.error("\nERROR: NPM cannot be found.  " + displayName + " requires both Node.js and NPM to be preinstalled.  Instructions: https://nodejs.org/en/download/\n");
 	process.exit(1);
 }
 
@@ -75,7 +80,7 @@ var logonly = function(msg) {
 };
 
 if (process.getuid() != 0) {
-	die( "The Cronicle Classic auto-installer must be run as root." );
+	die( "The " + displayName + " auto-installer must be run as root." );
 }
 
 function installedPackage(dir) {
@@ -96,6 +101,7 @@ if (!installed) {
 	installed = installedPackage(legacy_dir);
 	if (installed) base_dir = legacy_dir;
 }
+if (installed && installed.displayName) displayName = installed.displayName;
 var log_dir = base_dir + '/logs';
 print("Installation directory: " + base_dir + "\n");
 
@@ -111,7 +117,7 @@ log_file = log_dir + '/install.log';
 logonly( "\nStarting install run: " + (new Date()).toString() + "\n" );
 
 print( 
-	"\nCronicle Installer v" + installer_version + "\n" + 
+	"\n" + displayName + " Installer v" + installer_version + "\n" +
 	"Copyright (c) 2015 - 2022 PixlCore.com. MIT Licensed.\n" + 
 	"Log File: " + log_file + "\n\n" 
 );
@@ -187,13 +193,13 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 	}
 	
 	// proceed with installation
-	if (is_preinstalled) print("Upgrading Cronicle Classic from v"+cur_version+" to v"+new_version+"...\n");
-	else print("Installing Cronicle Classic v"+new_version+"...\n");
+	if (is_preinstalled) print("Upgrading " + displayName + " from v"+cur_version+" to v"+new_version+"...\n");
+	else print("Installing " + displayName + " v"+new_version+"...\n");
 	
 	if (is_running) {
 		print("\n");
 		try { cp.execSync( base_dir + "/bin/control.sh stop", { stdio: 'inherit' } ); }
-		catch (err) { die("Failed to stop Cronicle Classic: " + err); }
+		catch (err) { die("Failed to stop " + displayName + ": " + err); }
 		print("\n");
 	}
 	
@@ -212,8 +218,8 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 		}
 		
 		try {
-			var stats = fs.statSync( base_dir + '/package.json' );
-			var json = require( base_dir + '/package.json' );
+			var json = JSON.parse(fs.readFileSync(base_dir + '/package.json', 'utf8'));
+			if (json.displayName) displayName = json.displayName;
 		}
 		catch (err) {
 			die("Failed to download package: " + tarball_url + ": " + err);
@@ -262,7 +268,7 @@ cp.exec('curl -s "' + gh_releases_url + '"', function (err, stdout, stderr) {
 						
 						if (is_running) {
 							try { cp.execSync( base_dir + "/bin/control.sh start", { stdio: 'inherit' } ); }
-							catch (err) { die("Failed to start Cronicle Classic: " + err); }
+							catch (err) { die("Failed to start " + displayName + ": " + err); }
 							print("\n");
 						}
 					}

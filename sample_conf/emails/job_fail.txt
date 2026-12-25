@@ -1,6 +1,6 @@
 To: [/notify_fail]
 From: [/config/email_from]
-Subject: Cronicle Classic Job Failed: [/event_title]
+Subject: [/config/client/name] Job Failed: [/event_title]
 
 Date/Time: [/nice_date_time]
 Event Title: [/event_title]
@@ -33,4 +33,4 @@ Event Notes:
 [/notes]
 
 Regards,
-The Cronicle Classic Team
+The [/config/client/name] Team

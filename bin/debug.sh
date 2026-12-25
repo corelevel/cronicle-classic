@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Start Cronicle in debug mode
+# Start Cronicle Classic in debug mode
 # No daemon fork, and all logs emitted to stdout
 # Add --master to force instant master on startup
 

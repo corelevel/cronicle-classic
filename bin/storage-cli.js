@@ -4,6 +4,7 @@
 // Copyright (c) 2015 Joseph Huckaby
 // Released under the MIT License
 
+const { displayName } = require('../package.json');
 var path = require('path');
 var cp = require('child_process');
 var os = require('os');
@@ -77,7 +78,7 @@ if (!cmd.toString().match(/^(export|get|fetch|view|cat|list_get|list_info)$/)) {
 	}
 	catch (err) {;}
 	if (is_running && !args.force) {
-		print( "ERROR: Please stop Cronicle before running this script.\n" );
+		print( "ERROR: Please stop " + displayName + " before running this script.\n" );
 		process.exit(1);
 	}
 }
@@ -477,7 +478,7 @@ function export_data(file) {
 	var stream = file ? fs.createWriteStream(file) : process.stdout;
 	
 	// file header (for humans)
-	var file_header = "# Cronicle Data Export v1.0\n" + 
+	var file_header = "# " + displayName + " Data Export v1.0\n" +
 		"# Hostname: " + hostname + "\n" + 
 		"# Date/Time: " + (new Date()).toString() + "\n" + 
 		"# Format: KEY - JSON\n\n";
@@ -570,7 +571,7 @@ function export_data(file) {
 function import_data(file) {
 	// import storage data from specified file or stdin
 	// one record per line: KEY - JSON
-	print( "\nCronicle Data Importer v1.0\n" );
+	print( "\n" + displayName + " Data Importer v1.0\n" );
 	if (file) print( "Importing from file: " + file + "\n" );
 	else print( "Importing from STDIN\n" );
 	print( "\n" );

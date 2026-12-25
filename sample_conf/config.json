@@ -1,6 +1,6 @@
 {
 	"base_app_url": "http://localhost:3012",
-	"email_from": "admin@localhost",
+	"email_from": "admin@example.invalid",
 	"smtp_hostname": "localhost",
 	"smtp_port": 25,
 	"max_emails_per_day": 0,
@@ -48,7 +48,6 @@
 	},
 	
 	"client": {
-		"name": "Cronicle Classic",
 		"debug": 1,
 		"default_password_type": "password",
 		"privilege_list": [
@@ -92,7 +91,6 @@
 		"http_max_upload_size": 104857600,
 		"http_static_ttl": 3600,
 		"http_static_index": "index.html",
-		"http_server_signature": "Cronicle Classic",
 		"http_gzip_text": true,
 		"http_timeout": 30,
 		"http_regex_json": "(text|javascript|js|json)",
