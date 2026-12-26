@@ -137,13 +137,13 @@ npm run boot
 
 The Classic auto-installer first checks `/opt/cronicle-classic` for an installed application, then checks `/opt/cronicle`. It upgrades the first Cronicle or Cronicle Classic installation it finds. A fresh installation uses `/opt/cronicle-classic`. The installer prints the selected directory before making changes.
 
-To switch an original Cronicle installation to Classic, back up the installation and its storage, then run the **Classic** installer as root on each server:
+To switch an original Cronicle installation to Classic, back up the installation and its storage, stop the Cronicle daemon on each server, then run the **Classic** installer as root on each server:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js | node
 ```
 
-Before upgrading, the installer checks the running Cronicle daemon's effective UID. If it is root (UID 0), the installer prints a warning and records it in the installation log. The upgrade continues with the existing service account. If the daemon has already stopped, the installer reports that it could not verify the previous user.
+The installer checks the Cronicle PID file and stops the upgrade if the daemon is still running. After shutdown it checks the configured daemon UID and, on Linux, the legacy systemd service account. It prints and logs a warning if those settings indicate *root* or if the previous user cannot be determined. These settings describe how the daemon is configured to start. They cannot establish which account last ran it.
 
 The installer uses the `master` branch by default. To install from `dev`, pass `--branch dev` to the installer. The dash after `node` tells Node.js to read the installer from standard input.
 

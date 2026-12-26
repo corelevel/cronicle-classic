@@ -161,7 +161,7 @@ var cur_version = installed && installed.version;
 var new_version = requestedVersion || branch;
 
 var is_running = false;
-if (is_preinstalled) {
+if (is_preinstalled && installed.name !== 'Cronicle') {
 	var pid_file = log_dir + '/cronicled.pid';
 	try {
 		var pid = fs.readFileSync(pid_file, 'utf8').trim();
@@ -170,29 +170,61 @@ if (is_preinstalled) {
 	catch (err) {;}
 }
 
-if (installed && installed.name === 'Cronicle') reportLegacyServiceUser();
+if (installed && installed.name === 'Cronicle') checkLegacyDaemonBeforeUpgrade();
 
-function reportLegacyServiceUser() {
+function checkLegacyDaemonBeforeUpgrade() {
 	var config;
 	try { config = JSON.parse(fs.readFileSync('conf/config.json', 'utf8')); }
-	catch (err) { /* The default PID path can still identify a live daemon. */ }
-	var daemonPidFile = process.env.CRONICLE_pid_file || config?.pid_file || pid_file;
-	try {
-		var daemonPid = fs.readFileSync(daemonPidFile, 'utf8').trim();
-		if (/^[1-9]\d*$/.test(daemonPid)) {
-			// Check the title in the same snapshot as the effective UID in case a stale PID was reused.
-			var snapshot = cp.execFileSync('ps', ['-ww', '-p', daemonPid, '-o', 'uid=', '-o', 'args='],
-				{ encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+	catch (err) { die("Cannot read the legacy daemon configuration: " + err.message); }
+	var daemonPidFile = process.env.CRONICLE_pid_file || config.pid_file || path.join(log_dir, 'cronicled.pid');
+	var daemonPid;
+	try { daemonPid = fs.readFileSync(daemonPidFile, 'utf8').trim(); }
+	catch (err) {
+		if (err.code !== 'ENOENT') die("Cannot check the Cronicle PID file: " + err.message);
+	}
+	if (daemonPid) {
+		if (!/^[1-9]\d*$/.test(daemonPid)) die("Invalid Cronicle PID file: " + daemonPidFile);
+		try {
+			process.kill(Number(daemonPid), 0);
+		}
+		catch (err) {
+			if (err.code !== 'ESRCH') die("Cannot check the Cronicle process: " + err.message);
+			daemonPid = null;
+		}
+		if (daemonPid) {
+			var snapshot;
+			try {
+				snapshot = cp.execFileSync('ps', ['-ww', '-p', daemonPid, '-o', 'uid=', '-o', 'args='],
+					{ encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+			}
+			catch (err) { die("Cannot verify the process in the Cronicle PID file. Confirm shutdown and retry."); }
 			var match = /^(\d+)\s+Cronicle Server$/.exec(snapshot);
 			if (match) {
-				if (match[1] === '0') warn("WARNING: Cronicle is running as root (UID 0). This upgrade preserves its service account.\n");
-				else print("Cronicle is running as UID " + match[1] + ".\n");
-				return;
+				if (match[1] === '0') warn("WARNING: Cronicle is running as root (UID 0).\n");
+				die("Stop the Cronicle daemon before upgrading to Classic.");
 			}
 		}
 	}
-	catch (err) { /* The daemon may already have stopped. */ }
-	print("Could not verify Cronicle's previous runtime user. If it ran as root, this upgrade preserves that configuration.\n");
+
+	// A stopped process has no observable effective UID. Inspect the launch settings instead.
+	var serviceUser;
+	if (process.platform === 'linux') {
+		try {
+			var unit = cp.execFileSync('systemctl', ['show', 'cronicle.service', '--property=LoadState,User,DynamicUser'],
+				{ encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+			if (/^LoadState=loaded$/m.test(unit)) {
+				var user = /^User=(.*)$/m.exec(unit);
+				serviceUser = user?.[1] || (/^DynamicUser=yes$/m.test(unit) ? 'cronicle' : 'root');
+			}
+		}
+		catch (err) { /* Manual starts and other init systems may have no systemd unit. */ }
+	}
+	var configuredUid = config.uid;
+	var rootUser = user => user === 'root' || String(user) === '0';
+	if (serviceUser && !rootUser(serviceUser)) print("Cronicle service is configured to run as " + serviceUser + ".\n");
+	else if (configuredUid && !rootUser(configuredUid)) print("Cronicle has a configured daemon UID of " + configuredUid + ".\n");
+	else if (serviceUser || rootUser(configuredUid)) warn("WARNING: Cronicle is configured to run as root (UID 0). This upgrade preserves its service configuration.\n");
+	else warn("WARNING: Could not verify the stopped Cronicle daemon's previous user. If it was started as root, it ran as root.\n");
 }
 
 if (requestedVersion) {
