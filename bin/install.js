@@ -10,7 +10,7 @@ var os = require('os');
 var cp = require('child_process');
 
 // The bootstrap installer can also be piped to Node before a package exists.
-var displayName = 'Scheduler';
+var displayName = 'Cronicle Classic';
 var localManifest = path.resolve(__dirname, '../package.json');
 if (path.isAbsolute(__filename) && fs.existsSync(localManifest)) {
 	displayName = JSON.parse(fs.readFileSync(localManifest, 'utf8')).displayName || displayName;
