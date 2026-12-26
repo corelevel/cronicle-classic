@@ -1,0 +1,30 @@
+[Unit]
+Description=Cronicle Classic Scheduler
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=forking
+User=cronicle-classic
+Group=cronicle-classic
+WorkingDirectory=@ROOT_DIR@
+PIDFile=@ROOT_DIR@/logs/cronicled.pid
+
+ExecStart="@ROOT_DIR@/bin/control.sh" start
+ExecStop="@ROOT_DIR@/bin/control.sh" stop
+
+Restart=on-failure
+RestartSec=5s
+
+TimeoutStartSec=60s
+TimeoutStopSec=120s
+
+LimitNOFILE=65536
+KillMode=none
+OOMPolicy=continue
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

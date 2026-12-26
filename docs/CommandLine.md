@@ -115,7 +115,13 @@ Replace `USERNAME` with the desired username, and `PASSWORD` with the desired pa
 
 ## Server Startup
 
-Cronicle Classic will automatically register itself as a system service when it is first installed, so it will automatically start itself on server boot. This is done via the [pixl-boot](https://github.com/jhuckaby/pixl-boot) module, and it supports [Systemd](https://en.wikipedia.org/wiki/Systemd) if available, falling back to [Sysv Init](https://en.wikipedia.org/wiki/Init#SysV-style) or others.
+On a fresh systemd installation, Cronicle Classic renders `packaging/systemd/cronicleclassic.service.in` to `/etc/systemd/system/cronicleclassic.service`, reloads systemd, and enables the service at boot. Other supported init systems use pixl-boot.
+
+To supply your own unit on the first install, copy the shipped template, edit its directives, and pass the file to the installer. Use `@ROOT_DIR@` for the absolute Cronicle Classic installation directory. In command directives, double-quote the complete executable path, for example `ExecStart="@ROOT_DIR@/bin/control.sh" start`.
+
+```sh
+sudo node bin/install.js --unit-template /etc/cronicle/site.service.in
+```
 
 If you do **not** want Cronicle Classic to automatically start itself on boot, you can disable it with this command:
 
@@ -135,7 +141,7 @@ sudo npm run boot
 
 ## Upgrading Cronicle Classic
 
-The Classic auto-installer first checks `/opt/cronicle-classic` for an installed application, then checks `/opt/cronicle`. It upgrades the first Cronicle or Cronicle Classic installation it finds. A fresh installation uses `/opt/cronicle-classic`. The installer prints the selected directory before making changes.
+The Classic auto-installer first checks `/opt/cronicle-classic` for an installed application, then checks `/opt/cronicle`. It upgrades the first Cronicle or Cronicle Classic installation it finds. A fresh installation uses `/opt/cronicle-classic`. On an upgrade, the installer keeps the existing startup service. If your installation uses `cronicle.service`, continue managing it under that name after migration. The installer prints the selected directory before making changes.
 
 To switch an original Cronicle installation to Classic, back up the installation and its storage, stop the Cronicle daemon on each server, then run the **Classic** installer as root on each server:
 

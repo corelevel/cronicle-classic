@@ -22,6 +22,17 @@ var log_file = '';
 var gh_repo = 'corelevel/cronicle-classic';
 var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
 var args = process.argv.slice(2);
+var templateIndex = args.indexOf('--unit-template');
+var unitTemplate;
+if (templateIndex !== -1) {
+	var filename = args[templateIndex + 1];
+	if (!filename || filename.startsWith('--')) {
+		console.error('--unit-template requires a file path');
+		process.exit(1);
+	}
+	unitTemplate = path.resolve(filename);
+	args.splice(templateIndex, 2);
+}
 var branch = 'master';
 var requestedVersion = '';
 if (args.length === 2 && args[0] === '--branch') {
@@ -35,7 +46,7 @@ if (args.length === 2 && args[0] === '--branch') {
 }
 else if (args.length === 1 && /^\d/.test(args[0])) requestedVersion = args[0];
 else if (args.length && !(args.length === 1 && args[0].toUpperCase() === 'HEAD')) {
-	console.error('Usage: node install.js [--branch <name> | <version> | HEAD]');
+	console.error('Usage: node install.js [--branch <name> | <version> | HEAD] [--unit-template <file>]');
 	process.exit(1);
 }
 
@@ -63,7 +74,7 @@ catch (err) {
 	process.exit(1);
 }
 
-var restore_packages = function() {
+var restore_packages = function(installEnv) {
 	// restore packages that npm killed during upgrade
 	var cmd = "npm install";
 	var num_found = 0;
@@ -76,7 +87,7 @@ var restore_packages = function() {
 		fs.appendFileSync(log_file, "\nExecuting npm command to restore lost packages: " + cmd + "\n");
 		cmd += ' >>' + log_file + ' 2>&1';
 	}
-	cp.execSync(cmd);
+	cp.execSync(cmd, { env: installEnv });
 };
 
 var print = function(msg) { 
@@ -327,7 +338,7 @@ function install(tarball_url) {
 			if (err) {
 				print( stdout.toString() );
 				warn( stderr.toString() );
-				if (is_preinstalled) restore_packages();
+				if (is_preinstalled) restore_packages(installEnv);
 				die("Failed to install dependencies: " + err);
 			}
 			else {
@@ -335,14 +346,17 @@ function install(tarball_url) {
 			}
 			
 			// Run registration from the privileged bootstrap, independently of npm lifecycle hooks.
-			if ((!is_preinstalled || installed.name === 'Cronicle') && fs.existsSync('bin/register-service.sh')) {
+			if (!is_preinstalled && fs.existsSync('bin/register-service.sh')) {
 				print("Registering the startup service...\n");
 				try {
-					cp.execFileSync('sh', ['bin/register-service.sh'], { env: installEnv, stdio: 'inherit' });
+					var registerArgs = ['bin/register-service.sh'];
+					if (unitTemplate) registerArgs.push('--unit-template', unitTemplate);
+					cp.execFileSync('sh', registerArgs, { env: installEnv, stdio: 'inherit' });
 				}
 				catch (err) { die("Failed to register the startup service. See the error above."); }
 			}
-			else if (is_preinstalled && process.platform === 'linux' && fs.existsSync('/run/systemd/system')) {
+			else if (is_preinstalled && installed.name === 'cronicle-classic' && dedicatedAccount &&
+				process.platform === 'linux' && fs.existsSync('/run/systemd/system')) {
 				var unit = cp.spawnSync('systemctl', ['show', 'cronicleclassic.service', '--property=LoadState', '--value'], { encoding: 'utf8' });
 				if (unit.stdout?.trim() === 'not-found') {
 					warn("Startup service cronicleclassic.service is missing. To register it, run as root: npm --prefix " + base_dir + " run boot\n");
@@ -359,11 +373,11 @@ function install(tarball_url) {
 					if (err) {
 						print( stdout.toString() );
 						warn( stderr.toString() );
-						if (is_preinstalled) restore_packages();
+						if (is_preinstalled) restore_packages(installEnv);
 						die("Failed to run post-install: " + err);
 					}
 					else {
-						if (is_preinstalled) restore_packages();
+						if (is_preinstalled) restore_packages(installEnv);
 						if (installed.name === 'Cronicle') {
 							try { migrateClientTitle(); }
 							catch (err) { die("Failed to migrate the web title in conf/config.json: " + (err.code || err.name)); }

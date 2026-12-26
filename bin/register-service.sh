@@ -7,6 +7,15 @@ if [ "$(id -u)" != 0 ]; then
     exit 1
 fi
 
+template=packaging/systemd/cronicleclassic.service.in
+if [ "$#" -gt 0 ]; then
+    if [ "$#" -ne 2 ] || [ "$1" != --unit-template ]; then
+        echo "Usage: register-service.sh [--unit-template FILE]" >&2
+        exit 1
+    fi
+    template=$2
+fi
+
 account=cronicle-classic
 marker=.cronicle-service-account
 
@@ -45,6 +54,27 @@ if [ -f "$marker" ]; then
         chmod 700 "$dir"
     done
 fi
+if [ "$(uname -s)" = Linux ] && command -v systemctl >/dev/null 2>&1; then
+    unit=cronicleclassic.service
+    unit_dir=/etc/systemd/system
+    # Stage on the destination filesystem so replacement is atomic.
+    staging=$(mktemp -d "$unit_dir/.cronicleclassic.XXXXXX")
+    trap 'rm -rf "$staging"' EXIT
+    node bin/render-systemd-unit.js "$template" "$(pwd -P)" > "$staging/$unit"
+    chmod 644 "$staging/$unit"
+    if command -v systemd-analyze >/dev/null 2>&1; then
+        systemd-analyze verify "$staging/$unit"
+    fi
+    mv -f "$staging/$unit" "$unit_dir/$unit"
+    systemctl daemon-reload
+    systemctl enable "$unit"
+    exit 0
+fi
+if [ "$#" -gt 0 ]; then
+    echo "--unit-template requires Linux with systemd." >&2
+    exit 1
+fi
+
 # The pixl-boot CLI prints registration errors but exits successfully.
 exec node -e '
     const pkg = require("./package.json");
