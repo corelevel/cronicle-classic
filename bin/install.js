@@ -103,7 +103,8 @@ function installedPackage(dir) {
 	var manifest = path.join(dir, 'package.json');
 	try {
 		var pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-		if (pkg && (pkg.name === 'Cronicle' || pkg.name === 'cronicle-classic') && pkg.version) return pkg;
+		if (pkg && pkg.name === 'Cronicle') return pkg;
+		if (pkg && pkg.name === 'cronicle-classic' && pkg.version) return pkg;
 		if (dir === base_dir) die("Unrecognized application in " + manifest);
 	}
 	catch (err) {
@@ -112,10 +113,24 @@ function installedPackage(dir) {
 	return null;
 }
 
+function supportsClassicUpgrade(version) {
+	if (typeof version !== 'string') return false;
+	var match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[\w.-]+)?(?:\+[\w.-]+)?$/.exec(version);
+	if (!match) return false;
+	var [, major, minor, patch, prerelease] = match;
+	if (Number(major) !== 0) return true;
+	if (Number(minor) !== 9) return Number(minor) > 9;
+	return Number(patch) > 149 || (Number(patch) === 149 && !prerelease);
+}
+
 var installed = installedPackage(base_dir);
 if (!installed) {
 	installed = installedPackage(legacy_dir);
 	if (installed) base_dir = legacy_dir;
+}
+if (installed && installed.name === 'Cronicle' && !supportsClassicUpgrade(installed.version)) {
+	die("Detected Cronicle version " + JSON.stringify(installed.version ?? null) +
+		". Upgrade Cronicle to 0.9.149 or later before installing Cronicle Classic.");
 }
 if (installed && installed.displayName) displayName = installed.displayName;
 var log_dir = base_dir + '/logs';
