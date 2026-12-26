@@ -7,11 +7,11 @@ After=network-online.target
 Type=forking
 User=cronicle-classic
 Group=cronicle-classic
-WorkingDirectory=@ROOT_DIR@
-PIDFile=@ROOT_DIR@/logs/cronicled.pid
+WorkingDirectory=/opt/cronicle-classic
+PIDFile=/opt/cronicle-classic/logs/cronicled.pid
 
-ExecStart="@ROOT_DIR@/bin/control.sh" start
-ExecStop="@ROOT_DIR@/bin/control.sh" stop
+ExecStart=/opt/cronicle-classic/bin/control.sh start
+ExecStop=/opt/cronicle-classic/bin/control.sh stop
 
 Restart=on-failure
 RestartSec=5s

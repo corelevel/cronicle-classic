@@ -115,12 +115,10 @@ Replace `USERNAME` with the desired username, and `PASSWORD` with the desired pa
 
 ## Server Startup
 
-On a fresh systemd installation, Cronicle Classic renders `packaging/systemd/cronicleclassic.service.in` to `/etc/systemd/system/cronicleclassic.service`, reloads systemd, and enables the service at boot. Other supported init systems use pixl-boot.
-
-To supply your own unit on the first install, copy the shipped template, edit its directives, and pass the file to the installer. Use `@ROOT_DIR@` for the absolute Cronicle Classic installation directory. In command directives, double-quote the complete executable path, for example `ExecStart="@ROOT_DIR@/bin/control.sh" start`.
+On a fresh systemd installation, Cronicle Classic copies `packaging/systemd/cronicleclassic.service` to `/etc/systemd/system/cronicleclassic.service`, reloads systemd, and enables the service at boot. Other supported init systems use pixl-boot.
 
 ```sh
-sudo node bin/install.js --unit-template /etc/cronicle/site.service.in
+sudo node bin/install.js --unit-file /etc/cronicle/site.service
 ```
 
 If you do **not** want Cronicle Classic to automatically start itself on boot, you can disable it with this command:

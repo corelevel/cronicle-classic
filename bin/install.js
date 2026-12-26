@@ -22,16 +22,16 @@ var log_file = '';
 var gh_repo = 'corelevel/cronicle-classic';
 var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
 var args = process.argv.slice(2);
-var templateIndex = args.indexOf('--unit-template');
-var unitTemplate;
-if (templateIndex !== -1) {
-	var filename = args[templateIndex + 1];
+var unitFileIndex = args.indexOf('--unit-file');
+var unitFile;
+if (unitFileIndex !== -1) {
+	var filename = args[unitFileIndex + 1];
 	if (!filename || filename.startsWith('--')) {
-		console.error('--unit-template requires a file path');
+		console.error('--unit-file requires a file path');
 		process.exit(1);
 	}
-	unitTemplate = path.resolve(filename);
-	args.splice(templateIndex, 2);
+	unitFile = path.resolve(filename);
+	args.splice(unitFileIndex, 2);
 }
 var branch = 'master';
 var requestedVersion = '';
@@ -46,7 +46,7 @@ if (args.length === 2 && args[0] === '--branch') {
 }
 else if (args.length === 1 && /^\d/.test(args[0])) requestedVersion = args[0];
 else if (args.length && !(args.length === 1 && args[0].toUpperCase() === 'HEAD')) {
-	console.error('Usage: node install.js [--branch <name> | <version> | HEAD] [--unit-template <file>]');
+	console.error('Usage: node install.js [--branch <name> | <version> | HEAD] [--unit-file <file>]');
 	process.exit(1);
 }
 
@@ -350,7 +350,7 @@ function install(tarball_url) {
 				print("Registering the startup service...\n");
 				try {
 					var registerArgs = ['bin/register-service.sh'];
-					if (unitTemplate) registerArgs.push('--unit-template', unitTemplate);
+					if (unitFile) registerArgs.push('--unit-file', unitFile);
 					cp.execFileSync('sh', registerArgs, { env: installEnv, stdio: 'inherit' });
 				}
 				catch (err) { die("Failed to register the startup service. See the error above."); }

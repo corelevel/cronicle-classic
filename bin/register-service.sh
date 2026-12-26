@@ -7,13 +7,13 @@ if [ "$(id -u)" != 0 ]; then
     exit 1
 fi
 
-template=packaging/systemd/cronicleclassic.service.in
+unit_file=packaging/systemd/cronicleclassic.service
 if [ "$#" -gt 0 ]; then
-    if [ "$#" -ne 2 ] || [ "$1" != --unit-template ]; then
-        echo "Usage: register-service.sh [--unit-template FILE]" >&2
+    if [ "$#" -ne 2 ] || [ "$1" != --unit-file ]; then
+        echo "Usage: register-service.sh [--unit-file FILE]" >&2
         exit 1
     fi
-    template=$2
+    unit_file=$2
 fi
 
 account=cronicle-classic
@@ -60,8 +60,7 @@ if [ "$(uname -s)" = Linux ] && command -v systemctl >/dev/null 2>&1; then
     # Stage on the destination filesystem so replacement is atomic.
     staging=$(mktemp -d "$unit_dir/.cronicleclassic.XXXXXX")
     trap 'rm -rf "$staging"' EXIT
-    node bin/render-systemd-unit.js "$template" "$(pwd -P)" > "$staging/$unit"
-    chmod 644 "$staging/$unit"
+    install -m 0644 -- "$unit_file" "$staging/$unit"
     if command -v systemd-analyze >/dev/null 2>&1; then
         systemd-analyze verify "$staging/$unit"
     fi
@@ -71,7 +70,7 @@ if [ "$(uname -s)" = Linux ] && command -v systemctl >/dev/null 2>&1; then
     exit 0
 fi
 if [ "$#" -gt 0 ]; then
-    echo "--unit-template requires Linux with systemd." >&2
+    echo "--unit-file requires Linux with systemd." >&2
     exit 1
 fi
 
