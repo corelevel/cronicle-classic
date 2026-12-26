@@ -82,4 +82,4 @@ We stand on the shoulders of giants. Cronicle Classic was built using these awes
 
 # License
 
-See the [MIT License](LICENSE.md).
+See the [MIT License](LICENSE).
