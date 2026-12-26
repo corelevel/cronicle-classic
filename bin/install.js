@@ -223,7 +223,7 @@ function checkLegacyDaemonBeforeUpgrade() {
 	var rootUser = user => user === 'root' || String(user) === '0';
 	if (serviceUser && !rootUser(serviceUser)) print("Cronicle service is configured to run as " + serviceUser + ".\n");
 	else if (configuredUid && !rootUser(configuredUid)) print("Cronicle has a configured daemon UID of " + configuredUid + ".\n");
-	else if (serviceUser || rootUser(configuredUid)) warn("WARNING: Cronicle is configured to run as root (UID 0). This upgrade preserves its service configuration.\n");
+	else if (serviceUser || rootUser(configuredUid)) warn("WARNING: Cronicle is configured to run as root (UID 0). This upgrade preserves its service configuration. We recommend configuring the service to run under a dedicated non-root account such as cronicle-classic.\n");
 	else warn("WARNING: Could not verify the stopped Cronicle daemon's previous user. If it was started as root, it ran as root.\n");
 }
 
