@@ -4,6 +4,20 @@ Class.subclass( Page.Base, "Page.History", {
 	
 	default_sub: 'history',
 	
+	chartTimeAxis: function() {
+		return {
+			type: 'time',
+			ticks: { callback: function(label, index, ticks) {
+				return formatDateTime(ticks[index].value / 1000);
+			} }
+		};
+	},
+
+	chartTooltipTitle: function(items, data) {
+		var item = items[0];
+		return formatDateTime(data.datasets[item.datasetIndex].data[item.index].x / 1000);
+	},
+
 	onInit: function() {
 		// called once at page load
 		// var html = '';
@@ -115,7 +129,7 @@ Class.subclass( Page.Base, "Page.History", {
 				self.getNicePlugin( plugin, col_width ),
 				self.getNiceGroup( null, job.hostname, col_width ),
 				(job.code == 0) ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Success</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Error</span>',
-				get_nice_date_time( job.time_start, false, true ),
+				encode_entities(formatDateTime(job.time_start)),
 				get_text_from_seconds( job.elapsed, true, false )
 				// actions.join(' | ')
 			];
@@ -403,19 +417,7 @@ Class.subclass( Page.Base, "Page.History", {
 					text: ""
 				},
 				scales: {
-					xAxes: [{
-						type: "time",
-						display: true,
-						time: {
-							parser: 'MM/DD/YYYY HH:mm',
-							round: 'minute',
-							tooltipFormat: 'll hh:mm a'
-						},
-						scaleLabel: {
-							display: false,
-							labelString: 'Date'
-						}
-					}, ],
+					xAxes: [this.chartTimeAxis()],
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
@@ -434,6 +436,7 @@ Class.subclass( Page.Base, "Page.History", {
 					mode: 'nearest',
 					intersect: false,
 					callbacks: {
+						title: this.chartTooltipTitle,
 						label: function(tooltip, data) {
 							/** @type {number | string} */
 							var value = short_float(tooltip.yLabel);
@@ -513,19 +516,7 @@ Class.subclass( Page.Base, "Page.History", {
 					text: ""
 				},
 				scales: {
-					xAxes: [{
-						type: "time",
-						display: true,
-						time: {
-							parser: 'MM/DD/YYYY HH:mm',
-							round: 'minute',
-							tooltipFormat: 'll hh:mm a'
-						},
-						scaleLabel: {
-							display: false,
-							labelString: 'Date'
-						}
-					}, ],
+					xAxes: [this.chartTimeAxis()],
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
@@ -543,6 +534,7 @@ Class.subclass( Page.Base, "Page.History", {
 					mode: 'index',
 					intersect: false,
 					callbacks: {
+						title: this.chartTooltipTitle,
 						label: function(tooltip, data) {
 							return " " + datasets[tooltip.datasetIndex].label + ": " + short_float(tooltip.yLabel) + '%';
 						}
@@ -618,19 +610,7 @@ Class.subclass( Page.Base, "Page.History", {
 					text: ""
 				},
 				scales: {
-					xAxes: [{
-						type: "time",
-						display: true,
-						time: {
-							parser: 'MM/DD/YYYY HH:mm',
-							round: 'minute',
-							tooltipFormat: 'll hh:mm a'
-						},
-						scaleLabel: {
-							display: false,
-							labelString: 'Date'
-						}
-					}, ],
+					xAxes: [this.chartTimeAxis()],
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
@@ -648,6 +628,7 @@ Class.subclass( Page.Base, "Page.History", {
 					mode: 'index',
 					intersect: false,
 					callbacks: {
+						title: this.chartTooltipTitle,
 						label: function(tooltip, data) {
 							return " " + datasets[tooltip.datasetIndex].label + ": " + get_text_from_bytes(tooltip.yLabel);
 						}
@@ -714,7 +695,7 @@ Class.subclass( Page.Base, "Page.History", {
 				'<div class="td_big"><a href="#JobDetails?id=' + job.id + '"><b>' + self.getNiceJob(job) + '</b></a></div>',
 				self.getNiceGroup( null, job.hostname, col_width ),
 				(job.code == 0) ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Success</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Error</span>',
-				get_nice_date_time( job.time_start, false, true ),
+				encode_entities(formatDateTime(job.time_start)),
 				get_text_from_seconds( job.elapsed, true, false ),
 				'' + cpu_avg + '%',
 				get_text_from_bytes(mem_avg)

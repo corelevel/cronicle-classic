@@ -233,7 +233,7 @@ Class.add( Page.Admin, {
 			
 			/** @type {TableRow} */
 			var tds = [
-				'<div style="white-space:nowrap;">' + get_nice_date_time( item.epoch || 0, false, true ) + '</div>',
+				'<div style="white-space:nowrap;">' + encode_entities(formatDateTime(item.epoch || 0)) + '</div>',
 				'<div class="td_big" style="white-space:nowrap; font-size:12px; font-weight:normal;">' + item_type + '</div>',
 				'<div class="activity_desc">' + desc + '</div>',
 				'<div style="white-space:nowrap;">' + self.getNiceUsername(item, true) + '</div>',

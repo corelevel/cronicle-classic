@@ -972,7 +972,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		html += get_form_table_row( rc_classes, 'Time Machine', 
 			'<table cellspacing="0" cellpadding="0"><tr>' + 
 				'<td><input type="checkbox" id="fe_ee_rc_enabled" value="1" onChange="$P().toggle_rc_textfield(this.checked)"/></td><td><label for="fe_ee_rc_enabled">Set Event Clock:</label>&nbsp;</td>' + 
-				'<td><input type="text" id="fe_ee_rc_time" style="font-size:13px; width:180px;" disabled="disabled" value="'+$P().rc_get_short_date_time( rc_epoch )+'" data-epoch="' + rc_epoch + '" onFocus="this.blur()" onMouseUp="$P().rc_click()"/></td>' + 
+				'<td><input type="text" id="fe_ee_rc_time" style="font-size:13px; width:32ch;" disabled="disabled" value="'+encode_attrib_entities($P().rc_get_short_date_time( rc_epoch ))+'" data-epoch="' + rc_epoch + '" onFocus="this.blur()" onMouseUp="$P().rc_click()"/></td>' +
 				'<td><span id="s_ee_rc_reset" class="link addme" style="opacity:0" onMouseUp="$P().reset_rc_time_now()">&laquo; Reset</span></td>' + 
 			'</tr></table>' 
 		);
@@ -1130,7 +1130,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var self = this;
 		var html = '';
 		
-		html += '<div style="font-size:12px; color:#777; margin-bottom:20px;">Use this to import event timing settings from a <a href="https://en.wikipedia.org/wiki/Cron#CRON_expression" target="_blank">Crontab expression</a>.  This is a string comprising five (or six) fields separated by white space that represents a set of dates/times.  Example: <b>30 4 1 * *</b> (First day of every month at 4:30 AM)</div>';
+		html += '<div style="font-size:12px; color:#777; margin-bottom:20px;">Use this to import event timing settings from a <a href="https://en.wikipedia.org/wiki/Cron#CRON_expression" target="_blank">Crontab expression</a>.  This is a string comprising five (or six) fields separated by white space that represents a set of dates/times.  Example: <b>30 4 1 * *</b> (First day of every month at ' + formatScheduleTime(4, 30) + ')</div>';
 		
 		html += '<center><table>' + 
 			// get_form_table_spacer() + 
@@ -1255,8 +1255,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 	rc_get_short_date_time: function(epoch) {
 		// get short date/time with tz abbrev using moment
 		var tz = this.event.timezone || app.tz;
-		// return moment.tz( epoch * 1000, tz).format("MMM D, YYYY h:mm A z");
-		return moment.tz( epoch * 1000, tz).format("lll z");
+		return formatDateTime(epoch, tz);
 	},
 	
 	rc_click: function() {
@@ -1469,7 +1468,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			// show hours
 			var hour_items = [];
 			for (var idx = 0; idx < 24; idx++) {
-				hour_items.push([ idx, _hour_names[idx].toUpperCase() ]);
+				hour_items.push([ idx, formatScheduleTime(idx) ]);
 			}
 			
 			html += '<div class="timing_details_label">Hours</div>';

@@ -47,9 +47,6 @@ declare function get_form_table_caption(...args: any[]): string
 declare function get_form_table_row(...args: any[]): string
 declare function get_form_table_spacer(...args: any[]): string
 declare function get_inner_window_size(dom?: any): any
-declare function get_nice_date(...args: any[]): string
-declare function get_nice_date_time(...args: any[]): string
-declare function get_nice_time(...args: any[]): string
 declare function get_scroll_xy(dom?: any): any
 declare function get_text_from_bytes(bytes?: any, precision?: any): string
 declare function get_text_from_seconds(sec?: any, abbrev?: any, no_secondary?: any): string

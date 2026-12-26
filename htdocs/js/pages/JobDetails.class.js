@@ -101,10 +101,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 			job.description = "Job failed with code: " + job.code;
 		}
 		if (!job.code && (!job.description || job.description.replace(/\W+/, '').match(/^success(ful)?$/i))) {
-			job.description = "Job completed successfully at " + get_nice_date_time(job.time_end, false, true);
-			
-			// add timezone abbreviation
-			job.description += " " + moment.tz(job.time_end * 1000, app.tz).format('z');
+			job.description = "Job completed successfully at " + formatDateTime(job.time_end);
 		}
 		if (job.code && !job.description.match(/^\s*error/i)) {
 			var desc = job.description;
@@ -281,15 +278,15 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 				html += '<div class="info_label">JOB STARTED</div>';
 				html += '<div class="info_value">';
 					if ((job.time_start - job.now >= 60) && !event.multiplex && !job.source) {
-						html += '<span style="color:red" title="Scheduled Time: '+get_nice_date_time(job.now, false, true)+'">';
-						html += get_nice_date_time(job.time_start, false, true);
+						html += '<span style="color:red" title="Scheduled Time: '+encode_attrib_entities(formatDateTime(job.now))+'">';
+						html += encode_entities(formatDateTime(job.time_start));
 						html += '</span>';
 					}
-					else html += get_nice_date_time(job.time_start, false, true);
+					else html += encode_entities(formatDateTime(job.time_start));
 				html += '</div>';
 				
 				html += '<div class="info_label">JOB COMPLETED</div>';
-				html += '<div class="info_value">' + get_nice_date_time(job.time_end, false, true) + '</div>';
+				html += '<div class="info_value">' + encode_entities(formatDateTime(job.time_end)) + '</div>';
 				
 				html += '<div class="info_label">ELAPSED TIME</div>';
 				html += '<div class="info_value">' + get_text_from_seconds(job.elapsed, false, false) + '</div>';
@@ -403,7 +400,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		else {
 			var size = get_inner_window_size();
 			var iheight = size.height - 100;
-			html += '<iframe id="i_arch_job_log" style="width:100%; height:' + iheight + 'px; border:none;" frameborder="0" src="' + app.base_api_url + '/app/get_job_log?id=' + job.id + '&t=' + token + '"></iframe>';
+			html += '<iframe id="i_arch_job_log" style="width:100%; height:' + iheight + 'px; border:none;" frameborder="0" src="' + app.base_api_url + '/app/get_job_log?id=' + job.id + '&t=' + token + '&display=1"></iframe>';
 		}
 		
 		this.div.html( html );
@@ -850,7 +847,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 							
 			html += '<div style="float:left; width:25%;">';
 				html += '<div class="info_label">JOB STARTED</div>';
-				html += '<div class="info_value">' + get_nice_date_time(job.time_start, false, true) + '</div>';
+				html += '<div class="info_value">' + encode_entities(formatDateTime(job.time_start)) + '</div>';
 				
 				html += '<div class="info_label">ELAPSED TIME</div>';
 				var elapsed = Math.floor( Math.max( 0, app.epoch - job.time_start ) );
@@ -1109,6 +1106,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 				// now request log watch stream on target server
 				self.socket.emit( 'watch_job_log', {
 					token: resp.token,
+					display: true,
 					id: job.id
 				} );
 				

@@ -64,8 +64,8 @@ Class.add( Page.Admin, {
 				'<div class="td_big"><a href="#Admin?sub=edit_plugin&id='+plugin.id+'">' + self.getNicePlugin(plugin, col_width) + '</a></div>',
 				self.getNiceUsername(plugin, true, col_width),
 				num_events ? commify( num_events ) : '(None)',
-				'<span title="'+get_nice_date_time(plugin.created, true)+'">'+get_nice_date(plugin.created, true)+'</span>',
-				'<span title="'+get_nice_date_time(plugin.modified, true)+'">'+get_nice_date(plugin.modified, true)+'</span>',
+				encode_entities(formatDateTime(plugin.created)),
+				encode_entities(formatDateTime(plugin.modified)),
 				actions.join(' | ')
 			];
 			

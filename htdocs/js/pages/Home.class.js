@@ -269,8 +269,6 @@ Class.subclass( Page.Base, "Page.Home", {
 			
 			callback: function(stub, idx) {
 				var item = find_object( app.schedule, { id: stub.id } ) || {};
-				// var dargs = get_date_args( stub.epoch );
-				var margs = moment.tz(stub.epoch * 1000, item.timezone || app.tz);
 				
 				var actions = [
 					'<a href="#Schedule?sub=edit_event&id='+item.id+'"><b>Edit Event</b></a>'
@@ -296,8 +294,7 @@ Class.subclass( Page.Base, "Page.Home", {
 					self.getNiceCategory( cat, col_width ),
 					self.getNicePlugin( plugin, col_width ),
 					self.getNiceGroup( group, item.target, col_width ),
-					// dargs.hour12 + ':' + dargs.mi + ' ' + dargs.ampm.toUpperCase(),
-					margs.format("h:mm A z"),
+					encode_entities(formatDateTime(stub.epoch, item.timezone || app.tz)),
 					nice_countdown,
 					actions.join(' | ')
 				];

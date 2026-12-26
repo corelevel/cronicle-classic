@@ -1,3 +1,5 @@
+/// <reference lib="es2026.json" />
+
 // Configuration files are operator supplied. Storage engines accept additional options.
 interface CronicleConfig {
 	uid?: string | number

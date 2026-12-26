@@ -338,9 +338,9 @@ Class.subclass( Page, "Page.Base", {
 		html += '</fieldset></td>';
 		
 		// hours
-		var hour_items = _hour_names.map( function(value, idx) {
-			return [idx, value.toUpperCase().replace(/^(\d+)(\w+)$/, '$1 $2')];
-		} );
+		var hour_items = Array.from({ length: 24 }, function(_, hour) {
+			return [hour, formatScheduleTime(hour)];
+		});
 		html += '<td align="left"><fieldset class="dt_fs" style="margin-left:5px;"><legend>Hour</legend>';
 		html += '<select id="fe_dt_hour">' + render_menu_options(hour_items, margs.hour()) + '</select>';
 		html += '</fieldset></td>';

@@ -569,14 +569,11 @@ app.extend({
 		}
 		
 		// date/time in tab bar
-		// $('#d_tab_time, #d_scroll_time > span').html( get_nice_date_time( when, true, true ) );
 		var num_active = num_keys( app.activeJobs || {} );
 		var nice_active = commify(num_active) + ' ' + pluralize('Job', num_active);
 		if (!num_active) nice_active = "Idle";
 		
-		var format = config.clock_format === '12h' ? 'h:mm:ss A z' : 'HH:mm:ss z';
-		var time = moment.tz(when * 1000, app.tz).format(format);
-		$('#d_tab_time > span, #d_scroll_time > span').html(time + ' - ' + nice_active);
+		$('#d_tab_time > span, #d_scroll_time > span').text(formatDateTime(when) + ' - ' + nice_active);
 	},
 	
 	updateMasterSwitch: function() {
@@ -750,7 +747,7 @@ function get_pretty_int_list(arr, ranges) {
 		if (group.length) groups.push(group);
 		arr = [];
 		for (let idx = 0, len = groups.length; idx < len; idx++) {
-			var group = groups[idx];
+			group = groups[idx];
 			if (group.length == 1) arr.push( group[0] );
 			else if (group.length == 2) {
 				arr.push( group[0] );
@@ -764,6 +761,22 @@ function get_pretty_int_list(arr, ranges) {
 	
 	if (arr.length == 1) return arr[0].toString();
 	return arr.slice(0, arr.length - 1).join(', ') + ' and ' + arr[ arr.length - 1 ];
+}
+
+function formatDateTime(epoch, timezone = app.tz, pattern = config.date_time_format) {
+	return moment.tz(epoch * 1000, timezone).format(pattern);
+}
+
+function formatScheduleTime(hour, minute = null) {
+	// Recurring schedules have no date or UTC offset. Use the configured hour cycle.
+	var tokens = config.date_time_format.replace(/\[[^\]]*\]|\\./g, '').replace(/LTS|LT|LLLL|LLL|llll|lll/g, function(token) {
+		return moment.localeData().longDateFormat(token);
+	});
+	var hourToken = (tokens.match(/HH?|hh?|kk?/) || ['HH'])[0];
+	var period = tokens.match(/[aA]/);
+	var pattern = hourToken + (minute === null ? '' : ':mm');
+	if (hourToken[0] === 'h' && period) pattern += ' ' + period[0];
+	return formatDateTime(Number(hour) * 3600 + Number(minute) * 60, 'UTC', pattern);
 }
 
 function summarize_event_timing(timing, timezone) {
@@ -806,7 +819,7 @@ function summarize_event_timing(timing, timezone) {
 	var hour_str = '';
 	if (timing.hours && timing.hours.length) {
 		hour_str = get_pretty_int_list(timing.hours, true).replace(/(\d+)/g, function(m_all, m_g1) {
-			return _hour_names[ parseInt(m_g1) ];
+			return formatScheduleTime(m_g1);
 		});
 	}
 	
@@ -845,10 +858,7 @@ function summarize_event_timing(timing, timezone) {
 	
 	// compress single hour + single minute
 	if (timing.hours && timing.hours.length == 1 && timing.minutes && timing.minutes.length == 1) {
-		hour_str.match(/^(\d+)(\w+)$/);
-		var hr = RegExp.$1;
-		var ampm = RegExp.$2;
-		var new_str = hr + min_str + ampm;
+		var new_str = formatScheduleTime(timing.hours[0], timing.minutes[0]);
 		
 		if (mday_str || wday_str) groups.push( 'at ' + new_str );
 		else groups.push( 'daily at ' + new_str );

@@ -57,7 +57,7 @@ Class.add( Page.Admin, {
 				'<div style="">' + encode_entities(item.key) + '</div>',
 				item.active ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Active</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Suspended</span>',
 				self.getNiceUsername(item.username, true, col_width),
-				'<span title="'+get_nice_date_time(item.created, true)+'">'+get_nice_date(item.created, true)+'</span>',
+				encode_entities(formatDateTime(item.created)),
 				actions.join(' | ')
 			];
 		} );

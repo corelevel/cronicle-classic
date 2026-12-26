@@ -71,9 +71,9 @@ div.container {
 	position: fixed;
 	box-sizing: border-box;
 	top: -30px;
-	left: 100%;
-	margin-left: -180px;
-	width: 180px;
+	right: 0;
+	padding: 0 8px;
+	white-space: nowrap;
 	height: 20px;
 	line-height: 20px;
 	

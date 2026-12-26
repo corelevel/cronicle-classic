@@ -39,7 +39,7 @@
 		+ [job_log_max_size](#job_log_max_size)
 		+ [job_env](#job_env)
 		+ [server_comm_use_hostnames](#server_comm_use_hostnames)
-		+ [client.clock_format](#clientclock_format)
+		+ [client.date_time_format](#clientdate_time_format)
 		+ [web_direct_connect](#web_direct_connect)
 		+ [web_socket_use_hostnames](#web_socket_use_hostnames)
 		+ [socket_io_transports](#socket_io_transports)
@@ -335,9 +335,11 @@ Place any key/value pairs you want into the `job_env` object, and they will beco
 
 Setting this parameter to `true` will force the Cronicle Classic servers to connect to each other using hostnames rather than LAN IP addresses. This is mainly for special situations where your local server IP addresses may change, and you would prefer to rely on DNS instead. The default is `false` (disabled), meaning connect using IP addresses.
 
-### client.clock_format
+### client.date_time_format
 
-The web UI header clock defaults to 24-hour time (`19:24:05 EET`) when `clock_format` is set to `"24h"` or omitted. To display 12-hour time (`7:24:05 PM EET`), set `"clock_format": "12h"` inside the existing `client` object in `conf/config.json`.
+Set `date_time_format` inside the `client` object in `conf/config.json` to a Moment.js format string. The default is `YYYY-MM-DDTHH:mm:ss`, which displays a timestamp such as `2026-12-26T19:24:05`. Use `SSS` for milliseconds and `Z` for the numeric UTC offset. For a 12-hour display, use a pattern such as `YYYY-MM-DD h:mm:ss A Z`.
+
+The header, upcoming events, job and activity timestamps, chart labels and tooltips, admin lists, and Cronicle timestamps in the log viewer use this pattern. Recurring schedules and hour selectors use its hour cycle. 
 
 ### web_direct_connect
 
