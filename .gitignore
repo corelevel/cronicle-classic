@@ -22,3 +22,5 @@
 /.cronicle-build-*/
 /test-results/
 /playwright-report/
+/.cronicle-service-account
+/install.log

@@ -143,6 +143,8 @@ To switch an original Cronicle installation to Classic, back up the installation
 curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/bin/install.js | node
 ```
 
+Before upgrading, the installer checks the running Cronicle daemon's effective UID. If it is root (UID 0), the installer prints a warning and records it in the installation log. The upgrade continues with the existing service account. If the daemon has already stopped, the installer reports that it could not verify the previous user.
+
 The installer uses the `master` branch by default. To install from `dev`, pass `--branch dev` to the installer. The dash after `node` tells Node.js to read the installer from standard input.
 
 ```sh

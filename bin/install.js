@@ -137,14 +137,15 @@ var log_dir = base_dir + '/logs';
 print("Installation directory: " + base_dir + "\n");
 
 // create base and log directories
-try { cp.execSync( "mkdir -p " + base_dir + " && chmod 775 " + base_dir ); }
-catch (err) { die("Failed to create base directory: " + base_dir + ": " + err); }
+var dedicatedAccount = !installed || fs.existsSync(path.join(base_dir, '.cronicle-service-account'));
+try {
+	fs.mkdirSync(base_dir, { recursive: true, mode: 0o755 });
+	fs.mkdirSync(log_dir, { recursive: true, mode: 0o755 });
+}
+catch (err) { die("Failed to prepare installation directories: " + err); }
 
-try { cp.execSync( "mkdir -p " + log_dir + " && chmod 777 " + log_dir ); }
-catch (err) { die("Failed to create log directory: " + log_dir + ": " + err); }
-
-// start logging from this point onward
-log_file = log_dir + '/install.log';
+// Keep privileged installer output outside service-writable runtime directories.
+log_file = (dedicatedAccount ? base_dir : log_dir) + '/install.log';
 logonly( "\nStarting install run: " + (new Date()).toString() + "\n" );
 
 print( 
@@ -163,10 +164,35 @@ var is_running = false;
 if (is_preinstalled) {
 	var pid_file = log_dir + '/cronicled.pid';
 	try {
-		var pid = fs.readFileSync(pid_file, { encoding: 'utf8' });
-		is_running = process.kill( Number(pid), 0 );
+		var pid = fs.readFileSync(pid_file, 'utf8').trim();
+		if (/^[1-9]\d*$/.test(pid)) is_running = process.kill(Number(pid), 0);
 	}
 	catch (err) {;}
+}
+
+if (installed && installed.name === 'Cronicle') reportLegacyServiceUser();
+
+function reportLegacyServiceUser() {
+	var config;
+	try { config = JSON.parse(fs.readFileSync('conf/config.json', 'utf8')); }
+	catch (err) { /* The default PID path can still identify a live daemon. */ }
+	var daemonPidFile = process.env.CRONICLE_pid_file || config?.pid_file || pid_file;
+	try {
+		var daemonPid = fs.readFileSync(daemonPidFile, 'utf8').trim();
+		if (/^[1-9]\d*$/.test(daemonPid)) {
+			// Check the title in the same snapshot as the effective UID in case a stale PID was reused.
+			var snapshot = cp.execFileSync('ps', ['-ww', '-p', daemonPid, '-o', 'uid=', '-o', 'args='],
+				{ encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+			var match = /^(\d+)\s+Cronicle Server$/.exec(snapshot);
+			if (match) {
+				if (match[1] === '0') warn("WARNING: Cronicle is running as root (UID 0). This upgrade preserves its service account.\n");
+				else print("Cronicle is running as UID " + match[1] + ".\n");
+				return;
+			}
+		}
+	}
+	catch (err) { /* The daemon may already have stopped. */ }
+	print("Could not verify Cronicle's previous runtime user. If it ran as root, this upgrade preserves that configuration.\n");
 }
 
 if (requestedVersion) {
@@ -264,7 +290,7 @@ function install(tarball_url) {
 		});
 		
 		// install dependencies via npm
-		cp.exec(npm_cmd, function (err, stdout, stderr) {
+		cp.exec(npm_cmd, { env: { ...process.env, CRONICLE_INSTALL_UPGRADE: is_preinstalled ? '1' : '0' } }, function (err, stdout, stderr) {
 			if (err) {
 				print( stdout.toString() );
 				warn( stderr.toString() );

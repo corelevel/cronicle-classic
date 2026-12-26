@@ -5,3 +5,5 @@
 /queue
 /data
 /conf
+/.cronicle-service-account
+/install.log

@@ -13,9 +13,9 @@
 	},
 	"scripts": {
 		"test": "node scripts/unit.js",
-		"postinstall": "if [ \"$(id -u)\" = 0 ]; then pixl-boot install; fi",
+		"postinstall": "if [ \"$(id -u)\" = 0 ]; then sh bin/register-service.sh; fi",
 		"preuninstall": "pixl-boot uninstall",
-		"boot": "pixl-boot install",
+		"boot": "sh bin/register-service.sh",
 		"unboot": "pixl-boot uninstall",
 		"changelog": "node bin/changelog.js",
 		"typecheck": "tsc --noEmit && tsc -p tsconfig.browser.json --noEmit",

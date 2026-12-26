@@ -90,7 +90,7 @@ The columns are configurable via the [log_columns](Configuration.md#log_columns)
 
 Feel free to reorder or remove columns, but don't rename any. The IDs are special, and match up to keywords in the source code.
 
-By default, logging consists of several different files, each for a specific component of the system. After starting up Cronicle Classic, you will find these log files in the [log_dir](Configuration.md#log_dir) directory:
+Cronicle Classic writes its runtime logs to the [log_dir](Configuration.md#log_dir) directory. The table also lists the installation log.
 
 | Log Filename | Description |
 |--------------|-------------|
@@ -105,7 +105,7 @@ By default, logging consists of several different files, each for a specific com
 | `User.log` | The user component log will contain user related information such as logins and logouts. |
 | `WebServer.log` | The web server component log will contain information about HTTP requests and connections. |
 | `crash.log` | If Cronicle Classic crashed for any reason, you should find a date/time and stack trace in this log. |
-| `install.log` | Contains detailed installation notes from npm, and the build script. |
+| `install.log` | Records installer and build output. Services using the dedicated `cronicle-classic` account store this file in the installation directory. Older installations use `logs/install.log`. |
 
 The [log_filename](Configuration.md#log_filename) configuration property controls this, and by default it is set to the following:
 

@@ -34,6 +34,25 @@ PIDFILE=$HOMEDIR/logs/cronicled.pid
 # --------------------                              --------------------
 # ||||||||||||||||||||   END CONFIGURATION SECTION  ||||||||||||||||||||
 
+# Registered services and manual control commands use the same runtime account.
+# Keep the installer privileged so upgrades can replace root-owned code.
+if [ -f .cronicle-service-account ] && [ "${1:-}" != upgrade ]; then
+	service_uid=$(id -u cronicle-classic) || exit 1
+	if [ "$service_uid" = 0 ]; then
+		echo "The cronicle-classic service account must be non-root." >&2
+		exit 1
+	fi
+	if [ "$EUID" = 0 ]; then
+		if command -v runuser >/dev/null 2>&1; then
+			exec runuser -u cronicle-classic -- "$HOMEDIR/bin/control.sh" "$@"
+		fi
+		exec sudo -H -u cronicle-classic -- "$HOMEDIR/bin/control.sh" "$@"
+	elif [ "$EUID" != "$service_uid" ]; then
+		echo "Run this command as cronicle-classic or root." >&2
+		exit 1
+	fi
+fi
+
 # Support for nvm and it's bizarre path system
 [ ! -x "$(which node)" ] && [ -s ~/.nvm/nvm.sh ] && \. ~/.nvm/nvm.sh
 

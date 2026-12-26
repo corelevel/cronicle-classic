@@ -16,6 +16,8 @@ Please note that Cronicle Classic currently only works on POSIX-compliant operat
 
 Cronicle Classic also requires NPM to be preinstalled. Now, this is typically bundled with and automatically installed with Node.js, but if you install Node.js by hand, you may have to install NPM yourself.
 
+On a fresh Linux installation, the installer creates or reuses the `cronicle-classic` system account. The startup service, manual `bin/control.sh start`, storage setup, and scheduled jobs run as this user. Install Node.js where the service account can execute it. On macOS, create a non-root service account named `cronicle-classic` before installing as root.
+
 To install Cronicle Classic under `/opt/cronicle-classic/`, run these commands as root:
 
 ```
@@ -25,6 +27,8 @@ curl -fL https://github.com/corelevel/cronicle-classic/archive/refs/heads/master
 npm install
 node bin/build.js dist
 ```
+
+The service account owns the default `data/`, `logs/`, and `queue/` directories. If you configure other storage or log paths, grant the account write access to them. Give it read access to the configuration and any TLS keys it uses. Jobs that require another user’s privileges need a separately configured execution mechanism. Existing installations retain their service identity during upgrades.
 
 This installs the fork's `master` branch. For a tagged release, use its source archive from the [release list](https://github.com/corelevel/cronicle-classic/releases).
 

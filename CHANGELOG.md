@@ -8,6 +8,7 @@ Cronicle Classic starts its release series at v0.1.0, based on Cronicle v0.9.149
 
 ### Upgrade notes
 
+- Fresh Linux installations run the service and its jobs as the dedicated `cronicle-classic` system user. Upgrades preserve the existing service account.
 - Upgrading from upstream Cronicle to Cronicle Classic requires **Cronicle 0.9.149 or later**.
 - **Node.js 26.0.0 or later is required** on every primary and worker. The daemon and installer exit on older versions.
 - The generated systemd unit is now `cronicleclassic.service`. On an in-place upgrade, check whether `cronicle.service` is still enabled and update scripts or monitoring that use the old name. Non-root npm installs now skip startup service registration.

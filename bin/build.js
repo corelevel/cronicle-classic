@@ -28,13 +28,17 @@ if (setup.build[mode]) {
 process.chdir( path.dirname( __dirname ) );
 
 // make sure we have a logs dir
-mkdirp.sync( 'logs' );
-fs.chmodSync( 'logs', "755" );
+var installLog = 'install.log';
+if (!fs.existsSync('.cronicle-service-account')) {
+	mkdirp.sync('logs');
+	fs.chmodSync('logs', '755');
+	installLog = 'logs/install.log';
+}
 
 // log to file instead of console
 console.log = function(msg, data) {
 	if (data) msg += ' ' + JSON.stringify(data);
-	fs.appendFile( 'logs/install.log', msg + "\n", function() {} );
+	fs.appendFile( installLog, msg + "\n", function() {} );
 	if (mode == 'dev') process.stdout.write( msg + "\n" );
 };
 
