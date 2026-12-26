@@ -20,7 +20,7 @@ TimeoutStartSec=60s
 TimeoutStopSec=120s
 
 LimitNOFILE=65536
-KillMode=none
+KillMode=control-group
 OOMPolicy=continue
 
 StandardOutput=journal

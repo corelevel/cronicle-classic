@@ -243,9 +243,9 @@ You can see all queued jobs on the [Home Tab](WebUI.md#home-tab). They will be l
 
 When Run All (Catch-Up) mode is disabled, and a job cannot run or fails due to any of the reasons listed above, the scheduler simply logs an error, and resumes normal operations. The event will not run until the next scheduled time, if any. This is more suitable for events that are not time-sensitive, such as log rotation.
 
-##### Detached Mode
+##### Detached Mode (will be deprecated and removed in the future releases)
 
-When Uninterruptible (Detached) mode is enabled on an event, jobs are spawned as standalone background processes, which are not interrupted for things like the Cronicle Classic daemon restarting. This is designed mainly for critical operations that *cannot* be stopped in the middle for whatever reason.
+When Uninterruptible (Detached) mode is enabled on an event, Cronicle Classic starts the job as a standalone background process and leaves it running when the daemon shuts down. With the shipped systemd unit, stopping or restarting the service also terminates processes in its control group, including detached jobs. Let critical detached jobs finish before stopping or restarting the service.
 
 Please use this mode with caution, and only when truly needed, as there are downsides. First of all, since the process runs detached and standalone, there are no real-time updates. Meaning, the progress bar and time remaining displays are delayed by up to a minute. Also, when your job completes, there is a delay of up to a minute before Cronicle Classic realizes and marks the job as complete.
 
