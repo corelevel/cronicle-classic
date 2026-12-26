@@ -49,6 +49,7 @@
 	
 	"client": {
 		"debug": 1,
+		"clock_format": "24h",
 		"default_password_type": "password",
 		"privilege_list": [
 			{ "id": "admin", "title": "Administrator" },

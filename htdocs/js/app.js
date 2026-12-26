@@ -574,12 +574,9 @@ app.extend({
 		var nice_active = commify(num_active) + ' ' + pluralize('Job', num_active);
 		if (!num_active) nice_active = "Idle";
 		
-		$('#d_tab_time > span, #d_scroll_time > span').html(
-			// get_nice_date_time( when, true, true ) + ' ' + 
-			get_nice_time(when, true) + ' ' + 
-			moment.tz( when * 1000, app.tz).format("z") + ' - ' + 
-			nice_active
-		);
+		var format = config.clock_format === '12h' ? 'h:mm:ss A z' : 'HH:mm:ss z';
+		var time = moment.tz(when * 1000, app.tz).format(format);
+		$('#d_tab_time > span, #d_scroll_time > span').html(time + ' - ' + nice_active);
 	},
 	
 	updateMasterSwitch: function() {

@@ -39,6 +39,7 @@
 		+ [job_log_max_size](#job_log_max_size)
 		+ [job_env](#job_env)
 		+ [server_comm_use_hostnames](#server_comm_use_hostnames)
+		+ [client.clock_format](#clientclock_format)
 		+ [web_direct_connect](#web_direct_connect)
 		+ [web_socket_use_hostnames](#web_socket_use_hostnames)
 		+ [socket_io_transports](#socket_io_transports)
@@ -333,6 +334,10 @@ Place any key/value pairs you want into the `job_env` object, and they will beco
 ### server_comm_use_hostnames
 
 Setting this parameter to `true` will force the Cronicle Classic servers to connect to each other using hostnames rather than LAN IP addresses. This is mainly for special situations where your local server IP addresses may change, and you would prefer to rely on DNS instead. The default is `false` (disabled), meaning connect using IP addresses.
+
+### client.clock_format
+
+The web UI header clock defaults to 24-hour time (`19:24:05 EET`) when `clock_format` is set to `"24h"` or omitted. To display 12-hour time (`7:24:05 PM EET`), set `"clock_format": "12h"` inside the existing `client` object in `conf/config.json`.
 
 ### web_direct_connect
 
