@@ -13,7 +13,7 @@
 	},
 	"scripts": {
 		"test": "node scripts/unit.js",
-		"postinstall": "if [ \"$(id -u)\" = 0 ]; then sh bin/register-service.sh; fi",
+		"postinstall": "if [ \"$(id -u)\" = 0 ] && [ \"$CRONICLE_BOOTSTRAP_INSTALL\" != 1 ]; then sh bin/register-service.sh; fi",
 		"preuninstall": "pixl-boot uninstall",
 		"boot": "sh bin/register-service.sh",
 		"unboot": "pixl-boot uninstall",

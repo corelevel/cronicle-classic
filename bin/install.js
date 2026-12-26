@@ -322,7 +322,8 @@ function install(tarball_url) {
 		});
 		
 		// install dependencies via npm
-		cp.exec(npm_cmd, { env: { ...process.env, CRONICLE_INSTALL_UPGRADE: is_preinstalled ? '1' : '0' } }, function (err, stdout, stderr) {
+		var installEnv = { ...process.env, CRONICLE_BOOTSTRAP_INSTALL: '1', CRONICLE_INSTALL_UPGRADE: is_preinstalled ? '1' : '0' };
+		cp.exec(npm_cmd, { env: installEnv }, function (err, stdout, stderr) {
 			if (err) {
 				print( stdout.toString() );
 				warn( stderr.toString() );
@@ -333,6 +334,21 @@ function install(tarball_url) {
 				logonly( stdout.toString() + stderr.toString() );
 			}
 			
+			// Run registration from the privileged bootstrap, independently of npm lifecycle hooks.
+			if ((!is_preinstalled || installed.name === 'Cronicle') && fs.existsSync('bin/register-service.sh')) {
+				print("Registering the startup service...\n");
+				try {
+					cp.execFileSync('sh', ['bin/register-service.sh'], { env: installEnv, stdio: 'inherit' });
+				}
+				catch (err) { die("Failed to register the startup service. See the error above."); }
+			}
+			else if (is_preinstalled && process.platform === 'linux' && fs.existsSync('/run/systemd/system')) {
+				var unit = cp.spawnSync('systemctl', ['show', 'cronicleclassic.service', '--property=LoadState', '--value'], { encoding: 'utf8' });
+				if (unit.stdout?.trim() === 'not-found') {
+					warn("Startup service cronicleclassic.service is missing. To register it, run as root: npm --prefix " + base_dir + " run boot\n");
+				}
+			}
+
 			print("Running post-install script...\n");
 			logonly( "Executing command: node bin/build.js dist\n" );
 			

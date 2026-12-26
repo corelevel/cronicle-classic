@@ -121,14 +121,14 @@ If you do **not** want Cronicle Classic to automatically start itself on boot, y
 
 ```sh
 cd /opt/cronicle-classic
-npm run unboot
+sudo npm run unboot
 ```
 
-If you change your mind and want to reenable it, use this command:
+To register the service again, including when systemd reports that `cronicleclassic.service` is missing, run:
 
 ```sh
 cd /opt/cronicle-classic
-npm run boot
+sudo npm run boot
 ```
 
 **Important Note:** When Cronicle Classic starts on server boot, it typically does not have a proper user environment, namely a `PATH` environment variable. So if your scripts rely on binary executables in alternate locations, e.g. `/usr/local/bin`, you may have to restore the `PATH` and other variables inside your scripts by redeclaring them.

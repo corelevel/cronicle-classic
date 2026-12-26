@@ -45,4 +45,13 @@ if [ -f "$marker" ]; then
         chmod 700 "$dir"
     done
 fi
-exec pixl-boot install
+# The pixl-boot CLI prints registration errors but exits successfully.
+exec node -e '
+    const pkg = require("./package.json");
+    require("pixl-boot").install({ name: pkg.name, script: pkg.bin }, err => {
+        if (err) {
+            console.error("Service registration failed:", err.message);
+            process.exitCode = 1;
+        }
+    });
+'
