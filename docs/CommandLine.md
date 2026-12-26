@@ -151,7 +151,7 @@ curl -fsSL https://raw.githubusercontent.com/corelevel/cronicle-classic/master/b
 
 For the commands below, use the path to your installed Classic control script.
 
-Run the following command on each server to upgrade from the [Cronicle Classic repository](https://github.com/corelevel/cronicle-classic):
+Run the following command on each server to upgrade from the [Cronicle Classic repository](../):
 
 ```
 /opt/cronicle-classic/bin/control.sh upgrade

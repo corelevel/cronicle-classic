@@ -2,7 +2,7 @@
 
 **Cronicle Classic** is a multi-server task scheduler and runner, with a web based front-end UI. It handles both scheduled, repeating and on-demand jobs, targeting any number of worker servers, with real-time stats and live log viewer. It's basically a fancy [Cron](https://en.wikipedia.org/wiki/Cron) replacement written in [Node.js](https://nodejs.org/). You can give it simple shell commands, or write Plugins in virtually any language.
 
-[Cronicle Classic](https://github.com/corelevel/cronicle-classic) is a maintenance fork of [Cronicle](https://github.com/jhuckaby/Cronicle). Our goal is to keep the scheduler simple. We prioritize security fixes and will consider other bug fixes that help people rely on Cronicle Classic day to day.
+**Cronicle Classic** is a maintenance fork of [Cronicle](https://github.com/jhuckaby/Cronicle). Our goal is to keep the scheduler simple. We prioritize security fixes and will consider other bug fixes that help people rely on Cronicle Classic day to day.
 
 ## Features at a Glance
 
@@ -24,14 +24,14 @@
 
 The Cronicle Classic documentation is split up across these files:
 
-- **[Installation & Setup](https://github.com/corelevel/cronicle-classic/blob/master/docs/Setup.md)**
-- **[Configuration](https://github.com/corelevel/cronicle-classic/blob/master/docs/Configuration.md)**
-- **[Web UI](https://github.com/corelevel/cronicle-classic/blob/master/docs/WebUI.md)**
-- **[Plugins](https://github.com/corelevel/cronicle-classic/blob/master/docs/Plugins.md)**
-- **[Command Line](https://github.com/corelevel/cronicle-classic/blob/master/docs/CommandLine.md)**
-- **[Inner Workings](https://github.com/corelevel/cronicle-classic/blob/master/docs/InnerWorkings.md)**
-- **[API Reference](https://github.com/corelevel/cronicle-classic/blob/master/docs/APIReference.md)**
-- **[Development](https://github.com/corelevel/cronicle-classic/blob/master/docs/Development.md)**
+- **[Installation & Setup](docs/Setup.md)**
+- **[Configuration](docs/Configuration.md)**
+- **[Web UI](docs/WebUI.md)**
+- **[Plugins](docs/Plugins.md)**
+- **[Command Line](docs/CommandLine.md)**
+- **[Inner Workings](docs/InnerWorkings.md)**
+- **[API Reference](docs/APIReference.md)**
+- **[Development](docs/Development.md)**
 
 ## Glossary
 
@@ -67,13 +67,13 @@ We stand on the shoulders of giants. Cronicle Classic was built using these awes
 | [formidable](https://www.npmjs.com/package/formidable) | A Node.js module for parsing form data, especially file uploads. | MIT |
 | [jstimezonedetect](https://www.npmjs.com/package/jstimezonedetect) | Automatically detects the client or server timezone. | MIT |
 | [jquery](https://www.npmjs.com/package/jquery) | JavaScript library for DOM operations. | MIT |
-| [mdi](https://www.npmjs.com/package/mdi) | Material Design Webfont. This includes the Stock and Community icons in a single webfont collection. | OFL-1.1 and MIT |
-| [mkdirp](https://www.npmjs.com/package/mkdirp) | Recursively mkdir, like `mkdir -p`. | MIT |
+| [@mdi/font](https://www.npmjs.com/package/@mdi/font) | Material Design Webfont. This includes the Stock and Community icons in a single webfont collection. | Apache-2.0 (fonts), MIT (code), individual icon licenses vary |
 | [moment](https://www.npmjs.com/package/moment) | Parse, validate, manipulate, and display dates. | MIT |
 | [moment-timezone](https://www.npmjs.com/package/moment-timezone) | Parse and display moments in any timezone. | MIT |
 | [netmask](https://www.npmjs.com/package/netmask) | Parses and understands IPv4 CIDR blocks so they can be explored and compared. | MIT |
-| [node-static](https://www.npmjs.com/package/node-static) | A simple, compliant file streaming module for node. | MIT |
-| [nodemailer](https://www.npmjs.com/package/nodemailer) | Easy as cake e-mail sending from your Node.js applications. | MIT |
+| [nodemailer](https://www.npmjs.com/package/nodemailer) | Sends email from Node.js applications. | MIT-0 |
+| [pixl-server-web](https://www.npmjs.com/package/pixl-server-web) | Serves the web UI and static assets. | MIT |
+| [pixl-tools](https://www.npmjs.com/package/pixl-tools) | Provides utilities including recursive directory creation. | MIT |
 | [shell-quote](https://www.npmjs.com/package/shell-quote) | Quote and parse shell commands. | MIT |
 | [socket.io](https://www.npmjs.com/package/socket.io) | Node.js real-time framework server (Websockets). | MIT |
 | [socket.io-client](https://www.npmjs.com/package/socket.io-client) | Client library for server-to-server socket.io connections. | MIT |

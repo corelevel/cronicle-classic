@@ -124,7 +124,7 @@ var copyCompress = exports.copyCompress = function copyCompress( old_file, new_f
 	copyFile( old_file, new_file, function(err) {
 		if (err) return callback(err);
 		
-		// Make a compressed copy, so node-static will serve it up to browsers
+		// Make a compressed copy, for the web server to serve to browsers
 		compressFile( old_file, new_file + '.gz', callback );
 	} );
 };
@@ -136,7 +136,7 @@ var symlinkCompress = exports.symlinkCompress = function symlinkCompress( old_fi
 	symlinkFile( old_file, new_file, function(err) {
 		if (err) return callback(err);
 		
-		// Make a compressed copy, so node-static will serve it up to browsers
+		// Make a compressed copy, for the web server to serve to browsers
 		compressFile( old_file, new_file + '.gz', callback );
 	} );
 };
