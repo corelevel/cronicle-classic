@@ -1,0 +1,4 @@
+
+> cronicle-classic@0.1.0 typecheck
+> tsc --noEmit && tsc -p tsconfig.browser.json --noEmit
+

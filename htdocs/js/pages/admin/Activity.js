@@ -17,6 +17,7 @@ Class.add( Page.Admin, {
 		'^warning': '<i class="fa fa-exclamation-circle">&nbsp;</i>Warning'
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_activity: function(args) {
 		// show activity log
 		app.setWindowTitle( "Activity Log" );
@@ -26,6 +27,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/get_activity', copy_object(args), this.receive_activity.bind(this) );
 	},
 	
+	/** @param {{rows: ActivityEntry[]}} resp */
 	receive_activity: function(resp) {
 		// receive page of activity from server, render it
 		this.lastActivityResp = resp;
@@ -57,14 +59,14 @@ Class.add( Page.Admin, {
 		html += '</div>';
 		
 		var self = this;
-		html += this.getPaginatedTable( resp, cols, 'item', function(item, idx) {
+		html += this.getPaginatedTable( resp, cols, 'item', /** @param {ActivityEntry} item */ function(item) {
 			// figure out icon first
-			if (!item.action) item.action = 'unknown';
+			const action = item.action || 'unknown';
 			
 			var item_type = '';
 			for (var key in self.activity_types) {
 				var regexp = new RegExp(key);
-				if (item.action.match(regexp)) {
+				if (action.match(regexp)) {
 					item_type = self.activity_types[key];
 					break;
 				}
@@ -74,9 +76,11 @@ Class.add( Page.Admin, {
 			var desc = '';
 			var actions = [];
 			var color = '';
+			/** @param {unknown} text */
 			var safe_text = function(text) {
 				return encode_entities( (text == null) ? '' : '' + text );
 			};
+			/** @param {unknown} text */
 			var safe_url = function(text) {
 				return encodeURIComponent( (text == null) ? '' : '' + text );
 			};

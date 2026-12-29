@@ -1,0 +1,5 @@
+
+> cronicle-classic@0.1.0 typecheck
+> tsc --noEmit && tsc -p tsconfig.browser.json --noEmit
+
+scripts/strict-probe.js(1,26): error TS7006: Parameter 'value' implicitly has an 'any' type.

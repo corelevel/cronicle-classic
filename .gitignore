@@ -24,3 +24,7 @@
 /playwright-report/
 /.cronicle-service-account
 /install.log
+
+/build/
+*.log
+.env*

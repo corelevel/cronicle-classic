@@ -4,7 +4,7 @@
 // Copyright (c) 2023 Joseph Huckaby
 // Released under the MIT License
 
-// Command-Line Usage: bin/storage-migrate.js
+// Command-Line Usage: bin/storage-repair.js
 //		--echo: Echo debug log to console
 //		--dryrun: Do not write any changes
 
@@ -19,6 +19,7 @@ var args = cli.args;
 cli.global();
 
 var StandaloneStorage = require('pixl-server-storage/standalone');
+var probeStorageWrite = require('../lib/storage-write-probe');
 
 // chdir to the proper server root dir
 process.chdir( Path.dirname( __dirname ) );
@@ -30,9 +31,20 @@ var config = require(Path.resolve(__dirname, '../conf/config.json'));
 // CLI arg aliases
 args.dry = args.dry || args.dryrun || args.dry_run || false;
 
+/** @type {Logger} */
+let logger;
+/** @type {StandaloneStorage} */
+let storage;
+/** @typedef {{record_key: string, ignore?: boolean}} RepairTask */
+/** @typedef {{first_page: number, last_page: number, page_size: number, length: number}} ListHeader */
+
 var StorageDoctor = {
 	
 	version: "1.0.0",
+	timeStart: 0,
+	numRepairs: 0,
+	queueMax: 0,
+	log_file: "",
 	
 	run: function() {
 		// here we go
@@ -40,11 +52,11 @@ var StorageDoctor = {
 		
 		// setup logger
 		var log_file = this.log_file = Path.join( config.log_dir, 'StorageRepair.log' );
-		this.logger = new Logger( log_file, config.log_columns, {
+		logger = new Logger( log_file, config.log_columns, {
 			debugLevel: 9,
 			sync: true,
-			echo: args.echo,
-			color: args.color
+			echo: Boolean(args.echo),
+			color: Boolean(args.color)
 		} );
 		
 		print("\n");
@@ -53,7 +65,7 @@ var StorageDoctor = {
 		
 		if (!config.Storage) this.fatal("Your " + displayName + " configuration lacks a 'Storage' property");
 		
-		if (config.uid && (process.getuid() != 0)) {
+		if (config.uid && (process.getuid?.() !== 0)) {
 			this.fatal( "Must be root to use the storage repair script." );
 		}
 		
@@ -65,20 +77,21 @@ var StorageDoctor = {
 		catch (e) {;}
 		
 		// massage config, override logger
-		config.Storage.logger = self.logger;
+		config.Storage.logger = logger;
 		config.Storage.log_event_types = { all: 1 };
 		config.Storage.concurrency = 1;
 		config.Storage.transactions = false;
 		
 		// start storage system
-		this.storage = new StandaloneStorage(config.Storage, function(err) {
+		storage = new StandaloneStorage(config.Storage, function(err) {
 			if (err) self.fatal("Failed to start storage engine: " + err);
 			
 			self.logPrint(2, "Storage engine is ready to go");
 			
 			// become correct user
-			if (config.uid && (process.getuid() == 0)) {
+			if (config.uid && (process.getuid?.() === 0)) {
 				self.logPrint( 3, "Switching to user: " + config.uid );
+				if (!process.setuid) throw new Error("Cannot switch user on this platform");
 				process.setuid( config.uid );
 			}
 			
@@ -94,18 +107,11 @@ var StorageDoctor = {
 		async.series(
 			[
 				function(callback) {
-					self.storage.get('global/users', callback);
+					storage.get('global/users', (...[err]) => callback(err));
 				},
 				function(callback) {
-					self.storage.put('test/test1', { "foo1": "bar1" }, function(err) {
-						if (err) return callback(err);
-						
-						self.storage.delete('test/test1', function(err) {
-							if (err) return callback(err);
-							
-							callback();
-						});
-					});
+					if (args.dry) return callback();
+					probeStorageWrite(storage, callback);
 				},
 			],
 			function(err) {
@@ -147,7 +153,7 @@ var StorageDoctor = {
 		var self = this;
 		this.logPrint(3, "Repairing completed events");
 		
-		this.storage.listEach( 'global/schedule',
+		storage.listEach( 'global/schedule',
 			function(event, idx, callback) {
 				var key = 'logs/events/' + event.id;
 				self.enqueueList( key, { ignore: true } );
@@ -163,9 +169,9 @@ var StorageDoctor = {
 		var self = this;
 		this.logPrint(3, "Repairing completed jobs");
 		
-		var unique_cleanup_lists = {};
+		const unique_cleanup_lists = new Set();
 		
-		this.storage.listEach( 'logs/completed',
+		storage.listEach( 'logs/completed',
 			function(job, idx, callback) {
 				var time_end = job.time_start + job.elapsed;
 				var key_expires = time_end + (86400 * config.job_data_expire_days);
@@ -174,11 +180,11 @@ var StorageDoctor = {
 				// get hash of unique exp dates, to grab cleanup lists
 				var dargs = Tools.getDateArgs( key_expires );
 				var cleanup_list_path = '_cleanup/' + dargs.yyyy + '/' + dargs.mm + '/' + dargs.dd;
-				unique_cleanup_lists[ cleanup_list_path ] = true;
+				unique_cleanup_lists.add(cleanup_list_path);
 				
 				dargs = Tools.getDateArgs( log_expires );
 				cleanup_list_path = '_cleanup/' + dargs.yyyy + '/' + dargs.mm + '/' + dargs.dd;
-				unique_cleanup_lists[ cleanup_list_path ] = true;
+				unique_cleanup_lists.add(cleanup_list_path);
 				
 				process.nextTick( callback );
 			},
@@ -186,7 +192,7 @@ var StorageDoctor = {
 				// now queue up list copies for cleanup lists
 				self.logPrint(3, "Repairing cleanup lists");
 				
-				for (var key in unique_cleanup_lists) {
+				for (const key of unique_cleanup_lists) {
 					self.enqueueList( key, { ignore: true } );
 				}
 				
@@ -204,10 +210,10 @@ var StorageDoctor = {
 		var self = this;
 		this.logPrint(3, "Waiting for storage queue");
 		
-		this.queueMax = this.storage.queue.length();
+		this.queueMax = storage.queue.length();
 		this.logDebug(5, "Queue length: " + this.queueMax);
 		
-		this.storage.waitForQueueDrain( this.finish.bind(this) );
+		storage.waitForQueueDrain( this.finish.bind(this) );
 	},
 	
 	finish: function() {
@@ -227,39 +233,45 @@ var StorageDoctor = {
 		this.logPrint(4, "See " + this.log_file	+ " for full details.");
 		this.logPrint(3, "Shutting down");
 		
-		this.storage.shutdown( function() {
+		storage.shutdown( function() {
 			self.logPrint(3, "Shutdown complete, exiting.");
 			print("\n");
 			process.exit(0);
 		} );
 	},
 	
+	/** @param {string} key @param {{ignore?: boolean}} [opts] */
 	enqueueList: function(key, opts) {
 		// enqueue list for repair
 		this.logDebug(9, "Enqueuing list for repair: " + key, opts);
 		
-		this.storage.enqueue( Tools.mergeHashes({
+		const task = /** @type {const} */ ({
 			action: 'custom',
 			record_type: 'list',
 			record_key: key,
-			handler: this.dequeue.bind(this)
-		}, opts || {} ));
+			handler: this.dequeue.bind(this),
+			...opts
+		});
+		storage.enqueue(task);
 	},
 	
+	/** @param {RepairTask} task @param {() => void} callback */
 	dequeue: function(task, callback) {
 		// repair list
 		var self = this;
 		var key = task.record_key;
 		var need_rebuild = false;
-		var list = null;
+		/** @type {ListHeader} */
+		var list;
 		var total_items = 0;
 		
 		this.logPrint(3, "Checking list integrity: " + key);
 		
 		// first, determine if we need to rebuild the list
 		async.series([
+			/** @param {import('async').ErrorCallback<Error | "STOP">} callback */
 			function(callback) {
-				self.storage.get(key, function(err, data) {
+				storage.listGetInfo(key, function(...[err, data]) {
 					if (err) {
 						if ((err.code == 'NoSuchKey') && task.ignore) {
 							// list doesn't exist but ignore is set, so return success (no repair needed)
@@ -269,7 +281,7 @@ var StorageDoctor = {
 							// some other error besides NoSuchKey, but ignore is set, so we have to delete the list header
 							self.logPrint(1, "ERROR: Failed to load list head: " + key + ": " + err + ": Deleting list head (non-essential)");
 							
-							if (!args.dry) self.storage.delete( key, function(err) { self.numRepairs++; callback("STOP"); } );
+							if (!args.dry) storage.delete( key, function() { self.numRepairs++; callback("STOP"); } );
 							else callback("STOP");
 							
 							return;
@@ -278,14 +290,14 @@ var StorageDoctor = {
 							// list head error, but list is essential -- must create new list
 							self.logPrint(1, "ERROR: Failed to load list head: " + key + ": " + err + ": Recreating empty list");
 							
-							if (!args.dry) self.storage.listCreate( key, {}, function(err) { self.numRepairs++; callback("STOP"); } );
+							if (!args.dry) storage.listCreate( key, {}, function() { self.numRepairs++; callback("STOP"); } );
 							else callback("STOP");
 							
 							return;
 						}
 					} // err
 					
-					list = task.list = data;
+					list = data;
 					callback();
 				});
 			},
@@ -297,20 +309,22 @@ var StorageDoctor = {
 					function() { 
 						return (page_idx <= list.last_page) && !need_rebuild; 
 					},
+					/** @param {import('async').ErrorCallback<Error | "BAD">} callback */
 					function(callback) {
 						// check each page
-						self.storage.get( key + '/' + page_idx, function(err, data) {
+						storage.get( key + '/' + page_idx, function(...[err, data]) {
 							if (err) {
 								self.logPrint(1, "ERROR: Failed to load list page: " + key + '/' + page_idx + ": " + err);
 								need_rebuild = true;
 								return callback(err);
 							}
-							if (data.type != 'list_page') {
-								self.logPrint(1, "ERROR: Failed to load list page: " + key + '/' + page_idx + ": Record has incorrect type: " + data.type);
+							const type = data && typeof data === 'object' && 'type' in data ? data.type : undefined;
+							if (type != 'list_page') {
+								self.logPrint(1, "ERROR: Failed to load list page: " + key + '/' + page_idx + ": Record has incorrect type: " + String(type));
 								need_rebuild = true;
 								return callback("BAD");
 							}
-							if (!data.items) {
+							if (!data || typeof data !== 'object' || !('items' in data) || !Array.isArray(data.items)) {
 								self.logPrint(1, "ERROR: Failed to load list page: " + key + '/' + page_idx + ": Record has no items array");
 								need_rebuild = true;
 								return callback("BAD");
@@ -344,16 +358,16 @@ var StorageDoctor = {
 			}
 		],
 		function() {
-			if (need_rebuild) self.rebuildList(task, callback);
+			if (need_rebuild) self.rebuildList(key, list, callback);
 			else callback();
 		}); // async.series
 	},
 	
-	rebuildList: function(task, callback) {
+	/** @param {string} key @param {ListHeader} list @param {() => void} callback */
+	rebuildList: function(key, list, callback) {
 		// rebuild list
 		var self = this;
-		var key = task.record_key;
-		var list = task.list;
+		/** @type {unknown[]} */
 		var items = [];
 		var page_idx = list.first_page;
 		
@@ -364,42 +378,53 @@ var StorageDoctor = {
 		
 		this.logPrint(3, "Repairing list: " + key);
 		
+		/** @type {string[]} */
+		const pages = [];
+		// Finish reading the entire list before removing any of its records.
 		async.whilst(
 			function() { return page_idx <= list.last_page; },
-			function(callback) {
-				// load each page, ignore errors, delete page
-				self.storage.get( key + '/' + page_idx, function(err, data) {
-					if (data && data.items) items = items.concat( data.items );
-					self.storage.delete( key + '/' + page_idx, function(err) { page_idx++; callback(); } );
-				} );
+			function(next) {
+				const pageKey = key + '/' + page_idx++;
+				storage.get(pageKey, function(...[err, data]) {
+					if (err) {
+						if (err.code === 'NoSuchKey') return next();
+						return next(new Error("Failed to read " + pageKey + ": " + err.message));
+					}
+					if (data && typeof data === 'object' && 'items' in data && data.items) {
+						if (!Array.isArray(data.items)) return next(new Error("Invalid items array in " + pageKey));
+						items = items.concat(data.items);
+					}
+					pages.push(pageKey);
+					next();
+				});
 			},
 			function(err) {
-				// all items loaded, all pages deleted, now delete head
-				self.storage.delete( key, function(err) {
-					if (err) {
-						// this should not happen
-						self.fatal("FATAL: Failed to delete list head: " + key + ": " + err + ": List could NOT be repaired!");
-					}
-					
-					var create_opts = { page_size: list.page_size };
-					self.storage.listPush(key, items, create_opts, function(err) {
-						if (err) {
-							// this should not happen either
-							self.fatal("FATAL: Failed to recreate list: " + key + ": " + err + ": List could NOT be repaired!");
+				if (err) return self.fatal("Cannot rebuild " + key + ": " + err.message);
+				async.eachSeries(pages, (pageKey, next) => storage.delete(pageKey, next), function(err) {
+					if (err) return self.fatal("Failed to delete list page: " + key + ": " + err);
+					storage.delete(key, function(err) {
+						if (err) return self.fatal("Failed to delete list head: " + key + ": " + err);
+						const options = { page_size: list.page_size };
+						/** @param {Error | null | undefined} [err] */
+						function complete(err) {
+							if (err) return self.fatal("Failed to recreate list: " + key + ": " + err);
+							self.numRepairs++;
+							callback();
 						}
-						
-						self.numRepairs++;
-						callback();
+						if (items.length) storage.listPush(key, items, options, complete);
+						else storage.listCreate(key, options, (...[err]) => complete(err));
 					});
-				}); // storage.delete
+				});
 			}
-		); // async.whilst
+		);
 	},
 	
+	/** @param {number} level @param {string} msg @param {unknown} [data] */
 	logDebug: function(level, msg, data) {
-		this.logger.debug( level, msg, data );
+		logger.debug( level, msg, data );
 	},
 	
+	/** @param {number} level @param {string} msg @param {unknown} [data] */
 	logPrint: function(level, msg, data) {
 		// echo message to console and log it
 		switch (level) {
@@ -411,12 +436,13 @@ var StorageDoctor = {
 			default: print( msg + "\n" ); break;
 		}
 		if (data) print( gray( JSON.stringify(data) ) + "\n" );
-		this.logger.debug( level, msg, data );
+		logger.debug( level, msg, data );
 	},
 	
+	/** @param {string} msg */
 	fatal: function(msg) {
 		// log fatal error and die
-		this.logger.error('fatal', msg);
+		logger.error('fatal', msg);
 		die( "\n" + bold.red("ERROR: ") + bold(msg) + "\n\n" );
 	}
 	

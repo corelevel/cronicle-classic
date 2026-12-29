@@ -10,6 +10,7 @@ Class.add( Page.Admin, {
 		select: "Menu"
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_plugins: function(args) {
 		// show plugin list
 		this.div.removeClass('loading');
@@ -44,13 +45,13 @@ Class.add( Page.Admin, {
 		html += '</div>';
 		
 		// sort by title ascending
-		this.plugins = app.plugins.sort( function(a, b) {
+		this.plugins = (app.plugins || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
 		var self = this;
-		html += this.getBasicTable( this.plugins, cols, 'plugin', function(plugin, idx) {
+		html += this.getBasicTable( this.plugins, cols, 'plugin', /** @param {BrowserPlugin} plugin @param {number} idx */ function(plugin, idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().edit_plugin('+idx+')"><b>Edit</b></span>',
 				'<span class="link" onMouseUp="$P().delete_plugin('+idx+')"><b>Delete</b></span>'
@@ -88,12 +89,14 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 	},
 	
+	/** @param {number} idx */
 	edit_plugin: function(idx) {
 		// jump to edit sub
 		if (idx > -1) Nav.go( '#Admin?sub=edit_plugin&id=' + this.plugins[idx].id );
 		else Nav.go( '#Admin?sub=new_plugin' );
 	},
 	
+	/** @param {number} idx */
 	delete_plugin: function(idx) {
 		// delete key from search results
 		this.plugin = this.plugins[idx];
@@ -125,6 +128,7 @@ Class.add( Page.Admin, {
 		} );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_new_plugin: function(args) {
 		// create new plugin
 		var html = '';
@@ -186,7 +190,7 @@ Class.add( Page.Admin, {
 		Nav.go('Admin?sub=plugins');
 	},
 	
-	do_new_plugin: function(force) {
+	do_new_plugin: function() {
 		// create new plugin
 		app.clearError();
 		var plugin = this.get_plugin_form_json();
@@ -204,7 +208,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/create_plugin', plugin, this.new_plugin_finish.bind(this) );
 	},
 	
-	new_plugin_finish: function(resp) {
+	new_plugin_finish: function() {
 		// new plugin created successfully
 		app.hideProgress();
 		
@@ -215,6 +219,7 @@ Class.add( Page.Admin, {
 		}, 150 );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_edit_plugin: function(args) {
 		// edit plugin subpage
 		var plugin = find_object( app.plugins, { id: args.id } );
@@ -300,7 +305,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/update_plugin', plugin, this.save_plugin_finish.bind(this) );
 	},
 	
-	save_plugin_finish: function(resp, tx) {
+	save_plugin_finish: function() {
 		// existing plugin saved successfully
 		var self = this;
 		var plugin = this.plugin;
@@ -398,6 +403,7 @@ Class.add( Page.Admin, {
 		return html;
 	},
 	
+	/** @param {HTMLElement} item @param {KeyboardEvent} e */
 	stopEnter: function(item, e) {
 		// prevent user from hitting enter in textarea
 		var c = e.which ? e.which : e.keyCode;
@@ -476,6 +482,7 @@ Class.add( Page.Admin, {
 		return html;
 	},
 	
+	/** @param {number} idx */
 	edit_plugin_param: function(idx) {
 		// show dialog to edit or add plugin param
 		var self = this;
@@ -596,6 +603,7 @@ Class.add( Page.Admin, {
 	
 	get_plugin_param_values: function() {
 		// build up new 'param' object based on edit form (gen'ed from get_plugin_edit_controls())
+		/** @type {{type: string, id?: string, title?: string, size?: number | string, rows?: number | string, items?: string[], value?: string | number}} */
 		var param = { type: this.plugin_param.type };
 		
 		param.id = trim( $('#fe_epp_id').val() );
@@ -654,6 +662,7 @@ Class.add( Page.Admin, {
 		// Dialog.autoResize();
 	},
 	
+	/** @param {number} idx */
 	delete_plugin_param: function(idx) {
 		// delete selected plugin param, but do not save
 		// don't prompt either, giving a UX hint that save did not occur

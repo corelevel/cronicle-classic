@@ -2,6 +2,7 @@ Class.subclass( Page, "Page.Base", {
 	
 	graph_colors: ["0,0,255", "138,43,226", "0,128,0", "255,20,147", "0,191,255", "210,105,30", "100,149,237", "220,20,60", "0,139,139", "128,128,128"],
 	
+	/** @param {BrowserRoute} args */
 	requireLogin: function(args) {
 		// user must be logged into to continue
 		var self = this;
@@ -29,7 +30,6 @@ Class.subclass( Page, "Page.Base", {
 					}
 					else {
 						Debug.trace("User cookie is invalid, redirecting to login page");
-						// Nav.go('Login');
 						self.setPref('session_id', '');
 						self.requireLogin(args);
 					}
@@ -54,6 +54,7 @@ Class.subclass( Page, "Page.Base", {
 		return( app.user && app.user.privileges && app.user.privileges.admin );
 	},
 	
+	/** @param {{id: string, label?: string} | null} job */
 	getNiceJob: function(job) {
 		if (!job) return '(None)';
 		var nice_id = job.id;
@@ -63,6 +64,7 @@ Class.subclass( Page, "Page.Base", {
 		return '<div style="white-space:nowrap;"><i class="fa fa-pie-chart">&nbsp;</i>' + nice_id + '</div>';
 	},
 	
+	/** @param {string | {title: string, chain?: string, chain_error?: string}} title @param {number} [width] */
 	getNiceEvent: function(title, width) {
 		if (!width) width = 500;
 		if (!title) return '(None)';
@@ -74,6 +76,7 @@ Class.subclass( Page, "Page.Base", {
 		return '<div class="ellip" style="max-width:'+width+'px;"><i class="' + icon_class + '">&nbsp;</i>' + title + '</div>';
 	},
 	
+	/** @param {BrowserCategory | null} cat @param {number} [width] */
 	getNiceCategory: function(cat, width) {
 		if (!width) width = 500;
 		if (!cat) return '(None)';
@@ -82,6 +85,7 @@ Class.subclass( Page, "Page.Base", {
 		return '<div class="ellip" style="max-width:'+width+'px;"><i class="fa fa-folder-open-o">&nbsp;</i>' + title + '</div>';
 	},
 	
+	/** @param {(BrowserGroup & {multiplex?: boolean | number}) | null} group @param {string} target @param {number} [width] */
 	getNiceGroup: function(group, target, width) {
 		if (!width) width = 500;
 		if (!group && !target) return '(None)';
@@ -95,6 +99,7 @@ Class.subclass( Page, "Page.Base", {
 		}
 	},
 	
+	/** @param {BrowserPlugin | null} plugin @param {number} [width] */
 	getNicePlugin: function(plugin, width) {
 		if (!width) width = 500;
 		if (!plugin) return '(None)';
@@ -103,6 +108,7 @@ Class.subclass( Page, "Page.Base", {
 		return '<div class="ellip" style="max-width:'+width+'px;"><i class="fa fa-plug">&nbsp;</i>' + title + '</div>';
 	},
 	
+	/** @param {BrowserAttribution} item @param {boolean} [link] @param {number} [width] */
 	getNiceAPIKey: function(item, link, width) {
 		if (!item) return 'n/a';
 		if (!width) width = 500;
@@ -120,13 +126,14 @@ Class.subclass( Page, "Page.Base", {
 		return html;
 	},
 	
+	/** @param {string | BrowserAttribution} user @param {boolean} [link] @param {number} [width] */
 	getNiceUsername: function(user, link, width) {
 		if (!user) return 'n/a';
 		if ((typeof(user) == 'object') && (user.key || user.api_title)) {
 			return this.getNiceAPIKey(user, link, width);
 		}
 		if (!width) width = 500;
-		var username = user.username ? user.username : user;
+		var username = typeof user === 'string' ? user : user.username;
 		if (!username || (typeof(username) != 'string')) return 'n/a';
 		
 		var html = '<div class="ellip" style="max-width:'+width+'px;">';
@@ -140,6 +147,7 @@ Class.subclass( Page, "Page.Base", {
 		return html;
 	},
 	
+	/** @param {string} group @param {boolean | number} visible */
 	setGroupVisible: function(group, visible) {
 		// set web groups of form fields visible or invisible, 
 		// according to master checkbox for each section
@@ -155,6 +163,7 @@ Class.subclass( Page, "Page.Base", {
 		return this; // for chaining
 	},
 	
+	/** @param {string} pre */
 	checkUserExists: function(pre) {
 		// check if user exists, update UI checkbox
 		// called after field changes
@@ -185,6 +194,7 @@ Class.subclass( Page, "Page.Base", {
 		}
 	},
 	
+	/** @param {JQuery<HTMLElement>} $elem */
 	check_add_remove_me: function($elem) {
 		// check if user's e-mail is contained in text field or not
 		var value = $elem.val().toLowerCase();
@@ -193,6 +203,7 @@ Class.subclass( Page, "Page.Base", {
 		return !!value.match(regexp);
 	},
 	
+	/** @param {JQuery<HTMLElement>} $elems */
 	update_add_remove_me: function($elems) {
 		// update add/remove me text based on if user's e-mail is contained in text field
 		var self = this;
@@ -206,6 +217,7 @@ Class.subclass( Page, "Page.Base", {
 		} );
 	},
 	
+	/** @param {JQuery<HTMLElement>} $elem */
 	add_remove_me: function($elem) {
 		// toggle user's e-mail in/out of text field
 		var value = trim( $elem.val().replace(/\,\s*\,/g, ',').replace(/^\s*\,\s*/, '').replace(/\s*\,\s*$/, '') );
@@ -226,12 +238,13 @@ Class.subclass( Page, "Page.Base", {
 		this.update_add_remove_me($elem);
 	},
 	
+	/** @param {string} id @param {number | string} value @param {[number, string][]} items @param {string} [class_name] */
 	get_custom_combo_unit_box: function(id, value, items, class_name) {
 		// get HTML for custom combo text/menu, where menu defines units of measurement
 		// items should be array for use in render_menu_options(), with an increasing numerical value
 		if (!class_name) class_name = 'std_combo_unit_table';
 		var units = 0;
-		value = parseInt( value || 0 );
+		value = parseInt( String(value || 0) );
 		
 		for (var idx = items.length - 1; idx >= 0; idx--) {
 			var max = items[idx][0];
@@ -255,6 +268,7 @@ Class.subclass( Page, "Page.Base", {
 		);
 	},
 	
+	/** @param {string} id @param {number} value @param {string} [class_name] @param {boolean} [inc_seconds] */
 	get_relative_time_combo_box: function(id, value, class_name, inc_seconds) {
 		// get HTML for combo textfield/menu for a relative time based input
 		// provides Minutes, Hours and Days units
@@ -264,6 +278,7 @@ Class.subclass( Page, "Page.Base", {
 		return this.get_custom_combo_unit_box( id, value, unit_items, class_name );
 	},
 	
+	/** @param {string} id @param {number} value @param {string} [class_name] */
 	get_relative_size_combo_box: function(id, value, class_name) {
 		// get HTML for combo textfield/menu for a relative size based input
 		// provides MB, GB and TB units
@@ -275,6 +290,7 @@ Class.subclass( Page, "Page.Base", {
 		return this.get_custom_combo_unit_box( id, value, [[KB, 'KB'], [MB,'MB'], [GB,'GB'], [TB,'TB']], class_name );
 	},
 	
+	/** @param {JQuery<HTMLElement>} $span */
 	expand_fieldset: function($span) {
 		// expand neighboring fieldset, and hide click control
 		var $div = $span.parent();
@@ -283,6 +299,7 @@ Class.subclass( Page, "Page.Base", {
 		$div.hide( 350 );
 	},
 	
+	/** @param {JQuery<HTMLElement>} $legend */
 	collapse_fieldset: function($legend) {
 		// collapse fieldset, and show click control again
 		var $fieldset = $legend.parent();
@@ -291,6 +308,7 @@ Class.subclass( Page, "Page.Base", {
 		$div.show( 350 );
 	},
 	
+	/** @param {{when?: number | Date, timezone?: string, title?: string, description?: string, button?: string, callback: (epoch: number) => void}} args */
 	choose_date_time: function(args) {
 		// show dialog for selecting a date/time
 		// args: {
@@ -314,7 +332,8 @@ Class.subclass( Page, "Page.Base", {
 		}
 		
 		// var dargs = get_date_args( args.when );
-		var margs = moment.tz(args.when * 1000, args.timezone);
+		const timezone = args.timezone || app.tz;
+		var margs = moment.tz(args.when instanceof Date ? args.when : Number(args.when) * 1000, timezone);
 		
 		html += '<center><table><tr>';
 		
@@ -378,12 +397,13 @@ Class.subclass( Page, "Page.Base", {
 		} ); // app.confirm
 	},
 	
+	/** @param {string} value */
 	render_target_menu_options: function(value) {
 		// render menu items for server group (target)
 		// including optgroups for both server group and individual servers
 		var html = '';
 		
-		var server_groups = app.server_groups.sort( function(a, b) {
+		var server_groups = (app.server_groups || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} )

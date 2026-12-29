@@ -1,3 +1,4 @@
+/** @typedef {{notify_success?: string, notify_fail?: string}} JobNotifications */
 // Cronicle JobDetails Page
 
 Class.subclass( Page.Base, "Page.JobDetails", {	
@@ -17,6 +18,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		this.charts = {};
 	},
 	
+	/** @param {BrowserRoute} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -59,6 +61,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_archive: function(args) {
 		// show job archive
 		var self = this;
@@ -80,6 +83,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		} );
 	},
 	
+	/** @param {ArchivedJob} job */
 	get_job_result_banner: function(job) {
 		// render banner based on job result
 		var icon = '';
@@ -103,15 +107,15 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		if (!job.code && (!job.description || job.description.replace(/\W+/, '').match(/^success(ful)?$/i))) {
 			job.description = "Job completed successfully at " + formatDateTime(job.time_end);
 		}
-		if (job.code && !job.description.match(/^\s*error/i)) {
+		if (job.code && !job.description?.match(/^\s*error/i)) {
 			var desc = job.description;
 			job.description = "Error";
 			if (job.code != 1) job.description += " " + job.code;
 			job.description += ": " + desc;
 		}
 		
-		var job_desc_html = trim( job.description.replace(/\r\n/g, "\n") );
-		var multiline = !!job.description.match(/\n/);
+		var job_desc_html = trim( (job.description || '').replace(/\r\n/g, "\n") );
+		var multiline = !!job.description?.match(/\n/);
 		job_desc_html = encode_entities( job_desc_html ).replace(/\n/g, "<br/>\n");
 		
 		var html = '';
@@ -181,6 +185,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 	},
 	
+	/** @param {{job: ArchivedJob, token: string}} resp */
 	receive_details: function(resp) {
 		// receive job details from server, render them
 		var html = '';
@@ -348,12 +353,15 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 						var col = row[idy];
 						html += '<td>';
 						if (typeof(col) != 'undefined') {
-							const formatter = filters[idy] && window[String(filters[idy])];
+							/** @type {unknown} */
+							const formatter = filters[idy] && Reflect.get(window, filters[idy]);
 							if (typeof formatter == "function") html += encode_entities( formatter.call(window, col) );
 							else if ((typeof(col) == 'string') && col.match(/^filter\:(\w+)\((.+)\)$/)) {
 								var filter = RegExp.$1;
 								var value = RegExp.$2;
-								if (window[filter]) html += encode_entities( window[filter](value) );
+								/** @type {unknown} */
+								const inlineFormatter = Reflect.get(window, filter);
+								if (typeof inlineFormatter === "function") html += encode_entities( inlineFormatter.call(window, value) );
 								else html += encode_entities(value);
 							}
 							else html += encode_entities(col);
@@ -408,16 +416,14 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		// arch perf chart
 		var suffix = ' sec';
 		var pscale = 1;
-		if (!job.perf) job.perf = { total: job.elapsed };
-		if (!isa_hash(job.perf)) job.perf = parse_query_string( job.perf.replace(/\;/g, '&') );
-		
-		if (job.perf.scale) {
-			pscale = job.perf.scale;
-			delete job.perf.scale;
+		/** @type {Record<string, number> | {perf: Record<string, number>, scale?: number}} */
+		var metrics = typeof job.perf === 'string' ? parse_query_string(job.perf.replace(/;/g, '&')) : job.perf || { total: job.elapsed };
+		if (metrics.scale) {
+			pscale = metrics.scale;
+			delete metrics.scale;
 		}
-		
-		var perf = job.perf.perf ? job.perf.perf : job.perf;
-		
+		var perf = typeof metrics.perf === 'object' ? metrics.perf : /** @type {Record<string, number>} */ (metrics);
+
 		// remove counters from pie
 		for (var key in perf) {
 			if (key.match(/^c_/)) delete perf[key];
@@ -655,6 +661,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		this.open_log(false, true);
 	},
 	
+	/** @param {boolean} live @param {boolean} download @param {(url: string) => void} callback @param {(error: {description: string}) => void} [error_callback] */
 	get_log_url: function(live, download, callback, error_callback) {
 		// Mint at click time, so links still work after the page has been open
 		// for longer than a minute.  Reuse the existing authorized APIs.
@@ -665,16 +672,17 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}, error_callback);
 	},
 	
+	/** @param {boolean} live @param {boolean} download */
 	open_log: function(live, download) {
 		// Open the view tab during the click, before asynchronous token issuance,
 		// so browsers do not block it as a popup.  Downloads use the current tab.
 		var tab = download ? null : window.open('about:blank', '_blank');
 		if (!download && !tab) return;
 		if (tab) tab.opener = null;
-		this.get_log_url(live, download, function(url) {
-			if (tab) tab.location = url;
-			else window.location = url;
-		}, function(err) {
+		this.get_log_url(live, download, function(/** @type {string} */ url) {
+			if (tab) tab.location.href = url;
+			else window.location.href = url;
+		}, function(/** @type {{description: string}} */ err) {
 			if (tab) tab.close();
 			app.doError(err.description);
 		});
@@ -682,7 +690,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 	
 	do_view_inline_log: function() {
 		// swap out job log size warning with IFRAME containing inline log
-		this.get_log_url(false, false, function(url) {
+		this.get_log_url(false, false, function(/** @type {string} */ url) {
 			var iheight = get_inner_window_size().height - 100;
 			$('#d_job_log_warning').html('<iframe id="i_arch_job_log" style="width:100%; height:' + iheight + 'px; border:none;" frameborder="0" src="' + url + '"></iframe>');
 		});
@@ -703,6 +711,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		} );
 	},
 	
+	/** @param {JobNotifications} job */
 	check_watch_enabled: function(job) {
 		// check if watch is enabled on current live job
 		var watch_enabled = 0;
@@ -712,6 +721,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		return (watch_enabled == 2);
 	},
 	
+	/** @param {JobNotifications} job @param {keyof JobNotifications} key */
 	watch_add_me: function(job, key) {
 		// add current user's e-mail to job property
 		if (!job[key]) job[key] = '';
@@ -725,6 +735,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 	},
 	
+	/** @param {JobNotifications} job @param {keyof JobNotifications} key */
 	watch_remove_me: function(job, key) {
 		// remove current user's email from job property
 		if (!job[key]) job[key] = '';
@@ -768,6 +779,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		} );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_live: function(args) {
 		// show live job status
 		Debug.trace("Showing live job: " + args.id);
@@ -1060,10 +1072,11 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		this.update_live_progress(job);
 	},
 	
+	/** @param {{id: string, hostname: string}} job */
 	start_live_log_watcher: function(job) {
 		// open special websocket to target server for live log feed
 		var self = this;
-		var $cont = null;
+		var $cont = $('#d_live_job_log');
 		var chunk_count = 0;
 		var error_shown = false;
 		
@@ -1113,14 +1126,14 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 				self.setup_live_log_links(job);
 			}); // api.post
 		} );
-		this.socket.on('connect_error', function(err) {
+		this.socket.on('connect_error', function(/** @type {Error} */ err) {
 			Debug.trace("JobDetails socket.io connect error: " + err);
 			$('#d_live_job_log').append( 
 				'<pre class="log_chunk">Log Watcher: Server Connect Error: ' + err + ' (' + url + ')</pre>' 
 			);
 			error_shown = true;
 		} );
-		this.socket.on('connect_timeout', function(err) {
+		this.socket.on('connect_timeout', function(/** @type {number} */ err) {
 			Debug.trace("JobDetails socket.io connect timeout");
 			if (!error_shown) $('#d_live_job_log').append( 
 				'<pre class="log_chunk">Log Watcher: Server Connect Timeout: ' + err + ' (' + url + ')</pre>' 
@@ -1130,10 +1143,10 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 			Debug.trace("JobDetails socket.io reconnected successfully");
 		} );
 		
-		this.socket.on('log_data', function(lines) {
+		this.socket.on('log_data', function(/** @type {string[]} */ lines) {
 			// received log data, as array of lines
-			var scroll_y = $cont.scrollTop();
-			var scroll_max = Math.max(0, $cont.prop('scrollHeight') - $cont.height());
+			var scroll_y = $cont.scrollTop() ?? 0;
+			var scroll_max = Math.max(0, $cont.prop('scrollHeight') - ($cont.height() ?? 0));
 			var need_scroll = ((scroll_max - scroll_y) <= 10);
 			
 			$cont.append( 
@@ -1153,12 +1166,13 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		} );
 	},
 	
+	/** @param {LiveJobProgress} job */
 	update_live_progress: function(job) {
 		// update job progress, elapsed time, time remaining, cpu pie, mem pie
 		if (job.complete && !app.progress) app.showProgress( 1.0, "Job is finishing..." );
 		
 		// pid may have changed (retry)
-		$('#d_live_pid').html( job.pid || 'n/a' );
+		$('#d_live_pid').html( String(job.pid || 'n/a') );
 		
 		// elapsed time
 		var elapsed = Math.floor( Math.max( 0, app.epoch - job.time_start ) );
@@ -1277,6 +1291,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		$('#d_live_mem_legend').html( html );
 	},
 	
+	/** @param {{hostname: string}} job */
 	setup_live_log_links: function(job) {
 		// Download credentials are requested when clicked, separately from watch.
 		var remote_api_url = app.proto + job.hostname + ':' + app.port + config.base_api_uri;
@@ -1317,6 +1332,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		);
 	},
 	
+	/** @param {string} id */
 	find_job: function(id) {
 		// locate active or pending (retry delay) job
 		if (!id) id = this.args.id;
@@ -1335,7 +1351,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		return job;
 	},
 	
-	onStatusUpdate: function(data) {
+	onStatusUpdate: function() {
 		// received status update (websocket), update sub-page if needed
 		if (this.args && (this.args.sub == 'live')) {
 			if (!app.activeJobs[this.args.id]) {
@@ -1366,6 +1382,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 	},
 	
+	/** @param {{height: number}} size */
 	onResize: function(size) {
 		// window was resized
 		var iheight = size.height - 110;
@@ -1377,7 +1394,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		}
 	},
 	
-	onResizeDelay: function(size) {
+	onResizeDelay: function() {
 		// called 250ms after latest window resize
 		// so we can run more expensive redraw operations
 	},

@@ -1,0 +1,84 @@
+htdocs/js/pages/JobDetails.class.js(86,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(187,28): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(354,49): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(359,20): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(359,61): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(1166,33): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(11,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(28,25): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(122,33): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(133,44): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(133,47): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(154,68): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(154,74): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(254,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(254,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(272,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(272,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(276,16): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/Schedule.class.js(284,29): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(291,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(291,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(294,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(297,8): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(314,28): error TS7006: Parameter 'group_by' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(320,33): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(337,22): error TS7006: Parameter 'event_idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(337,33): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(351,24): error TS7006: Parameter 'new_epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(368,26): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(368,31): error TS7006: Parameter 'now' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(393,23): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(405,25): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(459,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(530,25): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(548,29): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(560,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(672,32): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(699,30): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(699,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(741,6): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/Schedule.class.js(1006,52): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1006,55): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1094,29): error TS7006: Parameter 'target' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1104,21): error TS7006: Parameter 'algo' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1154,43): error TS18046: 'e' is of type 'unknown'.
+htdocs/js/pages/Schedule.class.js(1165,16): error TS2339: Property 'years' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1165,32): error TS2339: Property 'years' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,21): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,38): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,62): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,81): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,21): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,36): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,58): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,77): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1168,21): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1168,38): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1169,21): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1169,40): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1170,21): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1170,36): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1171,21): error TS2339: Property 'hours' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1171,37): error TS2339: Property 'hours' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1172,21): error TS2339: Property 'minutes' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1172,39): error TS2339: Property 'minutes' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1255,35): error TS7006: Parameter 'epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1274,24): error TS7006: Parameter 'rc_epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1298,32): error TS7006: Parameter 'state' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1419,35): error TS7006: Parameter 'tmode' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1491,95): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,36): error TS7006: Parameter 'name' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,42): error TS7006: Parameter 'items' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,49): error TS7006: Parameter 'values' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,57): error TS7006: Parameter 'auto_add' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1618,34): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1618,37): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1729,32): error TS7006: Parameter 'quiet' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1883,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1883,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1897,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1902,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1908,32): error TS7006: Parameter 'args' implicitly has an 'any' type.

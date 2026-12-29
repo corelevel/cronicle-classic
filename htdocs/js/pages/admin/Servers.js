@@ -2,6 +2,7 @@
 
 Class.add( Page.Admin, {
 	
+	/** @param {BrowserRoute} args */
 	gosub_servers: function(args) {
 		// show server list, server groups
 		this.div.removeClass('loading');
@@ -54,7 +55,7 @@ Class.add( Page.Admin, {
 		
 		// render table
 		var self = this;
-		html += this.getBasicTable( this.servers, cols, 'server', function(server, idx) {
+		html += this.getBasicTable( this.servers, cols, 'server', /** @param {BrowserServer} server @param {number} idx */ function(server, idx) {
 			
 			// render nearby servers differently
 			if (server.nearby) {
@@ -80,8 +81,7 @@ Class.add( Page.Admin, {
 			
 			var group_names = [];
 			var eligible = false;
-			for (let idx = 0, len = app.server_groups.length; idx < len; idx++) {
-				var group = app.server_groups[idx];
+			for (const group of app.server_groups || []) {
 				var regexp = new RegExp( group.regexp, "i" );
 				if (server.hostname.match(regexp)) {
 					group_names.push( group.title );
@@ -139,14 +139,13 @@ Class.add( Page.Admin, {
 		html += '</div>';
 		
 		// sort by title ascending
-		this.server_groups = app.server_groups.sort( function(a, b) {
-			// return (b.title < a.title) ? 1 : -1;
+		this.server_groups = (app.server_groups || []).sort( function(a, b) {
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
 		// render table
 		var self = this;
-		html += this.getBasicTable( this.server_groups, cols, 'group', function(group, idx) {
+		html += this.getBasicTable( this.server_groups, cols, 'group', /** @param {BrowserGroup} group @param {number} idx */ function(group, idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().edit_group('+idx+')"><b>Edit</b></span>',
 				'<span class="link" onMouseUp="$P().delete_group('+idx+')"><b>Delete</b></span>'
@@ -164,7 +163,6 @@ Class.add( Page.Admin, {
 			return [
 				'<div class="td_big" style="white-space:nowrap;"><span class="link" onMouseUp="$P().edit_group('+idx+')">' + self.getNiceGroup(group, null, col_width) + '</span></div>',
 				'<div class="ellip" style="font-family:monospace; max-width:'+col_width+'px;">/' + encode_entities(group.regexp) + '/</div>',
-				// group.description || '(No description)',
 				num_servers ? commify( num_servers) : '(None)',
 				num_events ? commify( num_events ) : '(None)',
 				group.master ? '<b>Primary Eligible</b>' : 'Worker Only',
@@ -183,6 +181,7 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 	},
 	
+	/** @param {number} idx */
 	add_server_from_list: function(idx) {
 		// add a server right away, from the nearby list
 		var server = this.servers[idx];
@@ -191,17 +190,12 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/add_server', { hostname: server.ip || server.hostname }, function(resp) {
 			app.hideProgress();
 			app.showMessage('success', "Server was added successfully.");
-			// self['gosub_servers'](self.args);
 		} ); // api.post
 	},
 	
 	add_server: function() {
 		// show dialog allowing user to enter an arbitrary hostname to add
 		var html = '';
-		
-		// html += '<div style="font-size:12px; color:#777; margin-bottom:15px;">Typically, servers should automatically add themselves to the cluster, if they are within UDP broadcast range (i.e. on the same LAN).  You should only need to manually add a server in special circumstances, e.g. if it is remotely hosted in another datacenter or network.</div>';
-		
-		// html += '<div style="font-size:12px; color:#777; margin-bottom:20px;">Note that the new server cannot already be a master server, nor part of another '+app.name+' server cluster, and the current master server must be able to reach it.</div>';
 		
 		html += '<center><table>' + 
 			// get_form_table_spacer() + 
@@ -223,7 +217,6 @@ Class.add( Page.Admin, {
 				app.api.post( 'app/add_server', { hostname: hostname }, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server was added successfully.");
-					// self['gosub_servers'](self.args);
 				} ); // api.post
 			} // user clicked add
 		} ); // app.confirm
@@ -233,6 +226,7 @@ Class.add( Page.Admin, {
 		}, 1 );
 	},
 	
+	/** @param {number} idx */
 	remove_server: function(idx) {
 		// remove manual server after user confirmation
 		var server = this.servers[idx];
@@ -248,12 +242,12 @@ Class.add( Page.Admin, {
 				app.api.post( 'app/remove_server', server, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server was removed successfully.");
-					// self.gosub_servers(self.args);
 				} );
 			}
 		} );
 	},
 	
+	/** @param {number} idx */
 	edit_group: function(idx) {
 		// edit group (-1 == new group)
 		var self = this;
@@ -312,7 +306,6 @@ Class.add( Page.Admin, {
 				app.api.post( edit ? 'app/update_server_group' : 'app/create_server_group', group, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server group was " + (edit ? "saved" : "added") + " successfully.");
-					// self['gosub_servers'](self.args);
 				} ); // api.post
 			} // user clicked add
 		} ); // app.confirm
@@ -322,6 +315,7 @@ Class.add( Page.Admin, {
 		}, 1 );
 	},
 	
+	/** @param {number} idx */
 	delete_group: function(idx) {
 		// delete selected server group
 		var group = this.server_groups[idx];
@@ -350,12 +344,12 @@ Class.add( Page.Admin, {
 				app.api.post( 'app/delete_server_group', group, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server group was deleted successfully.");
-					// self.gosub_servers(self.args);
 				} );
 			}
 		} );
 	},
 	
+	/** @param {number} idx */
 	restart_server: function(idx) {
 		// restart server after confirmation
 		var self = this;
@@ -367,12 +361,12 @@ Class.add( Page.Admin, {
 				app.api.post( 'app/restart_server', server, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server is being restarted in the background.");
-					// self.gosub_servers(self.args);
 				} );
 			}
 		} );
 	},
 	
+	/** @param {number} idx */
 	shutdown_server: function(idx) {
 		// shutdown server after confirmation
 		var self = this;
@@ -384,7 +378,6 @@ Class.add( Page.Admin, {
 				app.api.post( 'app/shutdown_server', server, function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Server is being shut down in the background.");
-					// self.gosub_servers(self.args);
 				} );
 			}
 		} );

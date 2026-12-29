@@ -7,12 +7,13 @@ Class.subclass( Page.Base, "Page.History", {
 	chartTimeAxis: function() {
 		return {
 			type: 'time',
-			ticks: { callback: function(label, index, ticks) {
+			ticks: { callback: function(/** @type {string | number} */ label, /** @type {number} */ index, /** @type {{value: number}[]} */ ticks) {
 				return formatDateTime(ticks[index].value / 1000);
 			} }
 		};
 	},
 
+	/** @param {{index: number, datasetIndex: number}[]} items @param {{datasets: HistoryDataset[]}} data */
 	chartTooltipTitle: function(items, data) {
 		var item = items[0];
 		return formatDateTime(data.datasets[item.datasetIndex].data[item.index].x / 1000);
@@ -25,6 +26,7 @@ Class.subclass( Page.Base, "Page.History", {
 		this.charts = {};
 	},
 	
+	/** @param {BrowserRoute} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -42,7 +44,7 @@ Class.subclass( Page.Base, "Page.History", {
 		return true;
 	},
 	
-	gosub_history: function(args) {
+	gosub_history: function() {
 		// show history
 		app.setWindowTitle( "History" );
 		
@@ -54,7 +56,7 @@ Class.subclass( Page.Base, "Page.History", {
 			html += 'All Completed Jobs';
 			// html += '<div class="subtitle_widget"><span class="link" onMouseUp="$P().refresh_user_list()"><b>Refresh</b></span></div>';
 			// html += '<div class="subtitle_widget"><i class="fa fa-search">&nbsp;</i><input type="text" id="fe_ul_search" size="15" placeholder="Find username..." style="border:0px;"/></div>';
-			var sorted_events = app.schedule.sort( function(a, b) {
+			var sorted_events = app.schedule.sort( function(/** @type {BrowserNamedRecord} */ a, /** @type {BrowserNamedRecord} */ b) {
 				return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 			} );
 			html += '<div class="subtitle_widget"><i class="fa fa-chevron-down">&nbsp;</i><select id="fe_hist_event" class="subtitle_menu" onChange="$P().jump_to_event_history()"><option value="">Filter by Event</option>' + render_menu_options( sorted_events, '', false ) + '</select></div>';
@@ -75,6 +77,7 @@ Class.subclass( Page.Base, "Page.History", {
 		app.api.post( 'app/get_history', copy_object(args), this.receive_history.bind(this) );
 	},
 	
+	/** @param {HistoryResponse} resp */
 	receive_history: function(resp) {
 		// receive page of history from server, render it
 		this.lastHistoryResp = resp;
@@ -93,7 +96,7 @@ Class.subclass( Page.Base, "Page.History", {
 		var self = this;
 		var num_visible_items = 0;
 		
-		html += this.getPaginatedTable( resp, cols, 'event', function(job, idx) {
+		html += this.getPaginatedTable( resp, cols, 'event', function(/** @type {HistoryJob} */ job) {
 			/*var actions = [
 				'<a href="#JobDetails?id='+job.id+'"><b>Job&nbsp;Details</b></a>',
 				'<a href="#History?sub=event_history&id='+job.event+'"><b>Event&nbsp;History</b></a>'
@@ -159,6 +162,7 @@ Class.subclass( Page.Base, "Page.History", {
 		if (id) Nav.go( '#History?sub=event_history&id=' + id );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_event_stats: function(args) {
 		// request event stats
 		if (!args.offset) args.offset = 0;
@@ -166,6 +170,7 @@ Class.subclass( Page.Base, "Page.History", {
 		app.api.post( 'app/get_event_history', copy_object(args), this.receive_event_stats.bind(this) );
 	},
 	
+	/** @param {HistoryResponse} resp */
 	receive_event_stats: function(resp) {
 		// render event stats page
 		this.lastEventStatsResp = resp;
@@ -247,8 +252,8 @@ Class.subclass( Page.Base, "Page.History", {
 			
 			var nice_last_result = 'n/a';
 			if (rows.length > 0) {
-				var job = find_object( rows, { action: 'job_complete' } );
-				if (job) nice_last_result = (job.code == 0) ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Success</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Error</span>';
+				const lastJob = rows.find(row => row.action === 'job_complete');
+				if (lastJob) nice_last_result = (lastJob.code == 0) ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Success</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Error</span>';
 			}
 			
 			html += '<div style="float:left; width:25%;">';
@@ -312,6 +317,7 @@ Class.subclass( Page.Base, "Page.History", {
 		// event perf over time
 		var rows = this.rows;
 		
+		/** @type {Record<string, number>} */
 		var perf_keys = {};
 		var perf_data = [];
 		var perf_times = [];
@@ -372,11 +378,13 @@ Class.subclass( Page.Base, "Page.History", {
 		} // foreach row
 		
 		var sorted_keys = hash_keys_to_array(perf_keys).sort();
+		/** @type {HistoryDataset[]} */
 		var datasets = [];
 		
 		for (var idx = 0, len = sorted_keys.length; idx < len; idx++) {
 			var perf_key = sorted_keys[idx];
 			var clr = 'rgb(' + this.graph_colors[ idx % this.graph_colors.length ] + ')';
+			/** @type {HistoryDataset} */
 			var dataset = {
 				label: perf_key,
 				backgroundColor: clr,
@@ -421,7 +429,7 @@ Class.subclass( Page.Base, "Page.History", {
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
-							callback: function(value, index, values) {
+							callback: function(/** @type {number} */ value) {
 								if (value < 0) return '';
 								return '' + get_text_from_seconds_round_custom(value, true);
 							}
@@ -437,7 +445,7 @@ Class.subclass( Page.Base, "Page.History", {
 					intersect: false,
 					callbacks: {
 						title: this.chartTooltipTitle,
-						label: function(tooltip, data) {
+						label: function(/** @type {{datasetIndex: number, yLabel: number}} */ tooltip) {
 							/** @type {number | string} */
 							var value = short_float(tooltip.yLabel);
 							if (value >= 60) value = get_text_from_seconds( Math.floor(value), 1, 0 ).replace(/&nbsp\;/ig, ' ');
@@ -520,7 +528,7 @@ Class.subclass( Page.Base, "Page.History", {
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
-							callback: function(value, index, values) {
+							callback: function(/** @type {number} */ value) {
 								return '' + Math.round(value) + '%';
 							}
 						},
@@ -535,7 +543,7 @@ Class.subclass( Page.Base, "Page.History", {
 					intersect: false,
 					callbacks: {
 						title: this.chartTooltipTitle,
-						label: function(tooltip, data) {
+						label: function(/** @type {{datasetIndex: number, yLabel: number}} */ tooltip) {
 							return " " + datasets[tooltip.datasetIndex].label + ": " + short_float(tooltip.yLabel) + '%';
 						}
 					}
@@ -614,7 +622,7 @@ Class.subclass( Page.Base, "Page.History", {
 					yAxes: [{
 						ticks: {
 							beginAtZero: true,
-							callback: function(value, index, values) {
+							callback: function(/** @type {number} */ value) {
 								return '' + get_text_from_bytes(value, 1);
 							}
 						},
@@ -629,7 +637,7 @@ Class.subclass( Page.Base, "Page.History", {
 					intersect: false,
 					callbacks: {
 						title: this.chartTooltipTitle,
-						label: function(tooltip, data) {
+						label: function(/** @type {{datasetIndex: number, yLabel: number}} */ tooltip) {
 							return " " + datasets[tooltip.datasetIndex].label + ": " + get_text_from_bytes(tooltip.yLabel);
 						}
 					}
@@ -638,6 +646,7 @@ Class.subclass( Page.Base, "Page.History", {
 		});
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_event_history: function(args) {
 		// show table of all history for a single event
 		if (!args.offset) args.offset = 0;
@@ -645,6 +654,7 @@ Class.subclass( Page.Base, "Page.History", {
 		app.api.post( 'app/get_event_history', copy_object(args), this.receive_event_history.bind(this) );
 	},
 	
+	/** @param {HistoryResponse} resp */
 	receive_event_history: function(resp) {
 		// render event history
 		this.lastEventHistoryResp = resp;
@@ -681,7 +691,7 @@ Class.subclass( Page.Base, "Page.History", {
 		var self = this;
 		var num_visible_items = 0;
 		
-		html += this.getPaginatedTable( resp, cols, 'event', function(job, idx) {
+		html += this.getPaginatedTable( resp, cols, 'event', function(/** @type {HistoryJob} */ job) {
 			if (job.action != 'job_complete') return null;
 			num_visible_items++;
 			
@@ -717,12 +727,13 @@ Class.subclass( Page.Base, "Page.History", {
 		this.div.html( html );
 	},
 	
+	/** @param {{jobs_changed?: boolean}} data */
 	onStatusUpdate: function(data) {
 		// received status update (websocket), update sub-page if needed
 		if (data.jobs_changed && (this.args.sub == 'history')) this.get_history();
 	},
 	
-	onResizeDelay: function(size) {
+	onResizeDelay: function() {
 		// called 250ms after latest window resize
 		// so we can run more expensive redraw operations
 		switch (this.args.sub) {

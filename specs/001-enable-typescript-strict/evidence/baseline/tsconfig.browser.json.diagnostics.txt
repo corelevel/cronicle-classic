@@ -1,0 +1,540 @@
+htdocs/js/app.js(20,26): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/app.js(130,24): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/app.js(165,25): error TS7006: Parameter 'bad_cookie' implicitly has an 'any' type.
+htdocs/js/app.js(178,12): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/app.js(178,18): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/app.js(232,83): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/app.js(390,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/app.js(462,30): error TS7006: Parameter 'cat_id' implicitly has an 'any' type.
+htdocs/js/app.js(472,27): error TS7006: Parameter 'grp_id' implicitly has an 'any' type.
+htdocs/js/app.js(485,51): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/app.js(498,25): error TS7006: Parameter 'priv_id' implicitly has an 'any' type.
+htdocs/js/app.js(505,30): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/app.js(518,30): error TS7006: Parameter 'hostname' implicitly has an 'any' type.
+htdocs/js/app.js(537,27): error TS7006: Parameter 'when' implicitly has an 'any' type.
+htdocs/js/app.js(603,151): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/app.js(606,77): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/app.js(650,34): error TS7006: Parameter 'span' implicitly has an 'any' type.
+htdocs/js/app.js(666,33): error TS7006: Parameter 'sel' implicitly has an 'any' type.
+htdocs/js/app.js(685,37): error TS7006: Parameter '$field' implicitly has an 'any' type.
+htdocs/js/app.js(685,45): error TS7006: Parameter '$cont' implicitly has an 'any' type.
+htdocs/js/app.js(687,7): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+htdocs/js/app.js(707,36): error TS7006: Parameter 'id' implicitly has an 'any' type.
+htdocs/js/app.js(707,40): error TS7006: Parameter 'label' implicitly has an 'any' type.
+htdocs/js/app.js(707,47): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+htdocs/js/app.js(715,34): error TS7006: Parameter 'elem' implicitly has an 'any' type.
+htdocs/js/app.js(730,30): error TS7006: Parameter 'arr' implicitly has an 'any' type.
+htdocs/js/app.js(730,35): error TS7006: Parameter 'ranges' implicitly has an 'any' type.
+htdocs/js/app.js(736,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/app.js(736,48): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/app.js(766,25): error TS7006: Parameter 'epoch' implicitly has an 'any' type.
+htdocs/js/app.js(770,29): error TS7006: Parameter 'hour' implicitly has an 'any' type.
+htdocs/js/app.js(772,116): error TS7006: Parameter 'token' implicitly has an 'any' type.
+htdocs/js/app.js(782,33): error TS7006: Parameter 'timing' implicitly has an 'any' type.
+htdocs/js/app.js(782,41): error TS7006: Parameter 'timezone' implicitly has an 'any' type.
+htdocs/js/app.js(795,81): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(795,88): error TS7006: Parameter 'm_g1' implicitly has an 'any' type.
+htdocs/js/app.js(803,80): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(803,87): error TS7006: Parameter 'num_label' implicitly has an 'any' type.
+htdocs/js/app.js(812,84): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(812,91): error TS7006: Parameter 'm_g1' implicitly has an 'any' type.
+htdocs/js/app.js(821,81): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(821,88): error TS7006: Parameter 'm_g1' implicitly has an 'any' type.
+htdocs/js/app.js(829,83): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(829,90): error TS7006: Parameter 'm_g1' implicitly has an 'any' type.
+htdocs/js/app.js(903,20): error TS2531: Object is possibly 'null'.
+htdocs/js/app.js(909,30): error TS7006: Parameter 'arr' implicitly has an 'any' type.
+htdocs/js/app.js(909,35): error TS7006: Parameter 'max' implicitly has an 'any' type.
+htdocs/js/app.js(955,29): error TS7006: Parameter 'timing' implicitly has an 'any' type.
+htdocs/js/app.js(955,37): error TS7006: Parameter 'raw' implicitly has an 'any' type.
+htdocs/js/app.js(955,42): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/app.js(955,47): error TS7006: Parameter 'min' implicitly has an 'any' type.
+htdocs/js/app.js(955,52): error TS7006: Parameter 'max' implicitly has an 'any' type.
+htdocs/js/app.js(955,57): error TS7006: Parameter 'rand_seed' implicitly has an 'any' type.
+htdocs/js/app.js(973,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/app.js(979,47): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+htdocs/js/app.js(986,53): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/app.js(993,53): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+htdocs/js/app.js(1006,4): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+htdocs/js/app.js(1007,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/app.js(1010,4): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+htdocs/js/app.js(1014,4): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+htdocs/js/app.js(1017,35): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/app.js(1018,28): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/app.js(1029,24): error TS7006: Parameter 'raw' implicitly has an 'any' type.
+htdocs/js/app.js(1029,29): error TS7006: Parameter 'rand_seed' implicitly has an 'any' type.
+htdocs/js/app.js(1045,44): error TS7006: Parameter 'm_all' implicitly has an 'any' type.
+htdocs/js/app.js(1045,51): error TS7006: Parameter 'm_g1' implicitly has an 'any' type.
+htdocs/js/app.js(1046,10): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ jan: number; feb: number; mar: number; apr: number; may: number; jun: number; jul: number; aug: number; sep: number; oct: number; nov: number; dec: number; sun: number; mon: number; tue: number; wed: number; thu: number; fri: number; sat: number; }'.
+htdocs/js/app.js(1070,28): error TS7006: Parameter 'input' implicitly has an 'any' type.
+htdocs/js/app.js(1070,35): error TS7006: Parameter 'selectionStart' implicitly has an 'any' type.
+htdocs/js/app.js(1070,51): error TS7006: Parameter 'selectionEnd' implicitly has an 'any' type.
+htdocs/js/app.js(1084,28): error TS7006: Parameter 'input' implicitly has an 'any' type.
+htdocs/js/app.js(1084,35): error TS7006: Parameter 'replaceString' implicitly has an 'any' type.
+htdocs/js/app.js(1113,19): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/app.js(1113,24): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/app.js(1123,45): error TS7006: Parameter 'sec' implicitly has an 'any' type.
+htdocs/js/app.js(1123,50): error TS7006: Parameter 'abbrev' implicitly has an 'any' type.
+htdocs/js/home-worker.js(103,27): error TS7006: Parameter 'timing' implicitly has an 'any' type.
+htdocs/js/home-worker.js(103,35): error TS7006: Parameter 'margs' implicitly has an 'any' type.
+htdocs/js/pages/Admin.class.js(12,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Admin.class.js(33,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/Admin.class.js(33,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Admin.class.js(65,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/Admin.class.js(71,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(5,25): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(23,14): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(57,23): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(66,25): error TS7006: Parameter 'title' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(66,32): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(77,28): error TS7006: Parameter 'cat' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(77,33): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(85,25): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(85,32): error TS7006: Parameter 'target' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(85,40): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(98,26): error TS7006: Parameter 'plugin' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(98,34): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(106,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(106,32): error TS7006: Parameter 'link' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(106,38): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(123,28): error TS7006: Parameter 'user' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(123,34): error TS7006: Parameter 'link' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(123,40): error TS7006: Parameter 'width' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(143,28): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(143,35): error TS7006: Parameter 'visible' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(158,28): error TS7006: Parameter 'pre' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(167,75): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(188,32): error TS7006: Parameter '$elem' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(196,33): error TS7006: Parameter '$elems' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(201,18): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+htdocs/js/pages/Base.class.js(209,26): error TS7006: Parameter '$elem' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(229,38): error TS7006: Parameter 'id' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(229,42): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(229,49): error TS7006: Parameter 'items' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(229,56): error TS7006: Parameter 'class_name' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(258,40): error TS7006: Parameter 'id' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(258,44): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(258,51): error TS7006: Parameter 'class_name' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(258,63): error TS7006: Parameter 'inc_seconds' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(267,40): error TS7006: Parameter 'id' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(267,44): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(267,51): error TS7006: Parameter 'class_name' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(278,28): error TS7006: Parameter '$span' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(286,30): error TS7006: Parameter '$legend' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(294,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(363,97): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(381,39): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(386,56): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(386,59): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(390,21): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/pages/Base.class.js(406,49): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(10,32): error TS7006: Parameter 'label' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(10,39): error TS7006: Parameter 'index' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(10,46): error TS7006: Parameter 'ticks' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(16,30): error TS7006: Parameter 'items' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(16,37): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(28,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(45,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(57,52): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(57,55): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(78,28): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(96,65): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(96,70): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(162,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(169,32): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(361,5): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/History.class.js(375,7): error TS7034: Variable 'datasets' implicitly has type 'any[]' in some locations where its type cannot be determined.
+htdocs/js/pages/History.class.js(391,23): error TS2345: Argument of type '{ x: number; y: number; }' is not assignable to parameter of type 'never'.
+htdocs/js/pages/History.class.js(424,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(424,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(424,41): error TS7006: Parameter 'values' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(440,23): error TS7006: Parameter 'tooltip' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(440,32): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(445,21): error TS7005: Variable 'datasets' implicitly has an 'any[]' type.
+htdocs/js/pages/History.class.js(523,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(523,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(523,41): error TS7006: Parameter 'values' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(538,23): error TS7006: Parameter 'tooltip' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(538,32): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(617,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(617,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(617,41): error TS7006: Parameter 'values' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(632,23): error TS7006: Parameter 'tooltip' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(632,32): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(641,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(648,34): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(684,65): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(684,70): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(720,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/History.class.js(725,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(44,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(57,33): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(57,36): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(61,30): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(61,33): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(189,25): error TS7006: Parameter 'offset' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(216,35): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(270,23): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(270,29): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(336,71): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(336,76): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(346,8): error TS2322: Type 'null' is not assignable to type 'TableRow'.
+  Type 'null' is not assignable to type 'any[]'.
+htdocs/js/pages/Home.class.js(419,7): error TS7034: Variable 'stubs' implicitly has type 'any[]' in some locations where its type cannot be determined.
+htdocs/js/pages/Home.class.js(427,22): error TS7005: Variable 'stubs' implicitly has an 'any[]' type.
+htdocs/js/pages/Home.class.js(431,31): error TS7005: Variable 'stubs' implicitly has an 'any[]' type.
+htdocs/js/pages/Home.class.js(431,62): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(431,68): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(469,27): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(475,22): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(479,186): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(482,50): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(490,30): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(494,177): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(497,59): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(505,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(511,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(528,36): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(539,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(553,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(597,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(597,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Home.class.js(614,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(20,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(62,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(68,99): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(83,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(135,148): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(138,51): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(160,48): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(184,28): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(351,49): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(356,20): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(356,61): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(658,24): error TS7006: Parameter 'live' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(658,30): error TS7006: Parameter 'download' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(658,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(658,50): error TS7006: Parameter 'error_callback' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(663,107): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(668,21): error TS7006: Parameter 'live' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(668,27): error TS7006: Parameter 'download' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(674,45): error TS7006: Parameter 'url' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(677,15): error TS7006: Parameter 'err' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(685,43): error TS7006: Parameter 'url' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(695,129): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(698,50): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(706,32): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(715,25): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(715,30): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(728,28): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(728,33): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(756,126): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(771,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1063,35): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1066,7): error TS7034: Variable '$cont' implicitly has type 'any' in some locations where its type cannot be determined.
+htdocs/js/pages/JobDetails.class.js(1105,69): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1116,44): error TS7006: Parameter 'err' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1123,46): error TS7006: Parameter 'err' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1133,39): error TS7006: Parameter 'lines' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1135,19): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1136,33): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1136,62): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1139,4): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1141,26): error TS7006: Parameter 'line' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1148,5): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1152,21): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1152,38): error TS7005: Variable '$cont' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1156,33): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1280,33): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1307,13): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1312,13): error TS7006: Parameter 'err' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1320,21): error TS7006: Parameter 'id' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1338,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1369,21): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(1380,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(9,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(127,13): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(127,19): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(199,28): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(227,125): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(242,12): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(242,18): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(315,14): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(315,20): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(326,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(372,28): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(380,126): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(393,13): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Login.class.js(393,19): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(9,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(24,25): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(24,31): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(111,25): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(120,125): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(135,12): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(160,200): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/MyAccount.class.js(167,14): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(11,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(28,25): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(48,33): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(48,36): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(52,30): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(52,33): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(122,33): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(133,44): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(133,47): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(154,68): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(154,74): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(254,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(254,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(272,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(272,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(276,16): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/Schedule.class.js(284,29): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(291,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(291,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(294,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(297,8): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/Schedule.class.js(306,90): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(314,28): error TS7006: Parameter 'group_by' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(320,33): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(332,52): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(337,22): error TS7006: Parameter 'event_idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(337,33): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(351,24): error TS7006: Parameter 'new_epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(359,55): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(368,26): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(368,31): error TS7006: Parameter 'now' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(373,81): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(393,23): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(405,25): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(424,87): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(427,55): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(459,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(530,25): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(548,29): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(560,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(672,32): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(699,30): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(699,36): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(717,336): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(720,68): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(741,6): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/Schedule.class.js(754,224): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(757,88): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(790,33): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(790,36): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(871,30): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(871,33): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1006,52): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1006,55): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1094,29): error TS7006: Parameter 'target' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1104,21): error TS7006: Parameter 'algo' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1133,418): error TS2345: Argument of type '30' is not assignable to parameter of type 'null | undefined'.
+htdocs/js/pages/Schedule.class.js(1141,99): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1154,43): error TS18046: 'e' is of type 'unknown'.
+htdocs/js/pages/Schedule.class.js(1165,16): error TS2339: Property 'years' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1165,32): error TS2339: Property 'years' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,21): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,38): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,62): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1166,81): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,21): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,36): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,58): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1167,77): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1168,21): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1168,38): error TS2339: Property 'months' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1169,21): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1169,40): error TS2339: Property 'weekdays' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1170,21): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1170,36): error TS2339: Property 'days' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1171,21): error TS2339: Property 'hours' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1171,37): error TS2339: Property 'hours' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1172,21): error TS2339: Property 'minutes' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1172,39): error TS2339: Property 'minutes' does not exist on type '{}'.
+htdocs/js/pages/Schedule.class.js(1202,101): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1220,61): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1225,15): error TS2339: Property 'id' does not exist on type '{ title: string; description: string; max_children: number; notify_success: string; notify_fail: string; web_hook: string; enabled: number; }'.
+htdocs/js/pages/Schedule.class.js(1226,37): error TS2339: Property 'id' does not exist on type '{ title: string; description: string; max_children: number; notify_success: string; notify_fail: string; web_hook: string; enabled: number; }'.
+htdocs/js/pages/Schedule.class.js(1230,54): error TS2339: Property 'id' does not exist on type '{ title: string; description: string; max_children: number; notify_success: string; notify_fail: string; web_hook: string; enabled: number; }'.
+htdocs/js/pages/Schedule.class.js(1235,36): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1235,39): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1255,35): error TS7006: Parameter 'epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1274,24): error TS7006: Parameter 'rc_epoch' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1298,32): error TS7006: Parameter 'state' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1419,35): error TS7006: Parameter 'tmode' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1491,95): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,36): error TS7006: Parameter 'name' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,42): error TS7006: Parameter 'items' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,49): error TS7006: Parameter 'values' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1590,57): error TS7006: Parameter 'auto_add' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1618,34): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1618,37): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1729,32): error TS7006: Parameter 'quiet' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1883,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1883,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1897,27): error TS7006: Parameter 'data' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1902,26): error TS7006: Parameter 'size' implicitly has an 'any' type.
+htdocs/js/pages/Schedule.class.js(1908,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(5,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(12,25): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(25,44): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(25,47): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(50,68): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(50,74): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(76,25): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(82,27): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(88,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(145,27): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(161,31): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(172,31): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(178,24): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(240,32): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(240,38): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(250,216): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(258,34): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/APIKeys.js(258,40): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(20,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(29,29): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(60,64): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(60,70): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(77,29): error TS7006: Parameter 'text' implicitly has an 'any' type.
+htdocs/js/pages/admin/Activity.js(80,28): error TS7006: Parameter 'text' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(5,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(36,51): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(36,54): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(43,75): error TS7006: Parameter 'cat' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(43,80): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(85,26): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(91,28): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(97,31): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(159,28): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(177,32): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(190,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(252,33): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(252,39): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(270,342): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(273,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(300,193): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(308,35): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(308,41): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Categories.js(430,25): error TS7006: Parameter 'color' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(13,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(47,45): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(47,48): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(53,70): error TS7006: Parameter 'plugin' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(53,78): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(91,24): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(97,26): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(114,192): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(117,57): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(128,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(189,26): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(207,30): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(218,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(303,31): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(303,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(321,338): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(324,70): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(401,22): error TS7006: Parameter 'item' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(401,28): error TS7006: Parameter 'e' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(479,30): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(519,139): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Plugins.js(601,9): error TS2339: Property 'id' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(602,14): error TS2339: Property 'id' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(603,14): error TS2339: Property 'id' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(605,9): error TS2339: Property 'title' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(606,42): error TS2339: Property 'title' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(610,11): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(611,16): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(612,11): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(612,34): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(613,16): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(614,15): error TS2339: Property 'size' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(615,11): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(619,11): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(620,16): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(621,11): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(621,34): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(622,16): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(623,15): error TS2339: Property 'rows' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(624,11): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(628,11): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(632,11): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(637,11): error TS2339: Property 'items' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(638,11): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(639,15): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(639,45): error TS2339: Property 'items' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(639,58): error TS2339: Property 'value' does not exist on type '{ type: any; }'.
+htdocs/js/pages/admin/Plugins.js(657,32): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(5,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(57,70): error TS7006: Parameter 'server' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(57,78): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(142,57): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(142,60): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(149,75): error TS7006: Parameter 'group' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(149,82): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(186,33): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(191,88): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(212,115): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(223,70): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(236,26): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(245,157): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(248,57): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(257,23): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(288,174): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(312,97): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(325,25): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(347,203): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(350,62): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(359,27): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(364,194): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(367,58): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(376,28): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(381,197): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Servers.js(384,59): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(5,24): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(14,26): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(51,64): error TS7006: Parameter 'user' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(51,70): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(89,27): error TS7006: Parameter 'username' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(92,13): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(95,13): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(101,22): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(110,24): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(116,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(205,24): error TS7006: Parameter 'force' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(238,28): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(249,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(255,25): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(332,29): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(332,35): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(358,89): error TS7006: Parameter 'result' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(368,31): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(368,37): error TS7006: Parameter 'tx' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(446,50): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(446,53): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(480,49): error TS7006: Parameter 'a' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(480,52): error TS7006: Parameter 'b' implicitly has an 'any' type.
+htdocs/js/pages/admin/Users.js(539,19): error TS2339: Property 'admin' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(541,24): error TS2339: Property 'admin' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(544,5): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+htdocs/js/pages/admin/Users.js(548,20): error TS2339: Property 'cat_limit' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(550,24): error TS2339: Property 'cat_limit' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(556,7): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+htdocs/js/pages/admin/Users.js(565,20): error TS2339: Property 'grp_limit' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(567,24): error TS2339: Property 'grp_limit' does not exist on type '{}'.
+htdocs/js/pages/admin/Users.js(573,7): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.

@@ -100,6 +100,7 @@ onmessage = function(e) {
 	);
 };
 
+/** @param {BrowserTiming} timing @param {moment.Moment} margs */
 function check_event_hour(timing, margs) {
 	// check if event needs to run, up to the hour (do not check minute)
 	if (!timing) return false;

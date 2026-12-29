@@ -1,0 +1,163 @@
+lib/api.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/admin.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/apikey.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/category.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/config.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/event.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/group.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/job.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/plugin.js(8,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/comm.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/discovery.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/engine.js(11,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/job.js(14,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/queue.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/scheduler.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/test-chain.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/test-queue.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/test.js(58,5): error TS7034: Variable 'cronicle' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(84,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(272,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(358,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(359,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(360,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(361,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(362,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(369,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(371,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(372,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(373,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(374,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(375,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(376,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(463,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(464,22): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(465,27): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(466,39): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(468,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(470,31): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(479,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(480,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(481,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(482,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(483,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(484,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(485,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(511,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(527,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(548,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(552,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(558,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(565,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(566,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(573,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(590,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(595,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(596,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(597,16): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(598,16): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(604,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(605,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(609,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(614,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(615,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(616,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(617,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(618,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(619,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(680,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(685,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(687,17): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(695,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(697,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(699,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(700,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(705,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(707,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(713,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(869,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(930,12): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1425,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1457,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1462,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1464,28): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1566,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1568,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1569,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1573,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1574,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1575,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1584,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1632,17): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1847,33): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1955,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1987,24): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1988,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1989,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1990,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1991,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2059,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2074,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2078,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2101,21): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2103,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2104,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2124,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2184,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2204,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2297,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2317,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2320,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2362,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2364,12): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2411,19): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2427,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2489,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2833,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2835,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2836,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2838,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2839,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2840,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2842,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2843,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2844,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2846,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2847,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2848,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2850,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2851,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2852,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2854,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2855,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2860,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2861,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2957,32): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2972,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2976,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2977,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3001,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3004,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3030,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3073,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3114,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3162,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3274,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3286,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.

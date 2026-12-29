@@ -9,6 +9,7 @@ Class.subclass( Page.Base, "Page.Admin", {
 		this.div.html( html );
 	},
 	
+	/** @param {BrowserRoute} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -30,7 +31,8 @@ Class.subclass( Page.Base, "Page.Admin", {
 		return true;
 	},
 	
-	onDataUpdate: function(key, value) {
+	/** @param {string} key */
+	onDataUpdate: function(key) {
 		// recieved data update (websocket), see if sub-page cares about it
 		switch (key) {
 			case 'users':
@@ -62,13 +64,14 @@ Class.subclass( Page.Base, "Page.Admin", {
 		}
 	},
 	
+	/** @param {{jobs_changed?: boolean, servers_changed?: boolean}} data */
 	onStatusUpdate: function(data) {
 		// received status update (websocket), update sub-page if needed
 		if (data.jobs_changed && (this.args.sub == 'servers')) this.gosub_servers(this.args);
 		if (data.servers_changed && (this.args.sub == 'servers')) this.gosub_servers(this.args);
 	},
 	
-	onResizeDelay: function(size) {
+	onResizeDelay: function() {
 		// called 250ms after latest window resize
 		// so we can run more expensive redraw operations
 		switch (this.args.sub) {
@@ -101,7 +104,6 @@ Class.subclass( Page.Base, "Page.Admin", {
 	
 	onDeactivate: function() {
 		// called when page is deactivated
-		// this.div.html( '' );
 		return true;
 	}
 	

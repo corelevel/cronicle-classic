@@ -7,13 +7,14 @@
 
 var fs = require('fs');
 var path = require('path');
-var util = require('util');
 var async = require('async');
 
 var Tools = require('pixl-tools');
 var mkdirp = Tools.mkdirp;
 
 var BuildTools = require('./build-tools.js');
+/** @typedef {(string | boolean)[] | ({action: string} & Record<string, unknown>)} BuildStep */
+/** @type {{ build: Record<string, BuildStep[]> }} */
 var setup = require('../sample_conf/setup.json');
 
 var mode = 'dist';
@@ -44,26 +45,23 @@ console.log = function(msg, data) {
 
 console.log("\nBuilding project ("+mode+")...\n");
 
+const buildActions = new Map(Object.entries(BuildTools));
 async.eachSeries( steps, function(step, callback) {
 	// foreach step
 	
-	// util.isArray is DEPRECATED??? Nooooooooode!
-	var isArray = Array.isArray || util.isArray;
-	
-	if (isArray(step)) {
-		// [ "symlinkFile", "node_modules/pixl-webapp/js", "htdocs/js/common" ],
-		var func = step.shift();
-		console.log( func + ": " + JSON.stringify(step));
-		step.push( callback );
-		BuildTools[func].apply( null, step );
+	let name, args;
+	if (Array.isArray(step)) {
+		[name, ...args] = step;
 	}
 	else {
-		// { "action": "bundleCompress", ... }
-		var func = step.action;
-		delete step.action;
-		console.log( func + ": " + JSON.stringify(step));
-		BuildTools[func].apply( null, [step, callback] );
+		const { action, ...options } = step;
+		name = action;
+		args = [options];
 	}
+	console.log(name + ": " + JSON.stringify(Array.isArray(step) ? args : args[0]));
+	const tool = buildActions.get(String(name));
+	if (!tool) return callback(new Error("Unknown build action: " + name));
+	Reflect.apply(tool, null, [...args, callback]);
 }, 
 function(err) {
 	// done with iteration, check for error
@@ -76,4 +74,3 @@ function(err) {
 	}
 } );
 
-// End

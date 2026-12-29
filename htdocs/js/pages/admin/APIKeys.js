@@ -2,6 +2,7 @@
 
 Class.add( Page.Admin, {
 	
+	/** @param {BrowserRoute} args */
 	gosub_api_keys: function(args) {
 		// show API Key list
 		app.setWindowTitle( "API Keys" );
@@ -9,6 +10,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/get_api_keys', copy_object(args), this.receive_keys.bind(this) );
 	},
 	
+	/** @param {{rows?: BrowserApiKey[]}} resp */
 	receive_keys: function(resp) {
 		// receive all API Keys from server, render them sorted
 		this.lastAPIKeysResp = resp;
@@ -47,7 +49,7 @@ Class.add( Page.Admin, {
 		html += '</div>';
 		
 		var self = this;
-		html += this.getBasicTable( this.api_keys, cols, 'key', function(item, idx) {
+		html += this.getBasicTable( this.api_keys, cols, 'key', /** @param {BrowserApiKey} item @param {number} idx */ function(item, idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().edit_api_key('+idx+')"><b>Edit</b></span>',
 				'<span class="link" onMouseUp="$P().delete_api_key('+idx+')"><b>Delete</b></span>'
@@ -73,18 +75,21 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 	},
 	
+	/** @param {number} idx */
 	edit_api_key: function(idx) {
 		// jump to edit sub
 		if (idx > -1) Nav.go( '#Admin?sub=edit_api_key&id=' + this.api_keys[idx].id );
 		else Nav.go( '#Admin?sub=new_api_key' );
 	},
 	
+	/** @param {number} idx */
 	delete_api_key: function(idx) {
 		// delete key from search results
 		this.api_key = this.api_keys[idx];
 		this.show_delete_api_key_dialog();
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_new_api_key: function(args) {
 		// create new API Key
 		var html = '';
@@ -142,7 +147,7 @@ Class.add( Page.Admin, {
 		Nav.go( 'Admin?sub=api_keys' );
 	},
 	
-	do_new_api_key: function(force) {
+	do_new_api_key: function() {
 		// create new API Key
 		app.clearError();
 		var api_key = this.get_api_key_form_json();
@@ -158,6 +163,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/create_api_key', api_key, this.new_api_key_finish.bind(this) );
 	},
 	
+	/** @param {{id: string}} resp */
 	new_api_key_finish: function(resp) {
 		// new API Key created successfully
 		app.hideProgress();
@@ -169,12 +175,14 @@ Class.add( Page.Admin, {
 		}, 150 );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_edit_api_key: function(args) {
 		// edit API Key subpage
 		this.div.addClass('loading');
 		app.api.post( 'app/get_api_key', { id: args.id }, this.receive_key.bind(this) );
 	},
 	
+	/** @param {{api_key: BrowserApiKey}} resp */
 	receive_key: function(resp) {
 		// edit existing API Key
 		var html = '';
@@ -237,7 +245,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/update_api_key', api_key, this.save_api_key_finish.bind(this) );
 	},
 	
-	save_api_key_finish: function(resp, tx) {
+	save_api_key_finish: function() {
 		// new API Key saved successfully
 		app.hideProgress();
 		app.showMessage('success', "The API Key was saved successfully.");
@@ -255,7 +263,7 @@ Class.add( Page.Admin, {
 		} );
 	},
 	
-	delete_api_key_finish: function(resp, tx) {
+	delete_api_key_finish: function() {
 		// finished deleting API Key
 		var self = this;
 		app.hideProgress();

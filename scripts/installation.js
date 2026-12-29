@@ -9,6 +9,7 @@ function testEnv() {
 	return Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^CRONICLE_/i.test(key)));
 }
 
+/** @param {string} dir */
 function stage(dir) {
 	// Explicit inputs exclude developer symlinks, previous bundles and runtime data.
 	for (const entry of ['package.json', 'package-lock.json', 'LICENSE', 'packaging/systemd', 'bin', 'lib', 'sample_conf',
@@ -26,6 +27,7 @@ function stage(dir) {
 
 // Both the daemon and storage-cli consume this file. Keep their paths local
 // even when a developer has edited the sample configuration.
+/** @param {string} file */
 async function configureTestServer(file) {
 	const config = JSON.parse(fs.readFileSync(file, 'utf8'));
 	const port = await freePort();

@@ -6,6 +6,7 @@ Class.subclass( Page.Base, "Page.MyAccount", {
 		this.div.html( html );
 	},
 	
+	/** @param {BrowserRoute} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -21,7 +22,8 @@ Class.subclass( Page.Base, "Page.MyAccount", {
 		return true;
 	},
 	
-	receive_user: function(resp, tx) {
+	/** @param {{user: BrowserUser}} resp */
+	receive_user: function(resp) {
 		var self = this;
 		var html = '';
 		var user = resp.user;
@@ -108,6 +110,7 @@ Class.subclass( Page.Base, "Page.MyAccount", {
 		window.open( 'https://en.gravatar.com/connect/' );
 	},
 	
+	/** @param {'force'} [force] */
 	save_changes: function(force) {
 		// save changes to user info
 		app.clearError();

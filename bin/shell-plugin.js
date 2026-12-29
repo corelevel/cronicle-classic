@@ -16,6 +16,7 @@ var Tools = require('pixl-tools');
 process.stdin.setEncoding('utf8');
 process.stdout.setEncoding('utf8');
 
+/** @type {JSONStream<PluginJob<{script: string, json?: number | boolean, annotate?: number | boolean}>>} */
 var stream = new JSONStream( process.stdin, process.stdout );
 stream.on('json', function(job) {
 	// got job from parent 
@@ -26,6 +27,7 @@ stream.on('json', function(job) {
 		stdio: ['pipe', 'pipe', 'pipe'] 
 	} );
 	
+	/** @type {NodeJS.Timeout | null} */
 	var kill_timer = null;
 	var stderr_buffer = '';
 	var sent_html = false;
@@ -82,6 +84,7 @@ stream.on('json', function(job) {
 		if (kill_timer) clearTimeout(kill_timer);
 		var code = exitCode || signal || 0;
 		
+		/** @type {{complete: number, code: number | NodeJS.Signals, description: string, html?: {title: string, content: string}}} */
 		var data = {
 			complete: 1,
 			code: code,
@@ -97,7 +100,7 @@ stream.on('json', function(job) {
 			
 			if (code) {
 				// possibly augment description with first line of stderr, if not too insane
-				var stderr_line = stderr_buffer.trim().split(/\n/).shift();
+				var stderr_line = stderr_buffer.trim().split(/\n/)[0];
 				if (stderr_line.length < 256) data.description += ": " + stderr_line;
 			}
 		}

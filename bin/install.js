@@ -23,6 +23,7 @@ var gh_repo = 'corelevel/cronicle-classic';
 var gh_releases_url = 'https://api.github.com/repos/' + gh_repo + '/releases';
 var args = process.argv.slice(2);
 var unitFileIndex = args.indexOf('--unit-file');
+/** @type {string | undefined} */
 var unitFile;
 if (unitFileIndex !== -1) {
 	var filename = args[unitFileIndex + 1];
@@ -53,6 +54,7 @@ else if (args.length && !(args.length === 1 && args[0].toUpperCase() === 'HEAD')
 
 // don't allow npm to delete these (ugh)
 var packages_to_check = ['couchbase', 'redis', 'ioredis', 'ioredis-timeout', 'sqlite3'];
+/** @type {Record<string, string>} */
 var packages_to_rescue = {};
 
 // Fail before downloading or installing anything when the runtime cannot start Cronicle Classic.
@@ -74,6 +76,7 @@ catch (err) {
 	process.exit(1);
 }
 
+/** @param {NodeJS.ProcessEnv} installEnv */
 var restore_packages = function(installEnv) {
 	// restore packages that npm killed during upgrade
 	var cmd = "npm install";
@@ -90,26 +93,31 @@ var restore_packages = function(installEnv) {
 	cp.execSync(cmd, { env: installEnv });
 };
 
+/** @param {string} msg */
 var print = function(msg) { 
 	process.stdout.write(msg); 
 	if (log_file) fs.appendFileSync(log_file, msg);
 };
+/** @param {string} msg */
 var warn = function(msg) { 
 	process.stderr.write(msg); 
 	if (log_file) fs.appendFileSync(log_file, msg);
 };
-var die = function(msg) {
+/** @param {string} msg @returns {never} */
+function die(msg) {
 	warn( "\nERROR: " + msg.trim() + "\n\n" );
 	process.exit(1);
-};
+}
+/** @param {string} msg */
 var logonly = function(msg) {
 	if (log_file) fs.appendFileSync(log_file, msg);
 };
 
-if (process.getuid() != 0) {
+if (process.getuid?.() !== 0) {
 	die( "The " + displayName + " auto-installer must be run as root." );
 }
 
+/** @param {string} dir */
 function installedPackage(dir) {
 	var manifest = path.join(dir, 'package.json');
 	try {
@@ -119,11 +127,12 @@ function installedPackage(dir) {
 		if (dir === base_dir) die("Unrecognized application in " + manifest);
 	}
 	catch (err) {
-		if (err.code !== 'ENOENT') die("Cannot read " + manifest + ": " + err);
+		if (!(err instanceof Error && 'code' in err) || err.code !== 'ENOENT') die("Cannot read " + manifest + ": " + err);
 	}
 	return null;
 }
 
+/** @param {unknown} version */
 function supportsClassicUpgrade(version) {
 	if (typeof version !== 'string') return false;
 	var match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[\w.-]+)?(?:\+[\w.-]+)?$/.exec(version);
@@ -186,12 +195,12 @@ if (installed && installed.name === 'Cronicle') checkLegacyDaemonBeforeUpgrade()
 function checkLegacyDaemonBeforeUpgrade() {
 	var config;
 	try { config = JSON.parse(fs.readFileSync('conf/config.json', 'utf8')); }
-	catch (err) { die("Cannot read the legacy daemon configuration: " + err.message); }
+	catch (err) { die("Cannot read the legacy daemon configuration: " + (err instanceof Error ? err.message : String(err))); }
 	var daemonPidFile = process.env.CRONICLE_pid_file || config.pid_file || path.join(log_dir, 'cronicled.pid');
 	var daemonPid;
 	try { daemonPid = fs.readFileSync(daemonPidFile, 'utf8').trim(); }
 	catch (err) {
-		if (err.code !== 'ENOENT') die("Cannot check the Cronicle PID file: " + err.message);
+		if (!(err instanceof Error && 'code' in err) || err.code !== 'ENOENT') die("Cannot check the Cronicle PID file: " + (err instanceof Error ? err.message : String(err)));
 	}
 	if (daemonPid) {
 		if (!/^[1-9]\d*$/.test(daemonPid)) die("Invalid Cronicle PID file: " + daemonPidFile);
@@ -199,7 +208,7 @@ function checkLegacyDaemonBeforeUpgrade() {
 			process.kill(Number(daemonPid), 0);
 		}
 		catch (err) {
-			if (err.code !== 'ESRCH') die("Cannot check the Cronicle process: " + err.message);
+			if (!(err instanceof Error && 'code' in err) || err.code !== 'ESRCH') die("Cannot check the Cronicle process: " + (err instanceof Error ? err.message : String(err)));
 			daemonPid = null;
 		}
 		if (daemonPid) {
@@ -231,6 +240,7 @@ function checkLegacyDaemonBeforeUpgrade() {
 		catch (err) { /* Manual starts and other init systems may have no systemd unit. */ }
 	}
 	var configuredUid = config.uid;
+	/** @param {unknown} user */
 	var rootUser = user => user === 'root' || String(user) === '0';
 	if (serviceUser && !rootUser(serviceUser)) print("Cronicle service is configured to run as " + serviceUser + ".\n");
 	else if (configuredUid && !rootUser(configuredUid)) print("Cronicle has a configured daemon UID of " + configuredUid + ".\n");
@@ -261,7 +271,7 @@ function migrateClientTitle() {
 	var source = fs.readFileSync(configFile, 'utf8');
 	// Preserve numeric literals, including values outside JS integer precision.
 	var config = JSON.parse(source, (key, value, context) =>
-		typeof value === 'number' ? JSON.rawJSON(context.source) : value
+		typeof value === 'number' ? JSON.rawJSON(context.source ?? String(value)) : value
 	);
 	if (config.client?.name !== 'Cronicle') return;
 
@@ -281,6 +291,7 @@ function migrateClientTitle() {
 	}
 }
 
+/** @param {string} tarball_url */
 function install(tarball_url) {
 	// sanity check
 	if (requestedVersion && is_preinstalled && installed.name === 'cronicle-classic' && cur_version === requestedVersion) {
@@ -380,7 +391,7 @@ function install(tarball_url) {
 						if (is_preinstalled) restore_packages(installEnv);
 						if (installed.name === 'Cronicle') {
 							try { migrateClientTitle(); }
-							catch (err) { die("Failed to migrate the web title in conf/config.json: " + (err.code || err.name)); }
+							catch (err) { die("Failed to migrate the web title in conf/config.json: " + (err instanceof Error ? (('code' in err && err.code) || err.name) : String(err))); }
 						}
 						print("Upgrade complete.\n\n");
 						

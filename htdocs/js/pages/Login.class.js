@@ -6,6 +6,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		// this.div.html( html );
 	},
 	
+	/** @param {{u?: string, h?: string, create?: string, recover?: string}} args */
 	onActivate: function(args) {
 		// page activation
 		if (app.user) {
@@ -79,39 +80,6 @@ Class.subclass( Page.Base, "Page.Login", {
 		return true;
 	},
 	
-	/*doLoginFormSubmit: function() {
-		// force login form to submit
-		$('#f_login')[0].submit();
-	},
-	
-	doFrameLogin: function(resp) {
-		// login from IFRAME redirect
-		// alert("GOT HERE FROM IFRAME " + JSON.stringify(resp));
-		this.tempFrameResp = JSON.parse( JSON.stringify(resp) );
-		setTimeout( '$P().doFrameLogin2()', 1 );
-	},
-	
-	doFrameLogin2: function() {
-		// login from IFRAME redirect
-		var resp = this.tempFrameResp;
-		delete this.tempFrameResp;
-		
-		Debug.trace("IFRAME Response: " + JSON.stringify(resp));
-		
-		if (resp.code) {
-			return app.doError( resp.description );
-		}
-		
-		Debug.trace("IFRAME User Login: " + resp.username + ": " + resp.session_id);
-		
-		app.clearError();
-		app.hideProgress();
-		app.doUserLogin( resp );
-		
-		Nav.go( app.navAfterLogin || config.DefaultPage );
-		// alert("GOT HERE: " + (app.navAfterLogin || config.DefaultPage) );
-	},*/
-	
 	 doLogin: function() {
 		// attempt to log user in
 		var username = $('#fe_login_username').val().toLowerCase();
@@ -124,7 +92,7 @@ Class.subclass( Page.Base, "Page.Login", {
 				username: username,
 				password: password
 			}, 
-			function(resp, tx) {
+			function(resp) {
 				Debug.trace("User Login: " + username + ": " + resp.session_id);
 				
 				app.hideProgress();
@@ -196,6 +164,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		}, 1 );
 	},
 	
+	/** @param {'force'} [force] */
 	doCreateAccount: function(force) {
 		// actually create account
 		app.clearError();
@@ -239,7 +208,7 @@ Class.subclass( Page.Base, "Page.Login", {
 			password: password,
 			full_name: full_name
 		}, 
-		function(resp, tx) {
+		function(resp) {
 			app.hideProgress();
 			app.showMessage('success', "Account created successfully.");
 			
@@ -312,7 +281,7 @@ Class.subclass( Page.Base, "Page.Login", {
 					username: username,
 					email: email
 				}, 
-				function(resp, tx) {
+				function(resp) {
 					app.hideProgress();
 					app.showMessage('success', "Password reset instructions sent successfully.");
 					Nav.go('Login', true);
@@ -323,6 +292,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		else app.badField('#fe_pr_username', "The username you entered does not appear to be correct.");
 	},
 	
+	/** @param {{u?: string, h?: string, create?: string, recover?: string}} args */
 	showPasswordResetForm: function(args) {
 		// show password reset form
 		this.recoveryKey = args.h;
@@ -369,6 +339,7 @@ Class.subclass( Page.Base, "Page.Login", {
 		}, 1 );
 	},
 	
+	/** @param {'force'} [force] */
 	doResetPassword: function(force) {
 		// reset password now
 		var username = $('#fe_reset_username').val().toLowerCase();
@@ -390,7 +361,7 @@ Class.subclass( Page.Base, "Page.Login", {
 				key: recovery_key,
 				new_password: new_password
 			}, 
-			function(resp, tx) {
+			function(resp) {
 				Debug.trace("User password was reset: " + username);
 				
 				app.hideProgress();

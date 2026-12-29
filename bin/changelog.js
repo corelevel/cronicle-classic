@@ -46,7 +46,7 @@ tags.forEach( function(tag, idx) {
 		var lines = chunk.trim().split(/\n/);
 		var line = lines.shift();
 		
-		var matches = line.trim().match(/^(\w+)\s+(\w+)\s+([\d\-]+)\s+(.+)$/);
+		var matches = line?.trim().match(/^(\w+)\s+(\w+)\s+([\d\-]+)\s+(.+)$/);
 		if (!matches) return;
 		if (matches[4].match(/\b(CHANGELOG)\b/)) return;
 		
