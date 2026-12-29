@@ -138,6 +138,6 @@ The type checker uses separate Node and browser configurations. Keep declaration
 
 ## Production distribution
 
-`npm run build` stages application sources and `sample_conf/`, runs the distribution builder there and checks the bundled script syntax, HTML references and gzip contents. This preserves the checkout's configuration and development links. Build from clean sample files because the distribution includes their contents and a newly generated secret.
+`npm run build` stages application sources and `defaults/`, runs the distribution builder there and checks the bundled script syntax, HTML references and gzip contents. This preserves the checkout's configuration and development links. Build from clean sample files because the distribution includes their contents and a newly generated secret.
 
 Treat `dist/` as disposable output. Copy the entire directory to a fresh deployment location, preserving relative symlinks. Run `npm ci --omit=dev` there to populate `node_modules/` and resolve the linked assets. Then follow [first-time setup](Setup.md#setup). Keep deployment configuration and live data outside the build output. See the [isolation decision](adr/0001-isolated-verification.md).

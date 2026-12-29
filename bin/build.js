@@ -15,7 +15,7 @@ var mkdirp = Tools.mkdirp;
 var BuildTools = require('./build-tools.js');
 /** @typedef {(string | boolean)[] | ({action: string} & Record<string, unknown>)} BuildStep */
 /** @type {{ build: Record<string, BuildStep[]> }} */
-var setup = require('../sample_conf/setup.json');
+var setup = require('../defaults/setup.json');
 
 var mode = 'dist';
 if (process.argv.length > 2) mode = process.argv[2];

@@ -9,8 +9,8 @@ async function run() {
 	try {
 		stage(dir);
 		fs.mkdirSync(path.join(dir, 'logs'));
-		const url = await configureTestServer(path.join(dir, 'sample_conf/config.json'));
-		fs.cpSync(path.join(dir, 'sample_conf'), path.join(dir, 'conf'), { recursive: true });
+		const url = await configureTestServer(path.join(dir, 'defaults/config.json'));
+		fs.cpSync(path.join(dir, 'defaults'), path.join(dir, 'conf'), { recursive: true });
 		const env = { ...testEnv(), UNIT_HTTP_PORT: new URL(url).port };
 		execFileSync('pixl-unit', ['lib/test.js'], { cwd: dir, env, stdio: 'inherit' });
 	}

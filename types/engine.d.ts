@@ -118,7 +118,7 @@ interface EngineOperations {
 	watchJobLog: (args: Parameters<ClusterSocketEvents['watch_job_log']>[0], socket: LogSocket) => void
 }
 
-type ServerSettings = Omit<typeof import('../sample_conf/config.json'), 'job_env' | 'web_hook_text_templates'> & {
+type ServerSettings = Omit<typeof import('../defaults/config.json'), 'job_env' | 'web_hook_text_templates'> & {
 	job_env: NodeJS.ProcessEnv
 	web_hook_text_templates: Record<string, string>
 	allow_event_updates_from_jobs?: boolean

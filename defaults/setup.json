@@ -133,15 +133,15 @@
 			[ "deleteFile", "htdocs/index.html" ],
 			[ "deleteFile", "htdocs/index.html.gz" ],
 			[ "symlinkFile", "htdocs/index-dev.html", "htdocs/index.html" ],
-			[ "symlinkFile", "sample_conf", "conf" ]
+			[ "symlinkFile", "defaults", "conf" ]
 		],
 		"dist": [
 			{
 				"action": "generateSecretKey",
-				"file": "sample_conf/config.json",
+				"file": "defaults/config.json",
 				"key": "secret_key"
 			},
-			[ "copyDir", "sample_conf", "conf", true ],
+			[ "copyDir", "defaults", "conf", true ],
 			[ "copyFile", "htdocs/index-dev.html", "htdocs/index.html" ],
 			{
 				"action": "bundleCompress",

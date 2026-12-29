@@ -406,6 +406,6 @@ declare module 'sanitize-html' {
 
 // Fresh source checkouts have the template before installation creates conf/setup.json.
 declare module '*/conf/setup.json' {
-	const setup: typeof import('../sample_conf/setup.json')
+	const setup: typeof import('../defaults/setup.json')
 	export = setup
 }

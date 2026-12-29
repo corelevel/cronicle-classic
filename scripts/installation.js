@@ -12,7 +12,7 @@ function testEnv() {
 /** @param {string} dir */
 function stage(dir) {
 	// Explicit inputs exclude developer symlinks, previous bundles and runtime data.
-	for (const entry of ['package.json', 'package-lock.json', 'LICENSE', 'packaging/systemd', 'bin', 'lib', 'sample_conf',
+	for (const entry of ['package.json', 'package-lock.json', 'LICENSE', 'packaging/systemd', 'bin', 'lib', 'defaults',
 		'htdocs/blank.html', 'htdocs/index-dev.html', 'htdocs/favicon.ico', 'htdocs/images',
 		'htdocs/css/style.css', 'htdocs/js/pages', 'htdocs/js/app.js', 'htdocs/js/home-worker.js']) {
 		fs.cpSync(path.join(root, entry), path.join(dir, entry), { recursive: true,

@@ -109,8 +109,8 @@
 		
 		"https": false,
 		"https_port": 3013,
-		"https_cert_file": "example_server.crt",
-		"https_key_file": "example_server.key",
+		"https_cert_file": "<server_cert_file>.crt",
+		"https_key_file": "<server_key_file>.key",
 		"https_force": false,
 		"https_timeout": 30,
 		"https_header_detect": {
