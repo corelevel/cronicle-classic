@@ -39,6 +39,7 @@
 		+ [job_log_max_size](#job_log_max_size)
 		+ [job_env](#job_env)
 		+ [server_comm_use_hostnames](#server_comm_use_hostnames)
+		+ [client.use_server_timezone](#clientuse_server_timezone)
 		+ [client.date_time_format](#clientdate_time_format)
 		+ [web_direct_connect](#web_direct_connect)
 		+ [web_socket_use_hostnames](#web_socket_use_hostnames)
@@ -335,11 +336,15 @@ Place any key/value pairs you want into the `job_env` object, and they will beco
 
 Setting this parameter to `true` will force the Cronicle Classic servers to connect to each other using hostnames rather than LAN IP addresses. This is mainly for special situations where your local server IP addresses may change, and you would prefer to rely on DNS instead. The default is `false` (disabled), meaning connect using IP addresses.
 
+### client.use_server_timezone
+
+Defaults to `true`. Browser timestamps use the server’s timezone. Set this to `false` to display them in each browser’s local timezone. The header includes the timezone abbreviation for the displayed instant, for example `2026-12-29 14:45:55 UTC · Idle`. Recurring event rules use the timezone selected in the event editor.
+
 ### client.date_time_format
 
-Set `date_time_format` inside the `client` object in `conf/config.json` to a Moment.js format string. The default is `YYYY-MM-DDTHH:mm:ss`, which displays a timestamp such as `2026-12-26T19:24:05`. Use `SSS` for milliseconds and `Z` for the numeric UTC offset. For a 12-hour display, use a pattern such as `YYYY-MM-DD h:mm:ss A Z`.
+Set `date_time_format` inside the `client` object in `conf/config.json` to a Moment.js format string. The default is `YYYY-MM-DD HH:mm:ss`. Use `SSS` for milliseconds or `YYYY-MM-DD h:mm:ss A` for a 12-hour display. The UI omits timezone tokens from this pattern and adds the timezone to the header clock.
 
-The header, upcoming events, job and activity timestamps, chart labels and tooltips, admin lists, and Cronicle timestamps in the log viewer use this pattern. Recurring schedules and hour selectors use its hour cycle. 
+The header, upcoming events, job and activity timestamps, chart labels and tooltips, admin lists, and Cronicle timestamps in the log viewer use this pattern. Recurring schedules and hour selectors use its hour cycle.
 
 ### web_direct_connect
 

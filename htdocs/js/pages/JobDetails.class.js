@@ -408,7 +408,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		else {
 			var size = get_inner_window_size();
 			var iheight = size.height - 100;
-			html += '<iframe id="i_arch_job_log" style="width:100%; height:' + iheight + 'px; border:none;" frameborder="0" src="' + app.base_api_url + '/app/get_job_log?id=' + job.id + '&t=' + token + '&display=1"></iframe>';
+			html += '<iframe id="i_arch_job_log" style="width:100%; height:' + iheight + 'px; border:none;" frameborder="0" src="' + app.base_api_url + '/app/get_job_log?id=' + job.id + '&t=' + token + '&display=1&timezone=' + encodeURIComponent(app.tz) + '"></iframe>';
 		}
 		
 		this.div.html( html );
@@ -668,7 +668,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 		var id = this.args.id;
 		var base_url = live ? this.live_log_api_url : app.base_api_url;
 		app.api.post(live ? 'app/get_log_watch_auth' : 'app/get_job_details', { id: id, download: 1 }, function(resp) {
-			callback(base_url + '/app/' + (live ? 'get_live_job_log' : 'get_job_log') + '?id=' + id + '&t=' + encodeURIComponent(resp.token) + (download ? '&download=1' : ''));
+			callback(base_url + '/app/' + (live ? 'get_live_job_log' : 'get_job_log') + '?id=' + id + '&t=' + encodeURIComponent(resp.token) + (download ? '&download=1' : '&display=1&timezone=' + encodeURIComponent(app.tz)));
 		}, error_callback);
 	},
 	
@@ -1120,6 +1120,7 @@ Class.subclass( Page.Base, "Page.JobDetails", {
 				self.socket.emit( 'watch_job_log', {
 					token: resp.token,
 					display: true,
+					timezone: app.tz,
 					id: job.id
 				} );
 				

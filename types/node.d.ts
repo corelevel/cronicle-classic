@@ -161,7 +161,7 @@ interface ClusterSocketEvents {
 	update_job(stub: {id: string}): void
 	restart_server(args: {reason?: string}): void
 	shutdown_server(args: {reason?: string}): void
-	watch_job_log(args: {id: string, token?: string, display?: boolean}): void
+	watch_job_log(args: {id: string, token?: string, display?: boolean, timezone?: string}): void
 	groups_changed(): void
 	logout(): void
 	master_ping(): void

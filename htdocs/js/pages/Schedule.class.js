@@ -365,7 +365,6 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				title: "Set Current Event Date/Time",
 				description: "Configure the internal date/time for the event to run immediately.  This is the timestamp which the Plugin will see as the current time.",
 				button: "Run Now",
-				timezone: event.timezone || app.tz,
 				
 				callback: function(/** @type {number} */ new_epoch) {
 					self.run_event_now( event_idx, new_epoch );
@@ -504,7 +503,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		else if (config.new_event_template) {
 			// app has a custom event template
 			this.event = deep_copy_object( config.new_event_template );
-			if (!this.event.timezone) this.event.timezone = app.tz;
+			if (!this.event.timezone) this.event.timezone = config.tz;
 		}
 		else {
 			// default blank event
@@ -515,7 +514,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				max_children: 1,
 				timeout: 3600,
 				catch_up: 0,
-				timezone: app.tz
+				timezone: config.tz
 			};
 		}
 		
@@ -932,7 +931,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			'<div class="right">' + 
 				'<table cellspacing="0" cellpadding="0"><tr>' + 
 					'<td><span class="label" style="font-size:12px;">Timezone:&nbsp;</span></td>' + 
-					'<td><select id="fe_ee_timezone" style="max-width:150px; font-size:12px;" onChange="$P().change_timezone()">' + render_menu_options(app.zones, event.timezone || app.tz, false) + '</select></td>' + 
+					'<td><select id="fe_ee_timezone" style="max-width:150px; font-size:12px;" onChange="$P().change_timezone()">' + render_menu_options(app.zones, event.timezone || config.tz, false) + '</select></td>' +
 				'</tr></table>' + 
 			'</div>' + 
 			
@@ -1281,9 +1280,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 	
 	/** @param {number} epoch */
 	rc_get_short_date_time: function(epoch) {
-		// get short date/time with tz abbrev using moment
-		var tz = this.event.timezone || app.tz;
-		return formatDateTime(epoch, tz);
+		return formatDateTime(epoch);
 	},
 	
 	rc_click: function() {
@@ -1297,7 +1294,6 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			this.choose_date_time({
 				when: epoch,
 				title: "Set Event Clock",
-				timezone: this.event.timezone || app.tz,
 				
 				callback: function(/** @type {number} */ rc_epoch) {
 					$('#fe_ee_rc_time').data('epoch', rc_epoch).val( self.rc_get_short_date_time( rc_epoch ) );
@@ -1367,7 +1363,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var event = this.event;
 		var timing = event.timing;
 		var tmode = $('#fe_ee_timing').val();
-		var dargs = get_date_args( time_now() );
+		var now = moment.tz(Date.now(), event.timezone || config.tz);
 		
 		// clean up timing object, add sane defaults for the new tmode
 		switch (tmode) {
@@ -1384,13 +1380,13 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				if (!timing) timing = event.timing = {};
 				delete timing.years;
 				if (!timing.months) timing.months = [];
-				if (!timing.months.length) timing.months.push( dargs.mon );
+				if (!timing.months.length) timing.months.push( now.month() + 1 );
 				
 				if (!timing.days) timing.days = [];
-				if (!timing.days.length) timing.days.push( dargs.mday );
+				if (!timing.days.length) timing.days.push( now.date() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'weekly':
@@ -1399,10 +1395,10 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.months;
 				delete timing.days;
 				if (!timing.weekdays) timing.weekdays = [];
-				if (!timing.weekdays.length) timing.weekdays.push( dargs.wday );
+				if (!timing.weekdays.length) timing.weekdays.push( now.day() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'monthly':
@@ -1411,10 +1407,10 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.months;
 				delete timing.weekdays;
 				if (!timing.days) timing.days = [];
-				if (!timing.days.length) timing.days.push( dargs.mday );
+				if (!timing.days.length) timing.days.push( now.date() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'daily':
@@ -1424,7 +1420,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.weekdays;
 				delete timing.days;
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'hourly':
@@ -1460,7 +1456,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		// only show years in custom mode
 		if (tmode == 'custom') {
 			html += '<div class="timing_details_label">Years</div>';
-			var year = (new Date()).getFullYear();
+			var year = moment.tz(Date.now(), event.timezone || config.tz).year();
 			html += '<div class="timing_details_content">' + this.get_timing_checkbox_set( 'year', [year, year+1, year+2, year+3, year+4, year+5, year+6, year+7, year+8, year+9, year+10], timing.years || [], true ) + '</div>';
 		} // years
 		

@@ -193,7 +193,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		// send message to worker to refresh upcoming
 		this.worker_start_time = hires_time_now();
 		this.worker.postMessage({
-			default_tz: app.tz,
+			default_tz: config.tz,
 			schedule: app.schedule,
 			state: app.state,
 			categories: app.categories,
@@ -312,7 +312,7 @@ Class.subclass( Page.Base, "Page.Home", {
 					self.getNiceCategory( cat, col_width ),
 					self.getNicePlugin( plugin, col_width ),
 					self.getNiceGroup( group, item.target, col_width ),
-					encode_entities(formatDateTime(stub.epoch, item.timezone || app.tz)),
+					encode_entities(formatDateTime(stub.epoch)),
 					nice_countdown,
 					actions.join(' | ')
 				];

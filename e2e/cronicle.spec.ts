@@ -110,3 +110,32 @@ test('duplicate plugin parameter IDs show a validation error', async ({ page }) 
 	await expect(page.locator('#fe_epp_id')).toHaveClass(/invalid/);
 	await expect(page.getByText(/parameter ID is already taken/)).toBeVisible();
 });
+
+test.describe('display timezone', () => {
+	test.use({ timezoneId: 'America/New_York' });
+	for (const serverTime of [true, false]) {
+		test(serverTime ? 'defaults to server time' : 'can use browser time', async ({ page }) => {
+			await page.route('**/api/app/config*', async route => {
+				const response = await route.fetch();
+				const body = (await response.text()).replace(/^app\.receiveConfig\((.*)\);\s*$/s, (_, json) => {
+					const payload = JSON.parse(json);
+					if (payload.config) {
+						payload.config.tz = 'UTC';
+						if (serverTime) delete payload.config.use_server_timezone;
+						else payload.config.use_server_timezone = false;
+					}
+					return 'app.receiveConfig(' + JSON.stringify(payload) + ');';
+				});
+				await route.fulfill({ response, body });
+			});
+			await login(page);
+			await expect(page.locator('#page_Home')).toContainText('Active Jobs');
+			const header = await page.evaluate(() => {
+				const { app } = window as unknown as { app: { setHeaderClock(epoch: number): void } };
+				app.setHeaderClock(Date.UTC(2026, 6, 1, 2, 30) / 1000);
+				return document.querySelector('#d_tab_time span')?.textContent;
+			});
+			expect(header).toBe(serverTime ? '2026-07-01 02:30:00 UTC · Idle' : '2026-06-30 22:30:00 EDT · Idle');
+		});
+	}
+});
