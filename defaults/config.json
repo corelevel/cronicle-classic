@@ -48,7 +48,6 @@
 	},
 	
 	"client": {
-		"debug": 1,
 		"use_server_timezone": true,
 		"date_time_format": "YYYY-MM-DD HH:mm:ss",
 		"default_password_type": "password",
