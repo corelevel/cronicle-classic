@@ -6,7 +6,7 @@ if (process.platform === 'linux' && process.env.GIO_MODULE_DIR?.includes('/snap/
 }
 
 export default defineConfig({
-	testDir: './e2e',
+	testDir: './test/e2e',
 	projects: (['chromium', 'firefox', 'webkit'] as const).map(browserName => ({
 		name: browserName,
 		use: { browserName }

@@ -33,7 +33,6 @@ In addition, Cronicle Classic uses the following server-side PixlCore utility mo
 | [pixl-perf](https://www.npmjs.com/package/pixl-perf) | A simple, high precision performance tracking system. | MIT |
 | [pixl-request](https://www.npmjs.com/package/pixl-request) | A very simple module for making HTTP requests. | MIT |
 | [pixl-tools](https://www.npmjs.com/package/pixl-tools) | A set of miscellaneous utility functions for Node.js. | MIT |
-| [pixl-unit](https://www.npmjs.com/package/pixl-unit) | A very simple unit test runner for Node.js. | MIT |
 
 For the client-side, the Cronicle Classic web application is built on the [pixl-webapp](https://www.npmjs.com/package/pixl-webapp) HTML5/CSS/JavaScript framework:
 
@@ -125,14 +124,14 @@ On Linux, use `npx playwright install --with-deps chromium firefox webkit` if sy
 | Command | What it checks |
 | --- | --- |
 | `npm run typecheck` | TypeScript checks first-party Node and browser JavaScript with `checkJs`, plus the Playwright TypeScript files. It emits no files. |
-| `npm test` | Runs the pixl-unit suite in a disposable installation with its own server, queue, logs and storage. |
+| `npm test` or `npm run test:node` | Runs the native unit suite in reference order in a disposable installation. |
 | `npm run build` | Builds and validates the production distribution in `dist/`. |
 | `npm run test:e2e` | Builds a fresh distribution, then runs the browser tests in Chromium, Firefox and WebKit. |
 | `npm run verify` | Runs the type check, unit suite, build and browser tests in order. Stops on failure. |
 
 Use `npm run test:e2e -- --project=firefox` to run a single engine. Substitute `chromium` or `webkit` as needed. Each Playwright worker runs its own temporary copy, initializes the default test administrator and binds to a loopback port. The tests exercise login, logout, protected navigation, plugin validation and the lifecycle of an on-demand event. The bundled Test Plugin runs a one-second job whose result must appear in Completed.
 
-Both test commands work while a separate development installation is running. They disable UDP discovery, discard inherited `CRONICLE_` settings and remove temporary installations after the run. Use the npm commands to get this isolation. Playwright writes failure details under `test-results/`.
+The test commands work while a separate development installation is running. They disable UDP discovery, discard inherited `CRONICLE_` settings and remove temporary installations after the run. Use the npm commands to get this isolation. Playwright writes failure details under `test-results/`.
 
 The type checker uses separate Node and browser configurations. Keep declarations for Pixl globals in `types/` and add JSDoc where more precise types are available. Generated bundles and linked vendor scripts are excluded.
 

@@ -13,6 +13,7 @@
 	},
 	"scripts": {
 		"test": "node scripts/unit.js",
+		"test:node": "node scripts/unit.js",
 		"postinstall": "if [ \"$(id -u)\" = 0 ] && [ \"$CRONICLE_BOOTSTRAP_INSTALL\" != 1 ]; then sh bin/register-service.sh; fi",
 		"preuninstall": "pixl-boot uninstall",
 		"boot": "sh bin/register-service.sh",
@@ -22,7 +23,8 @@
 		"build": "node scripts/build.js",
 		"pretest:e2e": "npm run build",
 		"test:e2e": "playwright test",
-		"verify": "npm run typecheck && npm test && npm run test:e2e"
+		"verify": "npm run typecheck && npm test && npm run test:e2e",
+		"test:cluster": "node scripts/cluster.js"
 	},
 	"repository": {
 		"type": "git",
@@ -80,7 +82,6 @@
 		"@types/async": "2.4.2",
 		"@types/jquery": "^4.0.1",
 		"@types/node": "^26.6.11",
-		"pixl-unit": "^2.0.1",
 		"typescript": "^7.1.2"
 	}
 }

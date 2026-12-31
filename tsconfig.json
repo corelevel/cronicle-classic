@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["bin/**/*.js", "lib/**/*.js", "types/node.d.ts", "scripts/**/*.js", "playwright.config.ts", "e2e/**/*.ts"]
+  "include": ["bin/**/*.js", "lib/**/*.js", "types/node.d.ts", "scripts/**/*.js", "test/unit/**/*.js", "playwright.config.ts", "test/e2e/**/*.ts"]
 }

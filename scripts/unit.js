@@ -12,7 +12,8 @@ async function run() {
 		const url = await configureTestServer(path.join(dir, 'defaults/config.json'));
 		fs.cpSync(path.join(dir, 'defaults'), path.join(dir, 'conf'), { recursive: true });
 		const env = { ...testEnv(), UNIT_HTTP_PORT: new URL(url).port };
-		execFileSync('pixl-unit', ['lib/test.js'], { cwd: dir, env, stdio: 'inherit' });
+		fs.cpSync(path.resolve(__dirname, '../test/unit'), path.join(dir, 'test/unit'), { recursive: true });
+		execFileSync(process.execPath, ['--test', '--test-reporter=spec', 'test/unit/index.js'], { cwd: dir, env, stdio: 'inherit' });
 	}
 	finally {
 		fs.rmSync(dir, { recursive: true, force: true });

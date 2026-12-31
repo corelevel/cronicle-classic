@@ -4,9 +4,9 @@ import { once } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { configureTestServer, testEnv } from '../scripts/installation';
+import { configureTestServer, testEnv } from '../../scripts/installation';
 
-import { displayName } from '../package.json';
+import { displayName } from '../../package.json';
 
 const test = base.extend<{}, { serverURL: string }>({
 	serverURL: [async ({}, use) => {
