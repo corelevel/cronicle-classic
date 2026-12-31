@@ -1,12 +1,12 @@
 name: Feature Request
-description: File a new feature request.
+description: Suggest a feature for Cronicle Classic.
 title: "[Feature Request]: "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to try Cronicle, and send a feature request!
+        Thanks for suggesting an improvement to Cronicle Classic!
   - type: checkboxes
     attributes:
       label: Is there an existing feature request for this?
