@@ -2,15 +2,16 @@
 
 ## Version v0.1.0
 
-> Dec 2x, 2026
+> Jan 01, 2027
 
 Cronicle Classic starts its release series at v0.1.0, based on Cronicle v0.9.149.
 
 ### Upgrade notes
 
+- The UI now displays dates and times in the server’s timezone using `YYYY-MM-DD HH:mm:ss` by default. In `conf/config.json`, set `client.use_server_timezone` to `false` to use each browser’s local timezone or set `client.date_time_format` to a [Moment.js](https://momentjs.com) format string to customize the display.
 - Fresh Linux installations run the service and its jobs as the dedicated `cronicle-classic` system user. Upgrades preserve the existing service account.
 - Upgrading from upstream Cronicle to Cronicle Classic requires **Cronicle 0.9.149 or later**.
-- **Node.js 26.0.0 or later is required** on every primary and worker. The daemon and installer exit on older versions.
+- **Node.js 26.0.0 or later** is required on every primary and worker. The daemon and installer exit on older versions.
 - Fresh installations register `cronicleclassic.service`. In-place upgrades keep the existing startup service, including its name and enablement state. Non-root npm installs now skip startup service registration.
 - To switch from upstream Cronicle, install the fork explicitly. The existing `bin/control.sh upgrade` command uses the installer already on disk. After migration, `upgrade` defaults to the fork’s `master` branch. Use `upgrade --branch dev` for the development branch or `upgrade <version>` for a tagged release.
 
