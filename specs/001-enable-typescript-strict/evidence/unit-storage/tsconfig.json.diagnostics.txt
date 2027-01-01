@@ -1,0 +1,1251 @@
+lib/api.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api.js(26,21): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(26,27): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(31,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(31,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(46,36): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api.js(46,41): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(57,36): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api.js(57,41): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(63,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(63,29): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(107,33): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(113,32): error TS7006: Parameter 'hostname' implicitly has an 'any' type.
+lib/api.js(113,42): error TS7006: Parameter 'ip' implicitly has an 'any' type.
+lib/api.js(133,38): error TS7006: Parameter 'hostname' implicitly has an 'any' type.
+lib/api.js(133,48): error TS7006: Parameter 'ip' implicitly has an 'any' type.
+lib/api.js(155,35): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/api.js(155,43): error TS7006: Parameter 'rules' implicitly has an 'any' type.
+lib/api.js(155,50): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(182,34): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api.js(182,41): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(318,36): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/api.js(318,44): error TS7006: Parameter 'plugin' implicitly has an 'any' type.
+lib/api.js(318,52): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(322,54): error TS7006: Parameter 'param' implicitly has an 'any' type.
+lib/api.js(337,29): error TS7006: Parameter 'session' implicitly has an 'any' type.
+lib/api.js(337,38): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(337,44): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(364,25): error TS7006: Parameter 'session' implicitly has an 'any' type.
+lib/api.js(364,34): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(364,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(376,25): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(376,31): error TS7006: Parameter 'priv_id' implicitly has an 'any' type.
+lib/api.js(383,30): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(389,29): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(389,35): error TS7006: Parameter 'existing' implicitly has an 'any' type.
+lib/api.js(389,45): error TS7006: Parameter 'updates' implicitly has an 'any' type.
+lib/api.js(389,54): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(411,33): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(411,39): error TS7006: Parameter 'cat_id' implicitly has an 'any' type.
+lib/api.js(419,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(419,36): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(419,42): error TS7006: Parameter 'grp_id' implicitly has an 'any' type.
+lib/api.js(427,52): error TS7006: Parameter 'group' implicitly has an 'any' type.
+lib/api.js(436,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(436,40): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(436,46): error TS7006: Parameter 'schedule' implicitly has an 'any' type.
+lib/api.js(440,44): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api.js(443,21): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api.js(446,36): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(446,42): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(446,48): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/api.js(453,5): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/api.js(459,29): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(459,35): error TS7006: Parameter 'priv_id' implicitly has an 'any' type.
+lib/api.js(459,44): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(472,37): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(472,43): error TS7006: Parameter 'cat_id' implicitly has an 'any' type.
+lib/api.js(472,51): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(481,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(481,40): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/api.js(481,46): error TS7006: Parameter 'grp_id' implicitly has an 'any' type.
+lib/api.js(481,54): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(496,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(496,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(528,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(528,32): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/api.js(554,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api.js(562,30): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api.js(620,26): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/api.js(620,34): error TS7006: Parameter 'rules' implicitly has an 'any' type.
+lib/api.js(620,41): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api.js(626,20): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/api.js(626,26): error TS7006: Parameter 'msg' implicitly has an 'any' type.
+lib/api.js(626,31): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/admin.js(18,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(18,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(31,33): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(31,39): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(56,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(56,33): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(91,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(91,79): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/api/admin.js(91,85): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/api/admin.js(125,79): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(125,84): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api/admin.js(132,62): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(146,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(146,36): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(190,84): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(202,31): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(202,37): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(245,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(245,38): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(288,33): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(288,39): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(302,36): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(302,42): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(326,61): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(326,66): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/api/admin.js(352,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/admin.js(352,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/admin.js(361,112): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/admin.js(361,117): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/api/admin.js(361,124): error TS7006: Parameter 'list' implicitly has an 'any' type.
+lib/api/apikey.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/category.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/config.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/config.js(16,23): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/config.js(16,29): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/event.js(18,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(18,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(30,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(30,65): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/api/event.js(30,72): error TS7006: Parameter 'list' implicitly has an 'any' type.
+lib/api/event.js(49,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(49,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(64,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(64,70): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api/event.js(74,26): error TS2339: Property 'queue' does not exist on type '{ code: number; event: any; }'.
+lib/api/event.js(83,33): error TS2339: Property 'jobs' does not exist on type '{ code: number; event: any; }'.
+lib/api/event.js(90,27): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(90,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(96,72): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(96,77): error TS7006: Parameter 'existing' implicitly has an 'any' type.
+lib/api/event.js(101,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(109,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(109,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(157,76): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(157,81): error TS7006: Parameter 'plugin' implicitly has an 'any' type.
+lib/api/event.js(164,82): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(164,87): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api/event.js(171,43): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(198,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(198,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(220,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(220,79): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(226,94): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(226,99): error TS7006: Parameter 'plugin' implicitly has an 'any' type.
+lib/api/event.js(233,102): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(233,107): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api/event.js(267,91): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(326,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(326,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(344,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(344,79): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(364,81): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(399,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(399,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(427,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(427,70): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(510,42): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(510,47): error TS7006: Parameter 'jobs_launched' implicitly has an 'any' type.
+lib/api/event.js(526,28): error TS2339: Property 'queue' does not exist on type '{ code: number; ids: any[]; }'.
+lib/api/event.js(533,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(533,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(551,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(551,79): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(567,34): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(567,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(583,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(583,79): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/api/event.js(591,125): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(591,130): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/api/event.js(591,137): error TS7006: Parameter 'list' implicitly has an 'any' type.
+lib/api/event.js(605,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/event.js(605,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/event.js(614,113): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/event.js(614,118): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/api/event.js(614,125): error TS7006: Parameter 'list' implicitly has an 'any' type.
+lib/api/event.js(623,36): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/api/group.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/job.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/api/job.js(58,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(58,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(72,42): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(72,47): error TS7006: Parameter 'stream' implicitly has an 'any' type.
+lib/api/job.js(84,6): error TS7053: Element implicitly has an 'any' type because expression of type '"Content-disposition"' can't be used to index type '{ 'Content-Type': string; 'Content-Encoding': string; }'.
+  Property 'Content-disposition' does not exist on type '{ 'Content-Type': string; 'Content-Encoding': string; }'.
+lib/api/job.js(88,13): error TS2790: The operand of a 'delete' operator must be optional.
+lib/api/job.js(89,54): error TS7006: Parameter 'source' implicitly has an 'any' type.
+lib/api/job.js(116,51): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(116,56): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/api/job.js(127,33): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(127,39): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(158,5): error TS7053: Element implicitly has an 'any' type because expression of type '"Content-disposition"' can't be used to index type '{ 'Content-Type': string; }'.
+  Property 'Content-disposition' does not exist on type '{ 'Content-Type': string; }'.
+lib/api/job.js(172,37): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(172,43): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(220,35): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(220,41): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(239,8): error TS7034: Variable 'job' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/api/job.js(249,47): error TS7005: Variable 'job' implicitly has an 'any' type.
+lib/api/job.js(250,50): error TS7005: Variable 'job' implicitly has an 'any' type.
+lib/api/job.js(254,91): error TS7005: Variable 'job' implicitly has an 'any' type.
+lib/api/job.js(262,35): error TS7006: Parameter 'updates' implicitly has an 'any' type.
+lib/api/job.js(262,44): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(274,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(274,33): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(315,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(315,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(369,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(369,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(412,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(412,33): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(470,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(470,38): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(490,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(490,74): error TS7006: Parameter 'info' implicitly has an 'any' type.
+lib/api/job.js(496,53): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(496,58): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/api/job.js(513,31): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(513,37): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(551,52): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(551,57): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/api/job.js(564,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(564,33): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/job.js(582,52): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(582,57): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/api/job.js(598,97): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(603,87): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(608,72): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/api/job.js(636,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/api/job.js(636,38): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/api/plugin.js(8,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/comm.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/comm.js(33,58): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/comm.js(33,63): error TS7006: Parameter 'servers' implicitly has an 'any' type.
+lib/comm.js(42,22): error TS7006: Parameter 'server' implicitly has an 'any' type.
+lib/comm.js(42,30): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(67,27): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/comm.js(208,29): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/comm.js(247,29): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/comm.js(263,28): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/comm.js(275,25): error TS7006: Parameter 'server' implicitly has an 'any' type.
+lib/comm.js(275,33): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(327,41): error TS7006: Parameter 'listener' implicitly has an 'any' type.
+lib/comm.js(349,28): error TS7006: Parameter 'socket' implicitly has an 'any' type.
+lib/comm.js(361,38): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/comm.js(412,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/comm.js(412,65): error TS7006: Parameter 'session' implicitly has an 'any' type.
+lib/comm.js(420,95): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/comm.js(420,100): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/comm.js(435,36): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/comm.js(440,35): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/comm.js(445,36): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/comm.js(450,40): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(455,41): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(460,39): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(465,40): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(471,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(477,37): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(483,31): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/comm.js(506,30): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/comm.js(506,35): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/comm.js(525,3): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/comm.js(537,9): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/comm.js(538,5): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/comm.js(552,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/comm.js(565,31): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/discovery.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/engine.js(11,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/engine.js(46,20): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(67,19): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/engine.js(67,19): error TS18048: 'process.getuid' is possibly 'undefined'.
+lib/engine.js(74,66): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/engine.js(116,68): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(116,74): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(118,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(118,70): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(157,6): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/engine.js(181,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(185,58): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(185,63): error TS7006: Parameter 'servers' implicitly has an 'any' type.
+lib/engine.js(205,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(205,70): error TS7006: Parameter 'groups' implicitly has an 'any' type.
+lib/engine.js(297,42): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(307,27): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/engine.js(307,32): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/engine.js(307,38): error TS7006: Parameter 'server_groups' implicitly has an 'any' type.
+lib/engine.js(381,29): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/engine.js(387,58): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(387,63): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(394,4): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/engine.js(399,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(399,71): error TS7006: Parameter 'groups' implicitly has an 'any' type.
+lib/engine.js(411,28): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(411,34): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(427,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(427,65): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(428,54): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/engine.js(448,27): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(455,28): error TS7006: Parameter 'action' implicitly has an 'any' type.
+lib/engine.js(455,36): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(467,24): error TS7006: Parameter 'action' implicitly has an 'any' type.
+lib/engine.js(467,32): error TS7006: Parameter 'orig_data' implicitly has an 'any' type.
+lib/engine.js(467,43): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(496,34): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/engine.js(496,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(592,7): error TS7034: Variable 'servers' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/engine.js(593,7): error TS7034: Variable 'groups' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/engine.js(602,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(602,65): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(608,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(608,71): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(629,17): error TS7005: Variable 'groups' implicitly has an 'any[]' type.
+lib/engine.js(641,21): error TS7005: Variable 'servers' implicitly has an 'any[]' type.
+lib/engine.js(680,8): error TS7034: Variable 'alive' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/engine.js(691,70): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(691,75): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/engine.js(691,81): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/engine.js(718,104): error TS7005: Variable 'alive' implicitly has an 'any[]' type.
+lib/engine.js(739,27): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/engine.js(748,29): error TS7006: Parameter 'pid' implicitly has an 'any' type.
+lib/engine.js(871,27): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(886,59): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(886,64): error TS7006: Parameter 'items' implicitly has an 'any' type.
+lib/engine.js(899,52): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(899,57): error TS7006: Parameter 'info' implicitly has an 'any' type.
+lib/engine.js(947,61): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(954,33): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/engine.js(954,38): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/engine.js(954,44): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(961,38): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(965,43): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/engine.js(974,24): error TS7006: Parameter 'prefix' implicitly has an 'any' type.
+lib/engine.js(988,26): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/engine.js(988,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(1002,21): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/engine.js(1002,27): error TS7006: Parameter 'msg' implicitly has an 'any' type.
+lib/engine.js(1002,32): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/engine.js(1008,27): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/engine.js(1008,33): error TS7006: Parameter 'msg' implicitly has an 'any' type.
+lib/engine.js(1008,38): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/engine.js(1014,21): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/engine.js(1033,8): error TS7034: Variable 'ids' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/engine.js(1048,77): error TS7005: Variable 'ids' implicitly has an 'any[]' type.
+lib/engine.js(1062,30): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(14,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/job.js(23,29): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/job.js(23,36): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(33,34): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(33,39): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/job.js(52,79): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(67,22): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/job.js(67,29): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(70,7): error TS7034: Variable 'orig_event' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(71,7): error TS7034: Variable 'server_group' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(72,7): error TS7034: Variable 'plugin' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(73,7): error TS7034: Variable 'category' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(74,7): error TS7034: Variable 'servers' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/job.js(88,83): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(88,88): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/job.js(94,77): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(94,82): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/job.js(100,82): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(100,87): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/job.js(106,74): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(106,79): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/job.js(115,9): error TS7005: Variable 'server_group' implicitly has an 'any' type.
+lib/job.js(116,9): error TS7005: Variable 'plugin' implicitly has an 'any' type.
+lib/job.js(117,9): error TS7005: Variable 'category' implicitly has an 'any' type.
+lib/job.js(118,9): error TS7005: Variable 'orig_event' implicitly has an 'any' type.
+lib/job.js(157,27): error TS7005: Variable 'server_group' implicitly has an 'any' type.
+lib/job.js(198,17): error TS7005: Variable 'servers' implicitly has an 'any[]' type.
+lib/job.js(231,23): error TS7005: Variable 'server_group' implicitly has an 'any' type.
+lib/job.js(247,56): error TS7006: Parameter 'param' implicitly has an 'any' type.
+lib/job.js(328,71): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(328,76): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/job.js(328,82): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(336,103): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(336,108): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/job.js(336,114): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(352,25): error TS7006: Parameter 'candidates' implicitly has an 'any' type.
+lib/job.js(352,37): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/job.js(382,6): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(384,7): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(391,12): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(391,32): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(392,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(399,34): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(400,21): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(413,6): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(415,7): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(422,12): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(422,32): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(423,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(430,34): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(431,21): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(454,27): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(459,7): error TS2322: Type 'null' is not assignable to type '{ log_fd?: number | undefined; child?: ChildProcess | undefined; pid?: number | undefined; stream?: object | undefined; detached?: boolean | undefined; child_exited?: boolean | undefined; complete_timer?: Timeout | undefined; }'.
+lib/job.js(490,20): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/job.js(491,9): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/job.js(527,30): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/job.js(627,8): error TS7034: Variable 'child_args' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/job.js(640,15): error TS2339: Property 'stdio' does not exist on type '{ cwd: any; uid: any; gid: number; env: any; }'.
+lib/job.js(644,34): error TS7005: Variable 'child_args' implicitly has an 'any[]' type.
+lib/job.js(651,66): error TS2322: Type 'null' is not assignable to type 'number | undefined'.
+lib/job.js(691,66): error TS2322: Type 'null' is not assignable to type 'number | undefined'.
+lib/job.js(706,67): error TS2322: Type 'null' is not assignable to type 'number | undefined'.
+lib/job.js(713,68): error TS2322: Type 'null' is not assignable to type 'number | undefined'.
+lib/job.js(728,4): error TS18047: 'worker.child.stdin' is possibly 'null'.
+lib/job.js(736,29): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(768,32): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(768,37): error TS7006: Parameter 'worker' implicitly has an 'any' type.
+lib/job.js(768,45): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(820,30): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(867,22): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(883,20): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(913,22): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(954,27): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(989,21): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(1040,33): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(1072,26): error TS7006: Parameter 'stub' implicitly has an 'any' type.
+lib/job.js(1127,27): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(1268,25): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(1268,30): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1296,57): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1316,62): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1353,29): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(1382,15): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1382,20): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/job.js(1402,22): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/job.js(1435,34): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/job.js(1435,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1466,35): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/job.js(1466,41): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1472,34): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/job.js(1472,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1475,34): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/job.js(1475,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1592,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1592,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/job.js(1592,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(1600,101): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1600,106): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/job.js(1600,112): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/job.js(1659,98): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1683,24): error TS7006: Parameter 'old_job' implicitly has an 'any' type.
+lib/job.js(1687,77): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1687,82): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/job.js(1718,41): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1718,46): error TS7006: Parameter 'jobs_launched' implicitly has an 'any' type.
+lib/job.js(1743,29): error TS7006: Parameter 'inc_pending' implicitly has an 'any' type.
+lib/job.js(1921,35): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/job.js(1936,25): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/job.js(1936,30): error TS7006: Parameter 'stdout' implicitly has an 'any' type.
+lib/job.js(1936,38): error TS7006: Parameter 'stderr' implicitly has an 'any' type.
+lib/job.js(1953,6): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+lib/job.js(1965,9): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(1966,17): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(1975,6): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/job.js(1982,14): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(1982,43): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(1983,10): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(1985,17): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(1986,17): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+lib/job.js(2023,8): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+lib/job.js(2024,16): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+lib/job.js(2060,24): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/job.js(2060,30): error TS7006: Parameter 'socket' implicitly has an 'any' type.
+lib/job.js(2094,7): error TS7034: Variable 'log_fd' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(2095,7): error TS7034: Variable 'log_stats' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/job.js(2101,15): error TS7005: Variable 'log_fd' implicitly has an 'any' type.
+lib/job.js(2119,14): error TS7005: Variable 'log_fd' implicitly has an 'any' type.
+lib/job.js(2125,27): error TS7005: Variable 'log_stats' implicitly has an 'any' type.
+lib/job.js(2126,13): error TS7005: Variable 'log_fd' implicitly has an 'any' type.
+lib/job.js(2136,19): error TS18048: 'line' is possibly 'undefined'.
+lib/job.js(2159,14): error TS7005: Variable 'log_fd' implicitly has an 'any' type.
+lib/job.js(2162,15): error TS7005: Variable 'log_fd' implicitly has an 'any' type.
+lib/job.js(2179,21): error TS18048: 'line' is possibly 'undefined'.
+lib/job.js(2184,23): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/job.js(2185,22): error TS18048: 'line' is possibly 'undefined'.
+lib/queue.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/scheduler.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/scheduler.js(20,46): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/scheduler.js(20,51): error TS7006: Parameter 'state' implicitly has an 'any' type.
+lib/scheduler.js(192,77): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/scheduler.js(192,82): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/scheduler.js(192,88): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/scheduler.js(200,108): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/scheduler.js(200,113): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/scheduler.js(200,119): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/scheduler.js(282,32): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/scheduler.js(282,39): error TS7006: Parameter 'overrides' implicitly has an 'any' type.
+lib/scheduler.js(324,26): error TS7006: Parameter 'old_job' implicitly has an 'any' type.
+lib/scheduler.js(324,35): error TS7006: Parameter 'chain_event_id' implicitly has an 'any' type.
+lib/scheduler.js(337,76): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/scheduler.js(337,81): error TS7006: Parameter 'source' implicitly has an 'any' type.
+lib/scheduler.js(347,79): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/scheduler.js(347,84): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/scheduler.js(410,32): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test-chain.js(9,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/test-chain.js(16,15): error TS7006: Parameter 'value' implicitly has an 'any' type.
+lib/test-chain.js(20,18): error TS7006: Parameter 'kind' implicitly has an 'any' type.
+lib/test-chain.js(20,24): error TS7006: Parameter 'limits' implicitly has an 'any' type.
+lib/test-chain.js(28,29): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/test-chain.js(28,35): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(29,19): error TS2339: Property 'key' does not exist on type '{ username: string; active: number; privileges: any; }'.
+lib/test-chain.js(33,21): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/test-chain.js(33,27): error TS7006: Parameter 'description' implicitly has an 'any' type.
+lib/test-chain.js(33,40): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(43,66): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(50,29): error TS7006: Parameter 'prefix' implicitly has an 'any' type.
+lib/test-chain.js(54,6): error TS7034: Variable 'warnings' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/test-chain.js(55,26): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/test-chain.js(55,32): error TS7006: Parameter 'message' implicitly has an 'any' type.
+lib/test-chain.js(62,6): error TS7034: Variable 'launches' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/test-chain.js(63,32): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/test-chain.js(72,18): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(72,23): error TS7006: Parameter 'wait' implicitly has an 'any' type.
+lib/test-chain.js(72,29): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(74,22): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(74,27): error TS7006: Parameter 'criteria' implicitly has an 'any' type.
+lib/test-chain.js(74,37): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(75,16): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(75,50): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/test-chain.js(80,25): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(80,30): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/test-chain.js(80,36): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(80,45): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(80,62): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(81,22): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(81,27): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/test-chain.js(81,33): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(81,42): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(81,59): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(82,28): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(82,33): error TS7006: Parameter 'criteria' implicitly has an 'any' type.
+lib/test-chain.js(82,43): error TS7006: Parameter 'changes' implicitly has an 'any' type.
+lib/test-chain.js(82,52): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(83,15): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(83,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+lib/test-chain.js(87,21): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/test-chain.js(88,17): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-chain.js(88,22): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test-chain.js(88,28): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(88,36): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-chain.js(92,65): error TS7005: Variable 'launches' implicitly has an 'any[]' type.
+lib/test-chain.js(92,85): error TS7005: Variable 'warnings' implicitly has an 'any[]' type.
+lib/test-chain.js(93,19): error TS7006: Parameter 'id' implicitly has an 'any' type.
+lib/test-chain.js(94,18): error TS7006: Parameter 'method' implicitly has an 'any' type.
+lib/test-chain.js(94,26): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/test-chain.js(94,34): error TS7006: Parameter 'query' implicitly has an 'any' type.
+lib/test-chain.js(99,20): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/test-chain.js(101,48): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test-chain.js(101,53): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/test-chain.js(107,59): error TS7006: Parameter 'test' implicitly has an 'any' type.
+lib/test-chain.js(118,22): error TS2339: Property 'value' does not exist on type '{ id: string; type: string; }'.
+lib/test-chain.js(119,60): error TS2353: Object literal may only specify known properties, and 'value' does not exist in type '{ id: string; type: string; }'.
+lib/test-chain.js(250,10): error TS7034: Variable 'messages' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/test-chain.js(255,32): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test-chain.js(255,38): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test-chain.js(257,28): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test-chain.js(257,34): error TS7006: Parameter 'id' implicitly has an 'any' type.
+lib/test-chain.js(260,79): error TS7005: Variable 'messages' implicitly has an 'any[]' type.
+lib/test-chain.js(271,57): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ event: string; category: string; target: string; plugin: string; params: { script: string; }; command: string; env: { PATH: string; }; uid: number; gid: number; cwd: string; log_file: string; update_event: ...; ... 10 more ...; prototype: ...; }'.
+  No index signature with a parameter of type 'string' was found on type '{ event: string; category: string; target: string; plugin: string; params: { script: string; }; command: string; env: { PATH: string; }; uid: number; gid: number; cwd: string; log_file: string; update_event: ...; ... 10 more ...; prototype: ...; }'.
+lib/test-chain.js(294,54): error TS7005: Variable 'messages' implicitly has an 'any[]' type.
+lib/test-chain.js(296,27): error TS7005: Variable 'messages' implicitly has an 'any[]' type.
+lib/test-chain.js(298,81): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ title: string; timeout: number; retries: number; retry_delay: number; chain: string; chain_error: string; notify_success: string; notify_fail: string; web_hook: string; cpu_limit: number; cpu_sustain: number; memory_limit: number; memory_sustain: number; log_max_size: number; }'.
+  No index signature with a parameter of type 'string' was found on type '{ title: string; timeout: number; retries: number; retry_delay: number; chain: string; chain_error: string; notify_success: string; notify_fail: string; web_hook: string; cpu_limit: number; cpu_sustain: number; memory_limit: number; memory_sustain: number; log_max_size: number; }'.
+lib/test-chain.js(315,26): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test-chain.js(370,54): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test-chain.js(370,60): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test-chain.js(375,11): error TS7005: Variable 'messages' implicitly has an 'any[]' type.
+lib/test-chain.js(375,47): error TS7005: Variable 'messages' implicitly has an 'any[]' type.
+lib/test-chain.js(386,30): error TS7006: Parameter 'event' implicitly has an 'any' type.
+lib/test-chain.js(386,37): error TS7006: Parameter 'done' implicitly has an 'any' type.
+lib/test-chain.js(389,16): error TS7053: Element implicitly has an 'any' type because expression of type '"global/event_queue/queued"' can't be used to index type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+  Property 'global/event_queue/queued' does not exist on type '{ 'global/schedule': any[]; 'global/plugins': { id: string; title: string; enabled: number; command: string; params: { id: string; type: string; }[]; }[]; 'global/categories': { id: string; enabled: number; }[]; 'global/server_groups': ...; }'.
+lib/test-queue.js(10,21): error TS7016: Could not find a declaration file for module 'pixl-class'. '/home/core/dev/cronicle-classic/node_modules/pixl-class/class.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/pixl-class` if it exists or add a new declaration (.d.ts) file containing `declare module 'pixl-class';`
+lib/test-queue.js(15,44): error TS7006: Parameter 'test' implicitly has an 'any' type.
+lib/test-queue.js(23,7): error TS2322: Type 'null' is not assignable to type 'ChildProcess'.
+lib/test-queue.js(25,21): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/test-queue.js(32,28): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test-queue.js(32,42): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ log_dir: string; queue_dir: string; }'.
+lib/test-queue.js(36,27): error TS7006: Parameter 'code' implicitly has an 'any' type.
+lib/test-queue.js(36,33): error TS7006: Parameter 'message' implicitly has an 'any' type.
+lib/test-queue.js(41,32): error TS7006: Parameter 'check' implicitly has an 'any' type.
+lib/test-queue.js(59,8): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/test-queue.js(63,12): error TS2339: Property 'uid' does not exist on type '{ log_dir: string; queue_dir: string; }'.
+lib/test-queue.js(71,19): error TS2339: Property 'uid' does not exist on type '{ log_dir: string; queue_dir: string; }'.
+lib/test-queue.js(83,35): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/test-queue.js(115,26): error TS2339: Property 'uid' does not exist on type '{ id: string; detached: number; cwd: string; command: string; env: { PATH: string; NODE_OPTIONS: string; }; params: { token: string; }; }'.
+lib/test-queue.js(115,57): error TS2339: Property 'gid' does not exist on type '{ id: string; detached: number; cwd: string; command: string; env: { PATH: string; NODE_OPTIONS: string; }; params: { token: string; }; }'.
+lib/test-queue.js(121,4): error TS2322: Type '(command: string, spawnArgs_0: readonly string[] | SpawnOptions | SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioNull> | ... 8 more ... | undefined, spawnArgs_1: unknown) => ChildProcess' is not assignable to type '{ (command: string, options?: SpawnOptionsWithoutStdio | undefined): ChildProcessWithoutNullStreams; (command: string, options: SpawnOptionsWithStdioTuple<...>): ChildProcessByStdio<...>; (command: string, options: SpawnOptionsWithStdioTuple<...>): ChildProcessByStdio<...>; (command: string, options: SpawnOptionsWit...'.
+  Target signature provides too few arguments. Expected 3 or more, but got 2.
+lib/test-queue.js(124,14): error TS18046: 'options' is of type 'unknown'.
+lib/test-queue.js(124,30): error TS18046: 'options' is of type 'unknown'.
+lib/test-queue.js(124,56): error TS18046: 'options' is of type 'unknown'.
+lib/test-queue.js(124,79): error TS18046: 'options' is of type 'unknown'.
+lib/test-queue.js(125,17): error TS18048: 'args' is possibly 'undefined'.
+lib/test-queue.js(125,17): error TS7053: Element implicitly has an 'any' type because expression of type '2' can't be used to index type 'readonly string[] | SpawnOptions | SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioNull> | SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioPipe> | ... 6 more ... | SpawnOptionsWithoutStdio'.
+  Property '2' does not exist on type 'readonly string[] | SpawnOptions | SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioNull> | SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioPipe> | ... 6 more ... | SpawnOptionsWithoutStdio'.
+lib/test-queue.js(127,9): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/test-queue.js(132,32): error TS2345: Argument of type 'IArguments' is not assignable to parameter of type '[command: string, args: readonly string[], options: SpawnOptions]'.
+lib/test-queue.js(144,51): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+lib/test-queue.js(151,34): error TS2339: Property 'log_file' does not exist on type '{ id: string; detached: number; cwd: string; command: string; env: { PATH: string; NODE_OPTIONS: string; }; params: { token: string; }; }'.
+lib/test-queue.js(153,27): error TS2345: Argument of type 'null' is not assignable to parameter of type 'PathLike'.
+lib/test.js(51,5): error TS7034: Variable 'server' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(54,5): error TS7034: Variable 'cronicle' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(55,5): error TS7034: Variable 'request' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(72,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(121,14): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(122,15): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(126,14): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(126,50): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(129,18): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(130,11): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(143,114): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(144,95): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(145,65): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(252,13): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(257,8): error TS7034: Variable 'errors' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/test.js(258,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(259,39): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(261,24): error TS7006: Parameter 'type' implicitly has an 'any' type.
+lib/test.js(261,30): error TS7006: Parameter 'message' implicitly has an 'any' type.
+lib/test.js(262,27): error TS7006: Parameter 'type' implicitly has an 'any' type.
+lib/test.js(262,33): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(264,34): error TS7005: Variable 'errors' implicitly has an 'any[]' type.
+lib/test.js(264,47): error TS7005: Variable 'errors' implicitly has an 'any[]' type.
+lib/test.js(264,81): error TS7005: Variable 'errors' implicitly has an 'any[]' type.
+lib/test.js(272,23): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(288,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(290,25): error TS7053: Element implicitly has an 'any' type because expression of type '"X-Forwarded-For"' can't be used to index type '{}'.
+  Property 'X-Forwarded-For' does not exist on type '{}'.
+lib/test.js(311,34): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(311,69): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(324,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(343,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(344,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(345,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(346,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(347,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(354,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(356,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(357,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(358,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(359,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(359,46): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(360,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(361,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(372,30): error TS7006: Parameter 'url' implicitly has an 'any' type.
+lib/test.js(372,35): error TS7006: Parameter 'options' implicitly has an 'any' type.
+lib/test.js(373,5): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+lib/test.js(374,5): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+lib/test.js(375,5): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+lib/test.js(376,18): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+lib/test.js(378,39): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test.js(378,45): error TS7006: Parameter 'handler' implicitly has an 'any' type.
+lib/test.js(383,23): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test.js(384,51): error TS7006: Parameter 'url' implicitly has an 'any' type.
+lib/test.js(384,56): error TS7006: Parameter 'opts' implicitly has an 'any' type.
+lib/test.js(384,65): error TS7009: 'new' expression, whose target lacks a construct signature, implicitly has an 'any' type.
+lib/test.js(388,19): error TS18047: 'comm_module.exports' is possibly 'null'.
+lib/test.js(391,44): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(391,58): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/test.js(392,41): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(392,55): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/test.js(397,37): error TS7006: Parameter 'slave' implicitly has an 'any' type.
+lib/test.js(417,20): error TS2339: Property 'socket' does not exist on type '{ hostname: string; ip: string; }'.
+lib/test.js(422,28): error TS2339: Property 'socket' does not exist on type '{ hostname: string; ip: string; }'.
+lib/test.js(424,12): error TS2339: Property 'socket' does not exist on type '{ hostname: string; ip: string; }'.
+lib/test.js(426,21): error TS2339: Property 'socket' does not exist on type '{ hostname: string; ip: string; }'.
+lib/test.js(436,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(437,22): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(438,27): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(439,39): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(440,26): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(441,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(443,31): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(452,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(453,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(454,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(455,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(456,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(457,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(458,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(461,31): error TS7006: Parameter 'now' implicitly has an 'any' type.
+lib/test.js(466,13): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(472,33): error TS7006: Parameter 'params' implicitly has an 'any' type.
+lib/test.js(479,20): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test.js(479,26): error TS7006: Parameter 'handler' implicitly has an 'any' type.
+lib/test.js(479,37): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/test.js(480,22): error TS7006: Parameter 'name' implicitly has an 'any' type.
+lib/test.js(480,28): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(480,36): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{}'.
+lib/test.js(482,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(483,15): error TS2339: Property 'authenticate' does not exist on type '{}'.
+lib/test.js(489,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(492,30): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(493,30): error TS2339: Property 'auth_failure' does not exist on type '{}'.
+lib/test.js(497,39): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(498,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(499,21): error TS2339: Property 'launch_job' does not exist on type '{}'.
+lib/test.js(502,29): error TS2339: Property '_pixl_auth' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(502,58): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(503,29): error TS2339: Property 'auth_failure' does not exist on type '{}'.
+lib/test.js(504,21): error TS2339: Property 'launch_job' does not exist on type '{}'.
+lib/test.js(506,21): error TS2339: Property 'disconnect' does not exist on type '{}'.
+lib/test.js(508,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(514,30): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(517,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(518,29): error TS2339: Property 'auth_failure' does not exist on type '{}'.
+lib/test.js(519,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(519,63): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(522,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(523,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(523,63): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(526,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(528,30): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(529,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(529,62): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(535,30): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(536,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(536,54): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(537,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(537,65): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(538,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(541,12): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(541,27): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(541,54): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(543,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(544,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(544,48): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(549,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(554,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(560,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(561,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(561,48): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(566,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(567,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(568,16): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(568,62): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(569,16): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(569,56): error TS2339: Property 'token' does not exist on type '{ master_hostname: string; now: any; }'.
+lib/test.js(570,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(572,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(575,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(576,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(578,29): error TS2339: Property '_pixl_master' does not exist on type '{ id: string; request: { connection: { remoteAddress: string; }; }; client: { conn: { remoteAddress: string; }; }; on: (name: any, handler: any) => void; emit: (name: any, data: any) => void; }'.
+lib/test.js(579,29): error TS2339: Property 'auth_failure' does not exist on type '{}'.
+lib/test.js(580,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(585,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(586,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(587,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(588,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(589,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(590,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(592,5): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(607,16): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(609,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+lib/test.js(609,34): error TS7006: Parameter 'action' implicitly has an 'any' type.
+lib/test.js(609,42): error TS7006: Parameter 'resource' implicitly has an 'any' type.
+lib/test.js(609,52): error TS7006: Parameter 'hostname' implicitly has an 'any' type.
+lib/test.js(650,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(653,84): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(654,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(656,17): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(659,25): error TS2339: Property 'timeout' does not exist on type '{ action: string; id: string; }'.
+lib/test.js(660,25): error TS2339: Property 'timeout' does not exist on type '{ action: string; id: string; hostname: any; }'.
+lib/test.js(663,78): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(664,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(666,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(668,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(669,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(670,25): error TS2339: Property 'abort_reason' does not exist on type '{ action: string; id: string; hostname: any; }'.
+lib/test.js(673,78): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(674,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(676,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(682,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(688,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(688,54): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(688,59): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(688,65): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(705,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(705,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(705,65): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(705,71): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(723,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(723,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(723,65): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(723,71): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(779,66): error TS18046: 'err' is of type 'unknown'.
+lib/test.js(779,80): error TS18046: 'err' is of type 'unknown'.
+lib/test.js(794,5): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(794,61): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(794,66): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(794,72): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(811,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(811,60): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(811,65): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(811,71): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(830,15): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(833,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(833,50): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(834,8): error TS7034: Variable 'watch' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(834,15): error TS7034: Variable 'download' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(835,81): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(839,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(839,77): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(839,82): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(839,88): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(846,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(846,125): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(846,130): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(846,136): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(857,46): error TS7005: Variable 'watch' implicitly has an 'any' type.
+lib/test.js(858,46): error TS7005: Variable 'download' implicitly has an 'any' type.
+lib/test.js(859,46): error TS7005: Variable 'download' implicitly has an 'any' type.
+lib/test.js(862,50): error TS7005: Variable 'watch' implicitly has an 'any' type.
+lib/test.js(871,42): error TS2339: Property 'data' does not exist on type '{ headers: {}; }'.
+lib/test.js(874,28): error TS2339: Property 'Authorization' does not exist on type '{}'.
+lib/test.js(875,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(875,78): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(875,83): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(875,89): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(878,65): error TS7005: Variable 'watch' implicitly has an 'any' type.
+lib/test.js(886,12): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(901,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(901,59): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(901,64): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(901,70): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(917,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(917,67): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(917,72): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(917,78): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(948,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(948,67): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(948,72): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(948,78): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(976,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(976,67): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(976,72): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(976,78): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1002,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1002,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1002,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1002,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1033,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1033,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1033,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1033,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1061,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1061,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1061,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1061,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1087,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1087,73): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1087,78): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1087,84): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1118,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1118,73): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1118,78): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1118,84): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1144,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1144,73): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1144,78): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1144,84): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1170,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1170,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1170,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1170,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1203,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1203,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1203,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1203,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1220,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1220,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1220,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1220,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1238,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1238,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1238,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1238,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1266,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1266,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1266,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1266,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1294,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1294,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1294,70): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1294,76): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1320,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1320,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1320,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1320,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1351,28): error TS7053: Element implicitly has an 'any' type because expression of type '"x-api-key"' can't be used to index type '{}'.
+  Property 'x-api-key' does not exist on type '{}'.
+lib/test.js(1352,38): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1353,38): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1354,41): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1356,19): error TS2339: Property 'session_id' does not exist on type '{}'.
+lib/test.js(1357,19): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1357,40): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1357,50): error TS7053: Element implicitly has an 'any' type because expression of type '"x-api-key"' can't be used to index type '{}'.
+  Property 'x-api-key' does not exist on type '{}'.
+lib/test.js(1360,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1360,42): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1360,47): error TS7006: Parameter 'session' implicitly has an 'any' type.
+lib/test.js(1360,56): error TS7006: Parameter 'user' implicitly has an 'any' type.
+lib/test.js(1361,29): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1361,52): error TS2339: Property 'api_key' does not exist on type '{}'.
+lib/test.js(1361,64): error TS7053: Element implicitly has an 'any' type because expression of type '"x-api-key"' can't be used to index type '{}'.
+  Property 'x-api-key' does not exist on type '{}'.
+lib/test.js(1391,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1396,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1398,28): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1400,24): error TS7006: Parameter 'task' implicitly has an 'any' type.
+lib/test.js(1401,28): error TS7006: Parameter 'path' implicitly has an 'any' type.
+lib/test.js(1401,34): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1401,40): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(1419,8): error TS7034: Variable 'cases' implicitly has type 'any[]' in some locations where its type cannot be determined.
+lib/test.js(1430,23): error TS7005: Variable 'cases' implicitly has an 'any[]' type.
+lib/test.js(1435,15): error TS2339: Property 'category' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1436,15): error TS2339: Property 'target' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1437,15): error TS2339: Property 'plugin' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1438,15): error TS2339: Property 'params' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1440,34): error TS7053: Element implicitly has an 'any' type because expression of type '"X-API-Key"' can't be used to index type '{}'.
+  Property 'X-API-Key' does not exist on type '{}'.
+lib/test.js(1441,39): error TS2339: Property 'api_key' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1444,15): error TS2339: Property 'session_id' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1445,15): error TS2339: Property 'api_key' does not exist on type '{ title: string; enabled: number; max_children: number; }'.
+lib/test.js(1448,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1448,92): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1448,97): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1448,103): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1461,9): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1461,135): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1461,140): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1461,146): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1482,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1482,89): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1482,94): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1482,100): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1492,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1492,46): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1493,44): error TS2339: Property 'resp' does not exist on type '{ user: { username: string; privileges: {}; }; }'.
+lib/test.js(1494,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1495,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1495,92): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(1495,97): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1499,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1500,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1501,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1510,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1531,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1531,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1531,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1531,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1557,17): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1581,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1581,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1581,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1581,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1626,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1626,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1626,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1626,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1656,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1656,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1656,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1656,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1710,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1710,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1710,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1710,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1720,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1720,69): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1720,74): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1720,80): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1753,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1753,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1753,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1753,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1766,33): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1780,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1780,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1780,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1780,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1807,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1807,63): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1807,68): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1807,74): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1829,8): error TS7034: Variable 'old_active_jobs' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(1868,13): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1900,24): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1901,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1902,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1903,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1904,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1909,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1909,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1909,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1909,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1921,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1921,71): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1921,76): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1921,82): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1935,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1935,71): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1935,76): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1935,82): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1946,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1946,107): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1946,112): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1946,118): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1954,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(1954,65): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1954,70): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(1954,76): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1963,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1963,47): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(1965,40): error TS2339: Property 'resp' does not exist on type '{ user: { id: string; key: string; title: string; active: number; privileges: { cat_limit: number; cat_general: number; grp_limit: number; grp_maingrp: number; }; }; }'.
+lib/test.js(1966,39): error TS2339: Property 'resp' does not exist on type '{ user: { id: string; key: string; title: string; active: number; privileges: { cat_limit: number; cat_general: number; grp_limit: number; grp_maingrp: number; }; }; }'.
+lib/test.js(1967,23): error TS2339: Property 'resp' does not exist on type '{ user: { id: string; key: string; title: string; active: number; privileges: { cat_limit: number; cat_general: number; grp_limit: number; grp_maingrp: number; }; }; }'.
+lib/test.js(1968,22): error TS2339: Property 'resp' does not exist on type '{ user: { id: string; key: string; title: string; active: number; privileges: { cat_limit: number; cat_general: number; grp_limit: number; grp_maingrp: number; }; }; }'.
+lib/test.js(1969,22): error TS2339: Property 'resp' does not exist on type '{ user: { id: string; key: string; title: string; active: number; privileges: { cat_limit: number; cat_general: number; grp_limit: number; grp_maingrp: number; }; }; }'.
+lib/test.js(1977,25): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1978,40): error TS2352: Conversion of type 'null' to type 'Record<string, any>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+lib/test.js(1979,38): error TS2352: Conversion of type 'null' to type 'Record<string, any>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+lib/test.js(1981,39): error TS2352: Conversion of type 'null' to type 'Record<string, any>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+lib/test.js(1982,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(1986,24): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(1986,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1991,24): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(1991,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(1995,24): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(1995,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2000,24): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(2000,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2005,21): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2007,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2008,7): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2026,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2026,28): error TS7005: Variable 'old_active_jobs' implicitly has an 'any' type.
+lib/test.js(2068,5): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2068,64): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2068,69): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2068,75): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2085,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2086,8): error TS7034: Variable 'captured_job' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(2104,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2104,39): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/test.js(2112,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2114,18): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2114,23): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2114,29): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2143,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2143,54): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2143,59): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2143,65): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2145,19): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2146,12): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2157,28): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2169,18): error TS7053: Element implicitly has an 'any' type because expression of type '"cronicle_probe"' can't be used to index type 'ObjectConstructor'.
+  Property 'cronicle_probe' does not exist on type 'ObjectConstructor'.
+lib/test.js(2170,15): error TS7053: Element implicitly has an 'any' type because expression of type '"cronicle_probe"' can't be used to index type 'ObjectConstructor'.
+  Property 'cronicle_probe' does not exist on type 'ObjectConstructor'.
+lib/test.js(2182,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2184,19): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2184,24): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2184,30): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2186,16): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2187,16): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2193,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2213,26): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2214,8): error TS7034: Variable 'captured_job' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(2215,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2215,39): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/test.js(2221,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2221,108): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2221,113): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2221,119): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2241,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2241,112): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2241,117): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2241,123): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2243,48): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2255,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2257,12): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2278,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2278,63): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2278,68): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2278,74): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2302,19): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2318,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2318,46): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2334,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2334,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2334,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2334,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2370,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2370,64): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2370,69): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2370,75): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2377,20): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2405,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2405,71): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2405,76): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2405,82): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2419,24): error TS2339: Property 'job' does not exist on type '{ code: number; }'.
+lib/test.js(2427,35): error TS2339: Property 'token' does not exist on type '{ code: number; }'.
+lib/test.js(2428,57): error TS2339: Property 'token' does not exist on type '{ code: number; }'.
+lib/test.js(2428,92): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(2448,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2448,90): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2448,95): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2448,101): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2480,5): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2480,32): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2480,37): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2480,43): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2490,7): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2490,34): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2490,39): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2490,45): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2518,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2518,73): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2518,78): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2518,84): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2532,10): error TS7005: Variable 'stub' implicitly has an 'any' type.
+lib/test.js(2562,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2562,67): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2562,72): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2562,78): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2576,10): error TS7005: Variable 'stub' implicitly has an 'any' type.
+lib/test.js(2621,32): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/test.js(2621,38): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2625,24): error TS7006: Parameter 'path' implicitly has an 'any' type.
+lib/test.js(2625,30): error TS7006: Parameter 'offset' implicitly has an 'any' type.
+lib/test.js(2625,38): error TS7006: Parameter 'limit' implicitly has an 'any' type.
+lib/test.js(2625,45): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2632,101): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2634,74): error TS2345: Argument of type 'string' is not assignable to parameter of type 'never'.
+lib/test.js(2642,35): error TS7006: Parameter 'path' implicitly has an 'any' type.
+lib/test.js(2642,41): error TS7006: Parameter 'offset' implicitly has an 'any' type.
+lib/test.js(2642,49): error TS7006: Parameter 'limit' implicitly has an 'any' type.
+lib/test.js(2642,56): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2643,60): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2666,6): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(2666,68): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2666,73): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(2666,79): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(2677,86): error TS2339: Property 'id' does not exist on type 'never'.
+lib/test.js(2682,10): error TS7005: Variable 'stub' implicitly has an 'any' type.
+lib/test.js(2704,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2706,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2707,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2709,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2710,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2711,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2713,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2714,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2715,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2717,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2718,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2719,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2721,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2722,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2723,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2725,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2726,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2731,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2732,14): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2759,10): error TS2322: Type 'null' is not assignable to type 'Record<string, any>'.
+lib/test.js(2765,27): error TS7006: Parameter 'key' implicitly has an 'any' type.
+lib/test.js(2765,32): error TS7006: Parameter 'criteria' implicitly has an 'any' type.
+lib/test.js(2765,42): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2775,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/test.js(2775,39): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2825,32): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2826,8): error TS7034: Variable 'captured_job' implicitly has type 'any' in some locations where its type cannot be determined.
+lib/test.js(2839,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2839,40): error TS7006: Parameter 'job' implicitly has an 'any' type.
+lib/test.js(2843,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2843,39): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2843,44): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/test.js(2844,6): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2849,17): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2850,26): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2851,26): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2852,26): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2853,26): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2854,35): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2855,17): error TS7005: Variable 'captured_job' implicitly has an 'any' type.
+lib/test.js(2866,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2869,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2869,47): error TS7006: Parameter 'args' implicitly has an 'any' type.
+lib/test.js(2869,53): error TS7006: Parameter 'callback' implicitly has an 'any' type.
+lib/test.js(2895,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2938,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2938,39): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2938,44): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/test.js(2979,5): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(2979,39): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(2979,44): error TS7006: Parameter 'jobs' implicitly has an 'any' type.
+lib/test.js(2996,20): error TS7005: Variable 'server' implicitly has an 'any' type.
+lib/test.js(3026,4): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3064,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(3064,66): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(3064,71): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(3064,77): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(3104,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3107,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(3107,73): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(3107,78): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(3107,84): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(3115,15): error TS7005: Variable 'cronicle' implicitly has an 'any' type.
+lib/test.js(3130,4): error TS7005: Variable 'request' implicitly has an 'any' type.
+lib/test.js(3130,61): error TS7006: Parameter 'err' implicitly has an 'any' type.
+lib/test.js(3130,66): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+lib/test.js(3130,72): error TS7006: Parameter 'data' implicitly has an 'any' type.
+lib/test.js(3157,4): error TS7005: Variable 'server' implicitly has an 'any' type.

@@ -24,13 +24,14 @@ var child_opts = job_data.child_opts;
 fs.unlink( job_file, function(err) {;} );
 
 var child_cmd = job.command;
+/** @type {string[]} */
 var child_args = [];
 
 // if command has cli args, parse using shell-quote
 if (child_cmd.match(/\s+(.+)$/)) {
 	var cargs_raw = RegExp.$1;
 	child_cmd = child_cmd.replace(/\s+(.+)$/, '');
-	child_args = sqparse( cargs_raw, child_opts.env );
+	child_args = sqparse( cargs_raw, child_opts.env ).map(String);
 }
 
 // The helper owns queue access, while the plugin keeps its configured identity,
@@ -38,8 +39,11 @@ if (child_cmd.match(/\s+(.+)$/)) {
 child_opts.stdio = ['pipe', 'pipe', fs.openSync(job.log_file, 'a')];
 var child = cp.spawn( child_cmd, child_args, child_opts );
 
+/** @type {Record<string, any>} */
 var updates = { detached_pid: child.pid };
+/** @type {NodeJS.Timeout | null} */
 var kill_timer = null;
+/** @type {NodeJS.Timeout | null} */
 var update_timer = null;
 
 var cstream = new JSONStream( child.stdout, child.stdin );
@@ -78,12 +82,12 @@ child.on('error', function (err) {
 	fs.renameSync( queue_file + '.tmp', queue_file );
 } );
 
-child.on('exit', function (code, signal) {
+child.on('exit', function (exitCode, signal) {
 	// child exited
 	if (kill_timer) clearTimeout(kill_timer);
 	if (update_timer) clearTimeout(update_timer);
 	
-	code = (code || signal || 0);
+	var code = exitCode || signal || 0;
 	if (code && !updates.code) {
 		updates.code = code;
 		updates.description = "Plugin exited with code: " + code;
@@ -131,12 +135,10 @@ update_timer = setInterval( function() {
 
 // Handle termination (server shutdown or job aborted)
 process.on('SIGTERM', function() { 
-	// console.log("Caught SIGTERM, killing child: " + child.pid);
 	if (update_timer) clearTimeout(update_timer);
 	
 	kill_timer = setTimeout( function() {
 		// child didn't die, kill with prejudice
-		// console.log("Child did not exit, killing harder: " + child.pid);
 		child.kill('SIGKILL');
 	}, 9 * 1000 );
 	

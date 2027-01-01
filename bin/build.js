@@ -7,14 +7,15 @@
 
 var fs = require('fs');
 var path = require('path');
-var util = require('util');
 var async = require('async');
 
 var Tools = require('pixl-tools');
 var mkdirp = Tools.mkdirp;
 
 var BuildTools = require('./build-tools.js');
-var setup = require('../sample_conf/setup.json');
+/** @typedef {(string | boolean)[] | ({action: string} & Record<string, unknown>)} BuildStep */
+/** @type {{ build: Record<string, BuildStep[]> }} */
+var setup = require('../defaults/setup.json');
 
 var mode = 'dist';
 if (process.argv.length > 2) mode = process.argv[2];
@@ -28,42 +29,44 @@ if (setup.build[mode]) {
 process.chdir( path.dirname( __dirname ) );
 
 // make sure we have a logs dir
-mkdirp.sync( 'logs' );
-fs.chmodSync( 'logs', "755" );
+var installLog = 'install.log';
+if (!fs.existsSync('.cronicle-service-account')) {
+	mkdirp.sync('logs');
+	fs.chmodSync('logs', '755');
+	installLog = 'logs/install.log';
+}
 
 // log to file instead of console
 console.log = function(msg, data) {
 	if (data) msg += ' ' + JSON.stringify(data);
-	fs.appendFile( 'logs/install.log', msg + "\n", function() {} );
+	fs.appendFile( installLog, msg + "\n", function() {} );
 	if (mode == 'dev') process.stdout.write( msg + "\n" );
 };
 
 console.log("\nBuilding project ("+mode+")...\n");
 
+const buildActions = new Map(Object.entries(BuildTools));
 async.eachSeries( steps, function(step, callback) {
 	// foreach step
 	
-	// util.isArray is DEPRECATED??? Nooooooooode!
-	var isArray = Array.isArray || util.isArray;
-	
-	if (isArray(step)) {
-		// [ "symlinkFile", "node_modules/pixl-webapp/js", "htdocs/js/common" ],
-		var func = step.shift();
-		console.log( func + ": " + JSON.stringify(step));
-		step.push( callback );
-		BuildTools[func].apply( null, step );
+	let name, args;
+	if (Array.isArray(step)) {
+		[name, ...args] = step;
 	}
 	else {
-		// { "action": "bundleCompress", ... }
-		var func = step.action;
-		delete step.action;
-		console.log( func + ": " + JSON.stringify(step));
-		BuildTools[func].apply( null, [step, callback] );
+		const { action, ...options } = step;
+		name = action;
+		args = [options];
 	}
+	console.log(name + ": " + JSON.stringify(Array.isArray(step) ? args : args[0]));
+	const tool = buildActions.get(String(name));
+	if (!tool) return callback(new Error("Unknown build action: " + name));
+	Reflect.apply(tool, null, [...args, callback]);
 }, 
 function(err) {
 	// done with iteration, check for error
 	if (err) {
+		process.exitCode = 1;
 		console.error("\nBuild Error: " + err + "\n");
 	}
 	else {
@@ -71,4 +74,3 @@ function(err) {
 	}
 } );
 
-// End

@@ -20,17 +20,13 @@ console.log("Printed this with console.log, should be ignored as not json, and a
 
 if (process.argv.length > 2) console.log("ARGV: " + JSON.stringify(process.argv));
 
-/*process.on('SIGTERM', function() {
-	console.warn("Caught SIGTERM and ignoring it!  Hahahahaha!");
-} );*/
-
+/** @type {JSONStream<PluginJob<{duration: number | string, action: string, burn?: number | boolean, progress?: number | boolean}>>} */
 var stream = new JSONStream( process.stdin, process.stdout );
 stream.on('json', function(job) {
 	// got job from parent 
 	var columns = ['hires_epoch', 'date', 'hostname', 'category', 'code', 'msg', 'data'];
 	var logger = new Logger( job.log_file, columns );
 	logger.set('hostname', job.hostname);
-	// logger.set('component', job.id);
 	logger.set('debugLevel', 9);
 	
 	logger.debug(1, "This is a test debug log entry");
@@ -38,6 +34,7 @@ stream.on('json', function(job) {
 	logger.debug(9, "The current date/time for our job is: " + (new Date(job.now * 1000)).toString() );
 	
 	// use some memory so we show up on the mem graph
+	/** @type {Buffer | null} */
 	var buf = null;
 	if (job.params.burn) {
 		buf = Buffer.alloc( 1024 * 1024 * Math.floor( 128 + (Math.random() * 128) ) );
@@ -48,15 +45,13 @@ stream.on('json', function(job) {
 	var duration = 0;
 	
 	if (job.params.duration.toString().match(/^(\d+)\-(\d+)$/)) {
-		var low = RegExp.$1;
-		var high = RegExp.$2;
-		low = parseInt(low);
-		high = parseInt(high);
+		var low = parseInt(RegExp.$1);
+		var high = parseInt(RegExp.$2);
 		duration = Math.round( low + (Math.random() * (high - low)) );
 		logger.debug(9, "Chosen random duration: " + duration + " seconds");
 	}
 	else {
-		duration = parseInt( job.params.duration );
+		duration = parseInt(String(job.params.duration));
 	}
 	
 	var timer = setInterval( function() {
@@ -86,6 +81,7 @@ stream.on('json', function(job) {
 			
 			// insert some fake random stats into perf
 			var max = perf.scale * (duration / 5);
+			/** @param {number} low @param {number} high */
 			var rand_range = function(low, high) { return low + (Math.random() * (high - low)); };
 			
 			perf.perf.db_query = { end: 1, elapsed: rand_range(0, max * 0.3) };
@@ -148,13 +144,10 @@ stream.on('json', function(job) {
 				case 'Crash':
 					logger.debug(9, "Simulating a crash");
 					setTimeout( function() { 
-						// process.exit(1); 
 						throw new Error("Test Crash");
 					}, 100 );
 				break;
 			}
-			
-			// process.exit(0);
 		}
 		else {
 			// burn up some CPU so we show up on the chart

@@ -20,20 +20,30 @@ var PixlRequest = require('pixl-request');
 process.stdin.setEncoding('utf8');
 process.stdout.setEncoding('utf8');
 
+/**
+ * @typedef {{
+ *   method: string, url?: string, headers?: string, data?: string,
+ *   timeout?: string | number, connect_timeout?: string | number, idle_timeout?: string | number,
+ *   follow?: number | boolean, ssl_cert_bypass?: number | boolean,
+ *   success_match?: string, error_match?: string
+ * }} UrlParams
+ */
+/** @type {JSONStream<PluginJob<UrlParams>>} */
 var stream = new JSONStream( process.stdin, process.stdout );
 stream.on('json', function(job) {
 	// got job from parent
 	var params = job.params;
 	var request = new PixlRequest();
 	
+	/** @param {string} text */
 	var print = function(text) {
 		fs.appendFileSync( job.log_file, text );
 	};
 	
 	// timeouts
-	request.setTimeout( parseInt(params.timeout || 0) * 1000 );
-	request.setIdleTimeout( parseInt(params.idle_timeout || params.timeout || 0) * 1000 );
-	request.setConnectTimeout( parseInt(params.connect_timeout || 10) * 1000 );
+	request.setTimeout( parseInt(String(params.timeout || 0)) * 1000 );
+	request.setIdleTimeout( parseInt(String(params.idle_timeout || params.timeout || 0)) * 1000 );
+	request.setConnectTimeout( parseInt(String(params.connect_timeout || 10)) * 1000 );
 	
 	if (!params.url || !params.url.match(/^https?\:\/\/\S+$/i)) {
 		stream.write({ complete: 1, code: 1, description: "Malformed URL: " + (params.url || '(n/a)') });
@@ -41,17 +51,21 @@ stream.on('json', function(job) {
 	}
 	
 	// allow URL to be substituted using [placeholders]
-	params.url = Tools.sub( params.url, job );
+	/** @type {string} */
+	const url = Tools.sub(params.url, job);
+	params.url = url;
 	
 	print("Sending HTTP " + params.method + " to URL:\n" + params.url + "\n");
 	
 	// headers
 	if (params.headers) {
 		// allow headers to be substituted using [placeholders]
-		params.headers = Tools.sub( params.headers, job );
+		/** @type {string} */
+		const headers = Tools.sub( params.headers, job );
+		params.headers = headers;
 		
-		print("\nRequest Headers:\n" + params.headers.trim() + "\n");
-		params.headers.replace(/\r\n/g, "\n").trim().split(/\n/).forEach( function(pair) {
+		print("\nRequest Headers:\n" + headers.trim() + "\n");
+		headers.replace(/\r\n/g, "\n").trim().split(/\n/).forEach( function(pair) {
 			if (pair.match(/^([^\:]+)\:\s*(.+)$/)) {
 				request.setHeader( RegExp.$1, RegExp.$2 );
 			}
@@ -61,6 +75,7 @@ stream.on('json', function(job) {
 	// follow redirects
 	if (params.follow) request.setFollow( 32 );
 	
+	/** @type {{method: string, rejectUnauthorized?: boolean, data?: Buffer}} */
 	var opts = {
 		method: params.method
 	};
@@ -76,10 +91,12 @@ stream.on('json', function(job) {
 		if (job.chain_description) job.escape_chain_description = JSON.stringify(job.chain_description).replace(/^\"/, '').replace(/\"$/, '');
 		
 		// allow POST data to be substituted using [placeholders]
-		params.data = Tools.sub( params.data, job );
+		/** @type {string} */
+		const body = Tools.sub( params.data, job );
+		params.data = body;
 		
-		print("\nPOST Data:\n" + params.data.trim() + "\n");
-		opts.data = Buffer.from( params.data || '' );
+		print("\nPOST Data:\n" + body.trim() + "\n");
+		opts.data = Buffer.from(body);
 	}
 	
 	// matching
@@ -87,37 +104,36 @@ stream.on('json', function(job) {
 	var error_match = new RegExp( params.error_match || '(?!)' );
 	
 	// send request
-	request.request( params.url, opts, function(err, resp, data, perf) {
-		// HTTP code out of success range = error
-		if (!err && ((resp.statusCode < 200) || (resp.statusCode >= 400))) {
-			err = new Error("HTTP " + resp.statusCode + " " + resp.statusMessage);
-			err.code = resp.statusCode;
-		}
-		
-		// successmatch?  errormatch?
-		var text = data ? data.toString() : '';
-		if (!err) {
-			if (text.match(error_match)) {
-				err = new Error("HTTP " + resp.statusCode + " " + resp.statusMessage + ": Response contains error match: " + params.error_match);
-			}
-			else if (!text.match(success_match)) {
-				err = new Error("HTTP " + resp.statusCode + " " + resp.statusMessage + ": Response missing success match: " + params.success_match);
-			}
-		}
-		
-		// start building cronicle JSON update
-		var update = { 
-			complete: 1
-		};
+	request.request( url, opts, function(...[err, resp, data, perf]) {
+		const text = data ? data.toString() : '';
+		/** @type {{
+		 *   complete: 1, code: number | string, description: string | Error,
+		 *   table?: {title: string, header: string[], rows: string[][]},
+		 *   chain_data?: {headers: import('node:http').IncomingHttpHeaders, json?: unknown},
+		 *   html?: {title: string, content: string}, perf?: ReturnType<import('pixl-perf')['metrics']>
+		 * }} */
+		const update = { complete: 1, code: 0, description: '' };
 		if (err) {
 			update.code = err.code || 1;
 			update.description = err.message || err;
 		}
 		else {
-			update.code = 0;
-			update.description = "Success (HTTP " + resp.statusCode + " " + resp.statusMessage + ")";
+			const status = "HTTP " + resp.statusCode + " " + resp.statusMessage;
+			if (resp.statusCode < 200 || resp.statusCode >= 400) {
+				update.code = resp.statusCode;
+				update.description = status;
+			}
+			else if (text.match(error_match)) {
+				update.code = 1;
+				update.description = status + ": Response contains error match: " + params.error_match;
+			}
+			else if (!text.match(success_match)) {
+				update.code = 1;
+				update.description = status + ": Response missing success match: " + params.success_match;
+			}
+			else update.description = "Success (" + status + ")";
 		}
-		
+
 		print( "\n" + update.description + "\n" );
 		
 		// add raw response headers into table
@@ -164,7 +180,7 @@ stream.on('json', function(job) {
 				catch (e) {
 					print("\nWARNING: Failed to parse JSON response: " + e + " (could not include JSON in chain_data)\n");
 				}
-				if (json) update.chain_data.json = json;
+				if (json && update.chain_data) update.chain_data.json = json;
 			}
 		}
 		

@@ -1,0 +1,8 @@
+✓ OK - All tests passed
+
+Tests passed: 82 of 82 (100%)
+Tests failed: 0 of 82 (0%)
+Assertions:   1,589
+Test Suites:  1
+Time Elapsed: 19.78 seconds
+

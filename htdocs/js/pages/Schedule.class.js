@@ -1,3 +1,5 @@
+/** @typedef {[number, string | number, string?]} TimingOption */
+/** @typedef {BrowserNamedRecord & {category: string, target: string, plugin: string, category_title: string, group_title: string, plugin_title: string, enabled: boolean | number, multiplex?: boolean | number, timing: BrowserTiming | false, timezone?: string}} ScheduleRow */
 Class.subclass( Page.Base, "Page.Schedule", {	
 	
 	default_sub: 'events',
@@ -8,6 +10,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		this.div.html( html );
 	},
 	
+	/** @param {BrowserRoute} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -25,6 +28,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		return true;
 	},
 	
+	/** @param {BrowserRoute & {target?: string, category?: string, plugin?: string, keywords?: string, enabled?: string | number}} args */
 	gosub_events: function(args) {
 		// render table of events with filters and search
 		this.div.removeClass('loading');
@@ -33,6 +37,14 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var size = get_inner_window_size();
 		var col_width = 600;
 		var group_by = app.getPref('schedule_group_by');
+		/** @type {'category_title' | 'plugin_title' | 'group_title' | 'title'} */
+		var groupTitle = 'title';
+		switch (group_by) {
+			case 'category': groupTitle = 'category_title'; break;
+			case 'plugin': groupTitle = 'plugin_title'; break;
+			case 'group': groupTitle = 'group_title'; break;
+			default: group_by = '';
+		}
 		var html = '';
 		
 		/* html += this.getSidebarTabs( 'categories',
@@ -45,16 +57,17 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		); */
 		
 		// presort some stuff for the filter menus
-		app.categories.sort( function(a, b) {
+		(app.categories || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
-		app.plugins.sort( function(a, b) {
+		(app.plugins || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
 		// render table
+		/** @type {TableColumns} */
 		var cols = [
 			config.hide_schedule_checkboxes ? '&nbsp;' : '<i class="fa fa-check-square-o"></i>', 
 			'Event Name', 
@@ -98,7 +111,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			
 			// keyword filter
 			var words = [item.title, item.username, item.notes, item.target].join(' ').toLowerCase();
-			if (('keywords' in args) && words.indexOf(args.keywords.toString().toLowerCase()) == -1) continue;
+			if ((args.keywords !== undefined) && words.indexOf(args.keywords.toString().toLowerCase()) == -1) continue;
 			
 			// enabled filter
 			if ((args.enabled == 1) && !item.enabled) continue;
@@ -118,7 +131,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} // foreach item in schedule
 		
 		// prep events for sort
-		this.events.forEach( function(item) {
+		this.events.forEach( function(/** @type {ScheduleRow} */ item) {
 			var cat = item.category ? find_object( app.categories, { id: item.category } ) : null;
 			var group = item.target ? find_object( app.server_groups, { id: item.target } ) : null;
 			var plugin = item.plugin ? find_object( app.plugins, { id: item.plugin } ) : null;
@@ -129,8 +142,8 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} );
 		
 		// sort events by title ascending
-		this.events = this.events.sort( function(a, b) {
-			var key = group_by ? (group_by + '_title') : 'title';
+		this.events = this.events.sort( function(/** @type {ScheduleRow} */ a, /** @type {ScheduleRow} */ b) {
+			var key = groupTitle;
 			if (group_by && (a[key].toLowerCase() == b[key].toLowerCase())) key = 'title';
 			return a[key].toLowerCase().localeCompare( b[key].toLowerCase() );
 			// return (b.title < a.title) ? 1 : -1;
@@ -150,7 +163,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var self = this;
 		var last_group = '';
 		
-		html += this.getBasicTable( this.events, cols, 'event', function(item, idx) {
+		html += this.getBasicTable( this.events, cols, 'event', function(/** @type {ScheduleRow} */ item, /** @type {number} */ idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().run_event('+idx+',event)"><b>Run</b></span>',
 				'<span class="link" onMouseUp="$P().edit_event('+idx+')"><b>Edit</b></span>',
@@ -178,6 +191,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			var toggle_html = '<input type="checkbox" style="cursor:pointer" onChange="$P().change_event_enabled('+idx+')" '+(item.enabled ? 'checked="checked"' : '')+'/>';
 			if (config.hide_schedule_checkboxes) toggle_html = '&nbsp;';
 			
+			/** @type {TableRow} */
 			var tds = [
 				toggle_html, 
 				'<div class="td_big"><span class="link" onMouseUp="$P().edit_event('+idx+')">' + self.getNiceEvent(item, col_width) + '</span></div>',
@@ -200,7 +214,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			
 			// group by
 			if (group_by) {
-				var cur_group = item[ group_by + '_title' ];
+				var cur_group = item[groupTitle];
 				if (cur_group != last_group) {
 					last_group = cur_group;
 					var insert_html = '<tr><td colspan="'+cols.length+'"><div class="schedule_group_header">';
@@ -231,7 +245,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		
 		setTimeout( function() {
 			$('#fe_sch_keywords').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().set_search_filters();
 				}
@@ -245,6 +259,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		// update last run state for all jobs, called when state is updated
 		if (!app.state.jobCodes) return;
 		
+		/** @type {Record<string, number>} */
 		var event_counts = {};
 		
 		for (var job_id in app.activeJobs) {
@@ -263,6 +278,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 	
 	update_live_job_counts: function() {
 		// app.activeJobs
+		/** @type {Record<string, number>} */
 		var event_counts = {};
 		
 		for (var job_id in app.activeJobs) {
@@ -279,9 +295,11 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		this.update_job_last_runs();
 	},
 	
+	/** @param {number} idx */
 	jump_to_last_job: function(idx) {
 		// locate ID of latest completed job for event, and redirect to it
 		var event = this.events[idx];
+		/** @type {Record<string, number>} */
 		var event_counts = {};
 		
 		for (var job_id in app.activeJobs) {
@@ -309,12 +327,14 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} );
 	},
 	
+	/** @param {'' | 'group' | 'category' | 'plugin'} group_by */
 	change_group_by: function(group_by) {
 		// change grop by setting and refresh schedule display
 		app.setPref('schedule_group_by', group_by);
 		this.gosub_events( this.args );
 	},
 	
+	/** @param {number} idx */
 	change_event_enabled: function(idx) {
 		// toggle event on / off
 		var event = this.events[idx];
@@ -332,6 +352,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} );
 	},
 	
+	/** @param {number | 'edit'} event_idx @param {MouseEvent} e */
 	run_event: function(event_idx, e) {
 		// run event ad-hoc style
 		var self = this;
@@ -344,9 +365,8 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				title: "Set Current Event Date/Time",
 				description: "Configure the internal date/time for the event to run immediately.  This is the timestamp which the Plugin will see as the current time.",
 				button: "Run Now",
-				timezone: event.timezone || app.tz,
 				
-				callback: function(new_epoch) {
+				callback: function(/** @type {number} */ new_epoch) {
 					self.run_event_now( event_idx, new_epoch );
 				}
 			});
@@ -363,6 +383,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		else this.run_event_now(event_idx);
 	},
 	
+	/** @param {number | 'edit'} idx @param {number} [now] */
 	run_event_now: function(idx, now) {
 		// run event ad-hoc style
 		var event = (idx == 'edit') ? this.event : this.events[idx];
@@ -388,6 +409,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		} );
 	},
 	
+	/** @param {number} idx */
 	edit_event: function(idx) {
 		// edit or create new event
 		if (idx == -1) {
@@ -400,6 +422,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		Nav.go('Schedule?sub=edit_event&id=' + event.id);
 	},
 	
+	/** @param {number | 'edit'} idx */
 	delete_event: function(idx) {
 		// delete selected event
 		var self = this;
@@ -454,7 +477,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		Nav.go( 'Schedule' + compose_query_string(args) );
 	},
 	
-	gosub_new_event: function(args) {
+	gosub_new_event: function() {
 		// create new event
 		var html = '';
 		app.setWindowTitle( "Add New Event" );
@@ -480,7 +503,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		else if (config.new_event_template) {
 			// app has a custom event template
 			this.event = deep_copy_object( config.new_event_template );
-			if (!this.event.timezone) this.event.timezone = app.tz;
+			if (!this.event.timezone) this.event.timezone = config.tz;
 		}
 		else {
 			// default blank event
@@ -491,7 +514,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				max_children: 1,
 				timeout: 3600,
 				catch_up: 0,
-				timezone: app.tz
+				timezone: config.tz
 			};
 		}
 		
@@ -525,7 +548,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		Nav.go('Schedule');
 	},
 	
-	do_new_event: function(force) {
+	do_new_event: function() {
 		// create new event
 		app.clearError();
 		var event = this.get_event_form_json();
@@ -543,7 +566,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		app.api.post( 'app/create_event', event, this.new_event_finish.bind(this) );
 	},
 	
-	new_event_finish: function(resp) {
+	new_event_finish: function() {
 		// new event created successfully
 		var self = this;
 		app.hideProgress();
@@ -555,6 +578,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		}, 150 );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_edit_event: function(args) {
 		// edit event subpage
 		var event = find_object( app.schedule, { id: args.id } );
@@ -667,6 +691,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		Nav.go('Schedule?sub=new_event');
 	},
 	
+	/** @param {MouseEvent} e */
 	run_event_from_edit: function(e) {
 		// run event in its current (possibly edited, unsaved) state
 		app.clearError();
@@ -694,7 +719,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		app.api.post( 'app/update_event', event, this.save_event_finish.bind(this) );
 	},
 	
-	save_event_finish: function(resp, tx) {
+	save_event_finish: function() {
 		// existing event saved successfully
 		var self = this;
 		var event = this.event;
@@ -730,6 +755,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		else {
 			// if certain key properties were changed and event has active jobs, ask user to update them
 			var need_update = false;
+			/** @type {Record<string, unknown>} */
 			var updates = {};
 			var keys = ['title', 'timeout', 'retries', 'retry_delay', 'chain', 'chain_error', 'notify_success', 'notify_fail', 'web_hook', 'cpu_limit', 'cpu_sustain', 'memory_limit', 'memory_sustain', 'log_max_size'];
 			
@@ -785,7 +811,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		html += get_form_table_spacer();
 		
 		// category
-		app.categories.sort( function(a, b) {
+		(app.categories || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
@@ -866,7 +892,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		html += get_form_table_spacer( mp_classes, '' );
 		
 		// plugin
-		app.plugins.sort( function(a, b) {
+		(app.plugins || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
@@ -905,7 +931,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			'<div class="right">' + 
 				'<table cellspacing="0" cellpadding="0"><tr>' + 
 					'<td><span class="label" style="font-size:12px;">Timezone:&nbsp;</span></td>' + 
-					'<td><select id="fe_ee_timezone" style="max-width:150px; font-size:12px;" onChange="$P().change_timezone()">' + render_menu_options(app.zones, event.timezone || app.tz, false) + '</select></td>' + 
+					'<td><select id="fe_ee_timezone" style="max-width:150px; font-size:12px;" onChange="$P().change_timezone()">' + render_menu_options(app.zones, event.timezone || config.tz, false) + '</select></td>' +
 				'</tr></table>' + 
 			'</div>' + 
 			
@@ -970,7 +996,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		html += get_form_table_row( rc_classes, 'Time Machine', 
 			'<table cellspacing="0" cellpadding="0"><tr>' + 
 				'<td><input type="checkbox" id="fe_ee_rc_enabled" value="1" onChange="$P().toggle_rc_textfield(this.checked)"/></td><td><label for="fe_ee_rc_enabled">Set Event Clock:</label>&nbsp;</td>' + 
-				'<td><input type="text" id="fe_ee_rc_time" style="font-size:13px; width:180px;" disabled="disabled" value="'+$P().rc_get_short_date_time( rc_epoch )+'" data-epoch="' + rc_epoch + '" onFocus="this.blur()" onMouseUp="$P().rc_click()"/></td>' + 
+				'<td><input type="text" id="fe_ee_rc_time" style="font-size:13px; width:32ch;" disabled="disabled" value="'+encode_attrib_entities($P().rc_get_short_date_time( rc_epoch ))+'" data-epoch="' + rc_epoch + '" onFocus="this.blur()" onMouseUp="$P().rc_click()"/></td>' +
 				'<td><span id="s_ee_rc_reset" class="link addme" style="opacity:0" onMouseUp="$P().reset_rc_time_now()">&laquo; Reset</span></td>' + 
 			'</tr></table>' 
 		);
@@ -1001,7 +1027,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		}
 		else {
 			// chain reaction
-			var sorted_events = app.schedule.sort( function(a, b) {
+			var sorted_events = app.schedule.sort( function(/** @type {BrowserNamedRecord} */ a, /** @type {BrowserNamedRecord} */ b) {
 				return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 			} );
 			
@@ -1089,6 +1115,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		return html;
 	},
 	
+	/** @param {string} target */
 	set_event_target: function(target) {
 		// event target has changed (from menu selection)
 		// hide / show sections as necessary
@@ -1099,6 +1126,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		this.setGroupVisible('mp', !!target_group && (algo == 'multiplex'));
 	},
 	
+	/** @param {string} algo */
 	set_algo: function(algo) {
 		// target server algo has changed
 		// hide / show multiplex stagger as necessary
@@ -1128,7 +1156,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var self = this;
 		var html = '';
 		
-		html += '<div style="font-size:12px; color:#777; margin-bottom:20px;">Use this to import event timing settings from a <a href="https://en.wikipedia.org/wiki/Cron#CRON_expression" target="_blank">Crontab expression</a>.  This is a string comprising five (or six) fields separated by white space that represents a set of dates/times.  Example: <b>30 4 1 * *</b> (First day of every month at 4:30 AM)</div>';
+		html += '<div style="font-size:12px; color:#777; margin-bottom:20px;">Use this to import event timing settings from a <a href="https://en.wikipedia.org/wiki/Cron#CRON_expression" target="_blank">Crontab expression</a>.  This is a string comprising five (or six) fields separated by white space that represents a set of dates/times.  Example: <b>30 4 1 * *</b> (First day of every month at ' + formatScheduleTime(4, 30) + ')</div>';
 		
 		html += '<center><table>' + 
 			// get_form_table_spacer() + 
@@ -1149,7 +1177,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 					timing = parse_crontab( cron_exp, $('#fe_ee_title').val() );
 				}
 				catch (e) {
-					return app.badField('fe_ee_crontab', e.toString());
+					return app.badField('fe_ee_crontab', String(e));
 				}
 				
 				// hide dialog
@@ -1220,17 +1248,17 @@ Class.subclass( Page.Base, "Page.Schedule", {
 					app.showMessage('success', "Category was added successfully.");
 					
 					// set event to new category
-					category.id = resp.id;
-					self.event.category = category.id;
+					const savedCategory = { ...category, id: resp.id };
+					self.event.category = savedCategory.id;
 					
 					// due to race conditions with websocket, app.categories may or may not have our new cat at this point
 					// so add it manually if needed
-					if (!find_object(app.categories, { id: category.id })) {
-						app.categories.push( category );
+					if (!find_object(app.categories, { id: savedCategory.id })) {
+						(app.categories ||= []).push( savedCategory );
 					}
 					
 					// resort cats for menu rebuild
-					app.categories.sort( function(a, b) {
+					(app.categories || []).sort( function(a, b) {
 						// return (b.title < a.title) ? 1 : -1;
 						return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 					} );
@@ -1250,11 +1278,9 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		}, 1 );
 	},
 	
+	/** @param {number} epoch */
 	rc_get_short_date_time: function(epoch) {
-		// get short date/time with tz abbrev using moment
-		var tz = this.event.timezone || app.tz;
-		// return moment.tz( epoch * 1000, tz).format("MMM D, YYYY h:mm A z");
-		return moment.tz( epoch * 1000, tz).format("lll z");
+		return formatDateTime(epoch);
 	},
 	
 	rc_click: function() {
@@ -1268,9 +1294,8 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			this.choose_date_time({
 				when: epoch,
 				title: "Set Event Clock",
-				timezone: this.event.timezone || app.tz,
 				
-				callback: function(rc_epoch) {
+				callback: function(/** @type {number} */ rc_epoch) {
 					$('#fe_ee_rc_time').data('epoch', rc_epoch).val( self.rc_get_short_date_time( rc_epoch ) );
 					$('#fe_ee_rc_time').blur();
 				}
@@ -1294,6 +1319,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		}
 	},
 	
+	/** @param {boolean} state */
 	toggle_rc_textfield: function(state) {
 		// set 'disabled' attribute of 'reset cursor' text field, based on checkbox
 		var event = this.event;
@@ -1337,7 +1363,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		var event = this.event;
 		var timing = event.timing;
 		var tmode = $('#fe_ee_timing').val();
-		var dargs = get_date_args( time_now() );
+		var now = moment.tz(Date.now(), event.timezone || config.tz);
 		
 		// clean up timing object, add sane defaults for the new tmode
 		switch (tmode) {
@@ -1354,13 +1380,13 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				if (!timing) timing = event.timing = {};
 				delete timing.years;
 				if (!timing.months) timing.months = [];
-				if (!timing.months.length) timing.months.push( dargs.mon );
+				if (!timing.months.length) timing.months.push( now.month() + 1 );
 				
 				if (!timing.days) timing.days = [];
-				if (!timing.days.length) timing.days.push( dargs.mday );
+				if (!timing.days.length) timing.days.push( now.date() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'weekly':
@@ -1369,10 +1395,10 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.months;
 				delete timing.days;
 				if (!timing.weekdays) timing.weekdays = [];
-				if (!timing.weekdays.length) timing.weekdays.push( dargs.wday );
+				if (!timing.weekdays.length) timing.weekdays.push( now.day() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'monthly':
@@ -1381,10 +1407,10 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.months;
 				delete timing.weekdays;
 				if (!timing.days) timing.days = [];
-				if (!timing.days.length) timing.days.push( dargs.mday );
+				if (!timing.days.length) timing.days.push( now.date() );
 				
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'daily':
@@ -1394,7 +1420,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 				delete timing.weekdays;
 				delete timing.days;
 				if (!timing.hours) timing.hours = [];
-				if (!timing.hours.length) timing.hours.push( dargs.hour );
+				if (!timing.hours.length) timing.hours.push( now.hour() );
 			break;
 			
 			case 'hourly':
@@ -1415,6 +1441,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		$('#d_ee_timing_params').html( this.get_timing_params_html(tmode) );
 	},
 	
+	/** @param {string} tmode */
 	get_timing_params_html: function(tmode) {
 		// get timing param editor html
 		var html = '';
@@ -1429,7 +1456,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		// only show years in custom mode
 		if (tmode == 'custom') {
 			html += '<div class="timing_details_label">Years</div>';
-			var year = (new Date()).getFullYear();
+			var year = moment.tz(Date.now(), event.timezone || config.tz).year();
 			html += '<div class="timing_details_content">' + this.get_timing_checkbox_set( 'year', [year, year+1, year+2, year+3, year+4, year+5, year+6, year+7, year+8, year+9, year+10], timing.years || [], true ) + '</div>';
 		} // years
 		
@@ -1467,7 +1494,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			// show hours
 			var hour_items = [];
 			for (var idx = 0; idx < 24; idx++) {
-				hour_items.push([ idx, _hour_names[idx].toUpperCase() ]);
+				hour_items.push([ idx, formatScheduleTime(idx) ]);
 			}
 			
 			html += '<div class="timing_details_label">Hours</div>';
@@ -1487,7 +1514,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 			html += '</div>';
 			
 			html += '<div class="timing_details_content">';
-				html += this.get_timing_checkbox_set( 'minute', min_items, timing.minutes || [], function(idx) {
+				html += this.get_timing_checkbox_set( 'minute', min_items, timing.minutes || [], function(/** @type {number} */ idx) {
 					var num_str = ':' + ((idx < 10) ? '0' : '') + idx;
 					return([ idx, num_str, (idx % 5 == 0) ? '' : 'plain' ]);
 				} );
@@ -1586,19 +1613,16 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		$('#d_ee_timing_summary').html( summarize_event_timing(timing, event.timezone).replace(/(every\s+minute)/i, '<span style="color:red">$1</span>') );
 	},
 	
-	get_timing_checkbox_set: function(name, items, values, auto_add) {
+	/** @param {string} name @param {(number | TimingOption)[]} entries @param {number[]} values @param {boolean | ((value: number) => TimingOption)} [auto_add] */
+	get_timing_checkbox_set: function(name, entries, values, auto_add) {
 		// render html for set of color label checkboxes for timing category
 		var html = '';
 		
-		// make sure all items are arrays
-		for (var idx = 0, len = items.length; idx < len; idx++) {
-			var item = items[idx];
-			if (!isa_array(item)) items[idx] = [item, item];
-		}
-		
+		/** @type {TimingOption[]} */
+		var items = entries.map(item => Array.isArray(item) ? item : [item, item]);
+
 		// add unknown values to items array
 		if (auto_add) {
-			var is_callback = !!(typeof(auto_add) == 'function');
 			var added = 0;
 			for (var idx = 0, len = values.length; idx < len; idx++) {
 				var value = values[idx];
@@ -1607,7 +1631,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 					if (items[idy][0] == value) { found = true; idy = ley; }
 				} // foreach item
 				if (!found) {
-					items.push( is_callback ? auto_add(value) : [value, value] ); 
+					items.push( typeof auto_add === 'function' ? auto_add(value) : [value, value] );
 					added++; 
 				}
 			} // foreach value
@@ -1725,6 +1749,7 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		$('#d_ee_plugin_params').html( this.get_plugin_params_html() );
 	},
 	
+	/** @param {boolean} [quiet] */
 	get_event_form_json: function(quiet) {
 		// get event elements from form, used for new or edit
 		var event = this.event;
@@ -1879,7 +1904,8 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		return event;
 	},
 	
-	onDataUpdate: function(key, value) {
+	/** @param {string} key */
+	onDataUpdate: function(key) {
 		// recieved data update (websocket), see if sub-page cares about it
 		switch (key) {
 			case 'schedule':
@@ -1893,18 +1919,19 @@ Class.subclass( Page.Base, "Page.Schedule", {
 		}
 	},
 	
+	/** @param {{jobs_changed?: boolean}} data */
 	onStatusUpdate: function(data) {
 		// received status update (websocket)
 		if (data.jobs_changed) this.update_live_job_counts();
 	},
 	
-	onResizeDelay: function(size) {
+	onResizeDelay: function() {
 		// called 250ms after latest window resize
 		// so we can run more expensive redraw operations
 		if (this.args.sub == 'events') this.gosub_events(this.args);
 	},
 	
-	leavesub_edit_event: function(args) {
+	leavesub_edit_event: function() {
 		// special hook fired when leaving edit_event sub-page
 		// try to save edited state of event in mem cache
 		if (this.event_copy) return; // in middle of edit --> copy operation

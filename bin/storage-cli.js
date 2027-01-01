@@ -4,6 +4,7 @@
 // Copyright (c) 2015 Joseph Huckaby
 // Released under the MIT License
 
+const { displayName } = require('../package.json');
 var path = require('path');
 var cp = require('child_process');
 var os = require('os');
@@ -19,14 +20,13 @@ var StandaloneStorage = require('pixl-server-storage/standalone');
 process.chdir( path.dirname( __dirname ) );
 
 // load app's config file
-var config = require('../conf/config.json');
+/** @type {CronicleConfig} */
+var config = require(path.resolve(__dirname, '../conf/config.json'));
 
 // shift commands off beginning of arg array
-var argv = JSON.parse( JSON.stringify(process.argv.slice(2)) );
-var commands = [];
-while (argv.length && !argv[0].match(/^\-/)) {
-	commands.push( argv.shift() );
-}
+var argv = process.argv.slice(2);
+var firstOption = argv.findIndex(arg => arg.startsWith('-'));
+var commands = argv.splice(0, firstOption < 0 ? argv.length : firstOption);
 
 var cmd = commands.shift() || '';
 
@@ -35,8 +35,22 @@ var args = new Args( argv, {
 	debug: false,
 	verbose: false,
 	quiet: false
-} );
-args = args.get(); // simple hash
+} ).get();
+
+// Keyed commands consume one positional operand before the storage engine starts.
+const keyedCommands = new Set([
+	'get', 'fetch', 'view', 'cat', 'put', 'save', 'store', 'edit', 'vi', 'delete',
+	'list_create', 'list_pop', 'list_get', 'list_info', 'list_delete'
+]);
+let recordKey = '';
+if (keyedCommands.has(cmd)) {
+	const operand = commands.shift();
+	if (operand === undefined) {
+		if (!args.quiet) process.stderr.write("Missing storage key for " + cmd + "\n");
+		process.exit(1);
+	}
+	recordKey = operand;
+}
 
 // copy debug flag into config (for standalone)
 config.Storage.debug = args.debug;
@@ -44,24 +58,28 @@ config.Storage.debug = args.debug;
 // disable storage transactions for CLI
 config.Storage.transactions = false;
 
+/** @param {string} msg */
 var print = function(msg) {
 	// print message to console
 	if (!args.quiet) process.stdout.write(msg);
 };
+/** @param {string} msg */
 var verbose = function(msg) {
 	// print only in verbose mode
 	if (args.verbose) print(msg);
 };
+/** @param {string} msg */
 var warn = function(msg) {
 	// print to stderr unless quiet
 	if (!args.quiet) process.stderr.write(msg);
 };
+/** @param {string} msg */
 var verbose_warn = function(msg) {
 	// verbose print to stderr unless quiet
 	if (args.verbose && !args.quiet) process.stderr.write(msg);
 };
 
-if (config.uid && (process.getuid() != 0)) {
+if (config.uid && (process.getuid?.() !== 0)) {
 	print( "ERROR: Must be root to use this script.\n" );
 	process.exit(1);
 }
@@ -72,11 +90,11 @@ if (!cmd.toString().match(/^(export|get|fetch|view|cat|list_get|list_info)$/)) {
 	var pid_file = config.log_dir + '/cronicled.pid';
 	try {
 		var pid = fs.readFileSync(pid_file, { encoding: 'utf8' });
-		is_running = process.kill( pid, 0 );
+		is_running = process.kill( Number(pid), 0 );
 	}
 	catch (err) {;}
 	if (is_running && !args.force) {
-		print( "ERROR: Please stop Cronicle before running this script.\n" );
+		print( "ERROR: Please stop " + displayName + " before running this script.\n" );
 		process.exit(1);
 	}
 }
@@ -87,13 +105,8 @@ var hostname = (process.env['HOSTNAME'] || process.env['HOST'] || os.hostname())
 // find the first external IPv4 address
 var ip = '';
 var ifaces = os.networkInterfaces();
-var addrs = [];
-for (var key in ifaces) {
-	if (ifaces[key] && ifaces[key].length) {
-		Array.from(ifaces[key]).forEach( function(item) { addrs.push(item); } );
-	}
-}
-var addr = Tools.findObject( addrs, { family: 'IPv4', internal: false } );
+var addrs = Object.values(ifaces).flatMap(items => items || []);
+var addr = addrs.find(item => item.family === 'IPv4' && !item.internal);
 if (addr && addr.address && addr.address.match(/^\d+\.\d+\.\d+\.\d+$/)) {
 	ip = addr.address;
 }
@@ -102,18 +115,18 @@ else {
 	process.exit(1);
 }
 
-// util.isArray is DEPRECATED??? Nooooooooode!
-var isArray = Array.isArray || util.isArray;
+var isArray = Array.isArray;
 
 // prevent logging transactions to STDOUT
 config.Storage.log_event_types = {};
 
 // allow APPNAME_key env vars to override config
 var env_regex = new RegExp( "^CRONICLE_(.+)$" );
-for (var env_key in process.env) {
-	if (env_key.match(env_regex)) {
+for (const [env_key, value] of Object.entries(process.env)) {
+	if (value !== undefined && env_key.match(env_regex)) {
 		var env_path = RegExp.$1.trim().replace(/^_+/, '').replace(/_+$/, '').replace(/__/g, '/');
-		var env_value = process.env[env_key].toString();
+		/** @type {string | number | boolean} */
+		var env_value = value;
 		
 		// massage value into various types
 		if (env_value === 'true') env_value = true;
@@ -131,8 +144,9 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 	// storage system is ready to go
 	
 	// become correct user
-	if (config.uid && (process.getuid() == 0)) {
+	if (config.uid && (process.getuid?.() === 0)) {
 		verbose( "Switching to user: " + config.uid + "\n" );
+		if (!process.setuid) throw new Error("Cannot switch user on this platform");
 		process.setuid( config.uid );
 	}
 	
@@ -150,6 +164,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 	// process command
 	verbose("\n");
 	
+	const key = recordKey;
 	switch (cmd) {
 		case 'setup':
 		case 'install':
@@ -157,7 +172,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 			var setup = require('../conf/setup.json');
 			
 			// make sure this is only run once
-			storage.get( 'global/users', function(err) {
+			storage.get( 'global/users', function(...[err]) {
 				if (!err) {
 					print( "Storage has already been set up.  There is no need to run this command again.\n\n" );
 					process.exit(1);
@@ -167,21 +182,23 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 					function(params, callback) {
 						verbose( "Executing: " + JSON.stringify(params) + "\n" );
 						// [ "listCreate", "global/users", { "page_size": 100 } ]
-						var func = params.shift();
-						params.push( callback );
+						const [func, ...values] = params;
+						if (typeof func !== 'string') return callback(new Error('Missing storage setup method'));
 						
 						// massage a few params
-						if (typeof(params[1]) == 'object') {
-							var obj = params[1];
-							if (obj.created) obj.created = Tools.timeNow(true);
-							if (obj.modified) obj.modified = Tools.timeNow(true);
-							if (obj.regexp && (obj.regexp == '_HOSTNAME_')) obj.regexp = '^(' + Tools.escapeRegExp( hostname ) + ')$';
-							if (obj.hostname && (obj.hostname == '_HOSTNAME_')) obj.hostname = hostname;
-							if (obj.ip && (obj.ip == '_IP_')) obj.ip = ip;
+						if (typeof(values[1]) == 'object') {
+							var obj = values[1];
+							if ('created' in obj && obj.created) obj.created = Tools.timeNow(true);
+							if ('modified' in obj && obj.modified) obj.modified = Tools.timeNow(true);
+							if ('regexp' in obj && obj.regexp && (obj.regexp == '_HOSTNAME_')) obj.regexp = '^(' + Tools.escapeRegExp( hostname ) + ')$';
+							if ('hostname' in obj && obj.hostname && (obj.hostname == '_HOSTNAME_')) obj.hostname = hostname;
+							if ('ip' in obj && obj.ip && (obj.ip == '_IP_')) obj.ip = ip;
 						}
 						
 						// call storage directly
-						storage[func].apply( storage, params );
+						const method = /** @type {unknown} */ (Reflect.get(storage, func));
+						if (typeof method !== 'function') return callback(new Error('Unknown storage setup method: ' + func));
+						Reflect.apply(method, storage, [...values, callback]);
 					},
 					function(err) {
 						if (err) throw err;
@@ -190,7 +207,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 						print( "Setup completed successfully!\n" );
 						print( "This server ("+hostname+") has been added as the single primary master server.\n" );
 						print( "An administrator account has been created with username 'admin' and password 'admin'.\n" );
-						print( "You should now be able to start the service by typing: '/opt/cronicle/bin/control.sh start'\n" );
+						print( "You should now be able to start the service by typing: '" + path.join(__dirname, 'control.sh') + " start'\n" );
 						print( "Then, the web interface should be available at: http://"+hostname+":"+config.WebServer.http_port+"/\n" );
 						print( "Please allow for up to 60 seconds for the server to become master.\n\n" );
 						
@@ -216,19 +233,20 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 			}
 			username = username.toLowerCase();
 			
+			const created = Tools.timeNow(true);
+			const salt = Tools.generateUniqueID(64);
 			var user = {
 				username: username,
-				password: password,
+				password: bcrypt.hashSync(password + salt),
 				full_name: "Administrator",
-				email: email
+				email: email,
+				active: 1,
+				created: created,
+				modified: created,
+				salt: salt,
+				privileges: { admin: 1 }
 			};
-			
-			user.active = 1;
-			user.created = user.modified = Tools.timeNow(true);
-			user.salt = Tools.generateUniqueID( 64, user.username );
-			user.password = bcrypt.hashSync( user.password + user.salt );
-			user.privileges = { admin: 1 };
-			
+
 			storage.put( 'users/' + username, user, function(err) {
 				if (err) throw err;
 				print( "\nAdministrator '"+username+"' created successfully.\n" );
@@ -243,11 +261,10 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'view':
 		case 'cat':
 			// get storage key
-			// Usage: ./storage-cli.js get users/jhuckaby
-			var key = commands.shift();
-			storage.get( key, function(err, data) {
+			// Usage: ./storage-cli.js get users/example
+			storage.get( key, function(...[err, data]) {
 				if (err) throw err;
-				if (storage.isBinaryKey(key)) print( data.toString() + "\n" );
+				if (storage.isBinaryKey(key)) print( String(data) + "\n" );
 				else print( ((typeof(data) == 'object') ? JSON.stringify(data, null, "\t") : data) + "\n" );
 				print("\n");
 				
@@ -259,8 +276,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'save':
 		case 'store':
 			// put storage key (read data from STDIN)
-			// Usage: cat USER.json | ./storage-cli.js put users/jhuckaby
-			var key = commands.shift();
+			// Usage: cat USER.json | ./storage-cli.js put users/example
 			var json_raw = '';
 			var rl = require('readline').createInterface({ input: process.stdin });
 			rl.on('line', function(line) { json_raw += line; });
@@ -288,14 +304,14 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		
 		case 'edit':
 		case 'vi':
-			var key = commands.shift();
 			
-			if ((cmd == 'edit') && !process.env.EDITOR) {
+			const editor = cmd === 'vi' ? 'vi' : process.env.EDITOR;
+			if (!editor) {
 				warn( "No EDITOR environment variable is set.\n" );
 				process.exit(1);
 			}
 			
-			storage.get( key, function(err, data) {
+			storage.get( key, function(...[err, data]) {
 				if (err) data = {};
 				print("Spawning editor to edit record: " + key + "\n");
 				
@@ -306,10 +322,10 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 				var old_mod = Math.floor( stats.mtime.getTime() / 1000 );
 				
 				// spawn vi but inherit terminal
-				var child = cp.spawn( (cmd == 'vi') ? 'vi' : process.env.EDITOR, [temp_file], {
+				var child = cp.spawn( editor, [temp_file], {
 					stdio: 'inherit'
 				} );
-				child.on('exit', function (e, code) {
+				child.on('exit', function () {
 					var stats = fs.statSync( temp_file );
 					var new_mod = Math.floor( stats.mtime.getTime() / 1000 );
 					if (new_mod != old_mod) {
@@ -320,7 +336,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 						
 						var data = JSON.parse( json_raw );
 						
-						storage.put( key, data, function(err, data) {
+						storage.put( key, data, function(err) {
 							if (err) throw err;
 							print("Record successfully saved with your changes: "+key+"\n");
 							
@@ -340,9 +356,8 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		
 		case 'delete':
 			// delete storage key
-			// Usage: ./storage-cli.js delete users/jhuckaby
-			var key = commands.shift();
-			storage.delete( key, function(err, data) {
+			// Usage: ./storage-cli.js delete users/example
+			storage.delete( key, function(err) {
 				if (err) throw err;
 				print("Record '"+key+"' deleted successfully.\n");
 				print("\n");
@@ -354,8 +369,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'list_create':
 			// create new list
 			// Usage: ./storage-cli.js list_create key
-			var key = commands.shift();
-			storage.listCreate( key, null, function(err) {
+			storage.listCreate( key, null, function(...[err]) {
 				if (err) throw err;
 				print("List created successfully: " + key + "\n");
 				print("\n");
@@ -367,8 +381,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'list_pop':
 			// pop item off end of list
 			// Usage: ./storage-cli.js list_pop key
-			var key = commands.shift();
-			storage.listPop( key, function(err, item) {
+			storage.listPop( key, function(...[err, item]) {
 				if (err) throw err;
 				print("Item popped off list: " + key + ": " + JSON.stringify(item, null, "\t") + "\n");
 				print("\n");
@@ -380,10 +393,9 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'list_get':
 			// fetch items from list
 			// Usage: ./storage-cli.js list_get key idx len
-			var key = commands.shift();
-			var idx = parseInt( commands.shift() || 0 );
-			var len = parseInt( commands.shift() || 0 );
-			storage.listGet( key, idx, len, function(err, items) {
+			var idx = parseInt( commands.shift() || '0' );
+			var len = parseInt( commands.shift() || '0' );
+			storage.listGet( key, idx, len, function(...[err, items]) {
 				if (err) throw err;
 				print("Got " + items.length + " items.\n");
 				print("Items from list: " + key + ": " + JSON.stringify(items, null, "\t") + "\n");
@@ -396,9 +408,8 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'list_info':
 			// fetch info about list
 			// Usage: ./storage-cli.js list_info key
-			var key = commands.shift();
 			
-			storage.listGetInfo( key, function(err, list) {
+			storage.listGetInfo( key, function(...[err, list]) {
 				if (err) throw err;
 				print("List Header: " + key + ": " + JSON.stringify(list, null, "\t") + "\n\n");
 				var page_idx = list.first_page;
@@ -407,7 +418,7 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 					function() { return page_idx <= list.last_page; },
 					function(callback) {
 						// load each page
-						storage._listLoadPage(key, page_idx++, false, function(err, page) {
+						storage._listLoadPage(key, page_idx++, false, function(...[err, page]) {
 							if (err) return callback(err);
 							print("Page " + Math.floor(page_idx - 1) + ": " + page.items.length + " items\n");
 							callback();
@@ -427,7 +438,6 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 		case 'list_delete':
 			// delete list
 			// Usage: ./storage-cli.js list_delete key
-			var key = commands.shift();
 			storage.listDelete( key, null, function(err) {
 				if (err) throw err;
 				print("List deleted successfully: " + key + "\n");
@@ -469,13 +479,15 @@ var storage = new StandaloneStorage(config.Storage, function(err) {
 	} // switch
 });
 
+/** @param {string | undefined} file */
 function export_data(file) {
 	// export data to file or stdout (except for completed jobs, logs, and sessions)
 	// one record per line: KEY - JSON
+	/** @type {import("stream").Writable} */
 	var stream = file ? fs.createWriteStream(file) : process.stdout;
 	
 	// file header (for humans)
-	var file_header = "# Cronicle Data Export v1.0\n" + 
+	var file_header = "# " + displayName + " Data Export v1.0\n" +
 		"# Hostname: " + hostname + "\n" + 
 		"# Date/Time: " + (new Date()).toString() + "\n" + 
 		"# Format: KEY - JSON\n\n";
@@ -492,7 +504,7 @@ function export_data(file) {
 			var key = 'users/' + username.toString().toLowerCase().replace(/\W+/g, '');
 			verbose_warn( "Exporting user: " + username + "\n" );
 			
-			storage.get( key, function(err, user) {
+			storage.get( key, function(...[err, user]) {
 				if (err) {
 					// user deleted?
 					warn( "\nFailed to fetch user: " + key + ": " + err + "\n\n" );
@@ -506,7 +518,7 @@ function export_data(file) {
 			// ignoring errors here
 			// proceed to the rest of the lists
 			async.eachSeries(
-				[
+				/** @type {const} */ ([
 					'global/users',
 					'global/plugins',
 					'global/categories',
@@ -514,12 +526,12 @@ function export_data(file) {
 					'global/schedule',
 					'global/servers',
 					'global/api_keys'
-				],
+				]),
 				function(list_key, callback) {
 					// first get the list header
 					verbose_warn( "Exporting list: " + list_key + "\n" );
 					
-					storage.get( list_key, function(err, list) {
+					storage.get( list_key, function(...[err, list]) {
 						if (err) return callback( new Error("Failed to fetch list: " + list_key + ": " + err) );
 						
 						stream.write( list_key + ' - ' + JSON.stringify(list) + "\n" );
@@ -536,7 +548,7 @@ function export_data(file) {
 								
 								verbose_warn( "Exporting list page: " + page_key + "\n");
 								
-								storage.get(page_key, function(err, page) {
+								storage.get(page_key, function(...[err, page]) {
 									if (err) return callback( new Error("Failed to fetch list page: " + page_key + ": " + err) );
 									
 									// write page data
@@ -565,10 +577,11 @@ function export_data(file) {
 	); // users listEach
 };
 
+/** @param {string | undefined} file */
 function import_data(file) {
 	// import storage data from specified file or stdin
 	// one record per line: KEY - JSON
-	print( "\nCronicle Data Importer v1.0\n" );
+	print( "\n" + displayName + " Data Importer v1.0\n" );
 	if (file) print( "Importing from file: " + file + "\n" );
 	else print( "Importing from STDIN\n" );
 	print( "\n" );

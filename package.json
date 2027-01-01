@@ -1,30 +1,37 @@
 {
-	"name": "Cronicle",
-	"version": "0.9.149",
+	"name": "cronicle-classic",
+	"displayName": "Cronicle Classic",
+	"version": "0.1.0",
 	"private": true,
 	"description": "A simple, distributed task scheduler and runner with a web based UI.",
-	"author": "Joseph Huckaby <jhuckaby@gmail.com>",
-	"homepage": "https://github.com/jhuckaby/Cronicle",
+	"homepage": "https://github.com/corelevel/cronicle-classic",
 	"license": "MIT",
 	"main": "lib/main.js",
 	"bin": "bin/control.sh",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=26.0.0"
 	},
 	"scripts": {
-		"test": "pixl-unit lib/test.js",
-		"postinstall": "pixl-boot install",
+		"test": "node scripts/unit.js",
+		"test:node": "node scripts/unit.js",
+		"postinstall": "if [ \"$(id -u)\" = 0 ] && [ \"$CRONICLE_BOOTSTRAP_INSTALL\" != 1 ]; then sh bin/register-service.sh; fi",
 		"preuninstall": "pixl-boot uninstall",
-		"boot": "pixl-boot install",
+		"boot": "sh bin/register-service.sh",
 		"unboot": "pixl-boot uninstall",
-		"changelog": "node bin/changelog.js"
+		"changelog": "node bin/changelog.js",
+		"typecheck": "tsc --noEmit && tsc -p tsconfig.browser.json --noEmit",
+		"build": "node scripts/build.js",
+		"pretest:e2e": "npm run build",
+		"test:e2e": "playwright test",
+		"verify": "npm run typecheck && npm test && npm run test:e2e",
+		"test:cluster": "node scripts/cluster.js"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/jhuckaby/Cronicle"
+		"url": "https://github.com/corelevel/cronicle-classic"
 	},
 	"bugs": {
-		"url": "https://github.com/jhuckaby/Cronicle/issues"
+		"url": "https://github.com/corelevel/cronicle-classic/issues"
 	},
 	"keywords": [
 		"cron",
@@ -32,18 +39,16 @@
 		"scheduler"
 	],
 	"overrides": {
-		"nanoid": "3.3.18",
-		"basic-ftp": "6.2.6",
-		"ws": "8.21.0"
+		"basic-ftp": "6.2.6"
 	},
 	"dependencies": {
+		"@mdi/font": "7.4.47",
 		"async": "2.6.4",
 		"bcryptjs": "3.0.3",
 		"chart.js": "2.9.4",
 		"font-awesome": "4.7.0",
 		"jquery": "3.5.0",
 		"jstimezonedetect": "1.0.6",
-		"mdi": "1.9.33",
 		"moment": "2.31.0",
 		"moment-timezone": "0.5.35",
 		"netmask": "2.0.1",
@@ -73,6 +78,10 @@
 		"zxcvbn": "3.5.0"
 	},
 	"devDependencies": {
-		"pixl-unit": "^2.0.1"
+		"@playwright/test": "^1.63.0",
+		"@types/async": "2.4.2",
+		"@types/jquery": "^4.0.1",
+		"@types/node": "^26.6.11",
+		"typescript": "^7.1.2"
 	}
 }

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleDetection": "legacy",
+    "types": ["jquery", "moment-timezone"]
+  },
+  "include": ["htdocs/js/**/*.js", "types/browser.d.ts"],
+  "exclude": ["htdocs/js/common", "htdocs/js/external", "htdocs/js/_combo.js"]
+}

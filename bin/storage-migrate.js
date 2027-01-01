@@ -5,7 +5,7 @@
 // Released under the MIT License
 
 // Instructions:
-// Edit your Cronicle conf/config.json file, and make a copy of the `Storage` element.
+// Edit your Cronicle Classic conf/config.json file, and make a copy of the `Storage` element.
 // Name the copy `NewStorage`, and put all the new settings in there, that you are migrating to.
 
 // Command-Line Usage:
@@ -16,6 +16,7 @@
 
 // After completion, delete `Storage`, and rename `NewStorage` to `Storage`, and you're migrated.
 
+const { displayName } = require('../package.json');
 var Path = require('path');
 var os = require('os');
 var fs = require('fs');
@@ -26,16 +27,28 @@ var args = cli.args;
 cli.global();
 
 var StandaloneStorage = require('pixl-server-storage/standalone');
+var probeStorageWrite = require('../lib/storage-write-probe');
 
 // chdir to the proper server root dir
 process.chdir( Path.dirname( __dirname ) );
 
 // load app's config file
-var config = require('../conf/config.json');
+/** @type {CronicleConfig} */
+var config = require(Path.resolve(__dirname, '../conf/config.json'));
+
+/** @type {Logger} */
+let logger;
+/** @type {StandaloneStorage} */
+let oldStorage;
+/** @type {StandaloneStorage} */
+let newStorage;
 
 var StorageMigrator = {
 	
 	version: "1.0.0",
+	timeStart: 0,
+	queueMax: 0,
+	numRecords: 0,
 	
 	run: function() {
 		// here we go
@@ -43,46 +56,50 @@ var StorageMigrator = {
 		
 		// setup logger
 		var log_file = Path.join( config.log_dir, 'StorageMigration.log' );
-		this.logger = new Logger( log_file, config.log_columns, {
+		logger = new Logger( log_file, config.log_columns, {
 			debugLevel: config.debug_level,
 			sync: true,
-			echo: args.debug,
-			color: args.color
+			echo: Boolean(args.debug),
+			color: Boolean(args.color)
 		} );
 		
 		print("\n");
-		this.logPrint(1, "Cronicle Storage Migration Script v" + this.version + " starting up");
+		this.logPrint(1, displayName + " Storage Migration Script v" + this.version + " starting up");
 		this.logPrint(2, "Starting storage engines");
 		
-		if (!config.Storage) this.fatal("Your Cronicle configuration lacks a 'Storage' property");
-		if (!config.NewStorage) this.fatal("Your Cronicle configuration lacks a 'NewStorage' property.");
+		if (!config.Storage) this.fatal("Your " + displayName + " configuration lacks a 'Storage' property");
+		const newStorageConfig = config.NewStorage;
+		if (!newStorageConfig) {
+			this.fatal("Your " + displayName + " configuration lacks a 'NewStorage' property.");
+			return;
+		}
 		
-		if (config.uid && (process.getuid() != 0)) {
+		if (config.uid && (process.getuid?.() !== 0)) {
 			this.fatal( "Must be root to use the storage migration script." );
 		}
 		
 		// check pid file
 		if (config.pid_file) try {
 			var pid = fs.readFileSync( config.pid_file, 'utf8' );
-			if (pid && process.kill(pid, 0)) this.fatal("Please shut down Cronicle before migrating storage.");
+			if (pid && process.kill(Number(pid), 0)) this.fatal("Please shut down " + displayName + " before migrating storage.");
 		}
 		catch (e) {;}
 		
 		// massage config, override logger
-		config.Storage.logger = self.logger;
+		config.Storage.logger = logger;
 		config.Storage.log_event_types = { all: 1 };
 		
-		config.NewStorage.logger = self.logger;
-		config.NewStorage.log_event_types = { all: 1 };
+		newStorageConfig.logger = logger;
+		newStorageConfig.log_event_types = { all: 1 };
 		
 		// start both standalone storage instances
 		async.series(
 			[
 				function(callback) {
-					self.oldStorage = new StandaloneStorage(config.Storage, callback);
+					oldStorage = new StandaloneStorage(config.Storage, callback);
 				},
 				function(callback) {
-					self.newStorage = new StandaloneStorage(config.NewStorage, callback);
+					newStorage = new StandaloneStorage(newStorageConfig, callback);
 				},
 			],
 			function(err) {
@@ -91,8 +108,9 @@ var StorageMigrator = {
 				self.logPrint(2, "Storage engines are ready to go");
 				
 				// become correct user
-				if (config.uid && (process.getuid() == 0)) {
+				if (config.uid && (process.getuid?.() === 0)) {
 					self.logPrint( 3, "Switching to user: " + config.uid );
+					if (!process.setuid) throw new Error("Cannot switch user on this platform");
 					process.setuid( config.uid );
 				}
 				
@@ -109,18 +127,11 @@ var StorageMigrator = {
 		async.series(
 			[
 				function(callback) {
-					self.oldStorage.get('global/users', callback);
+					oldStorage.get('global/users', (...[err]) => callback(err));
 				},
 				function(callback) {
-					self.newStorage.put('test/test1', { "foo1": "bar1" }, function(err) {
-						if (err) return callback(err);
-						
-						self.newStorage.delete('test/test1', function(err) {
-							if (err) return callback(err);
-							
-							callback();
-						});
-					});
+					if (args.dryrun) return callback();
+					probeStorageWrite(newStorage, callback);
 				},
 			],
 			function(err) {
@@ -164,7 +175,7 @@ var StorageMigrator = {
 		var self = this;
 		this.logPrint(3, "Migrating user records");
 		
-		this.oldStorage.listEach( 'global/users',
+		oldStorage.listEach( 'global/users',
 			function(user, idx, callback) {
 				var username = self.normalizeUsername(user.username);
 				var key = 'users/' + username;
@@ -181,7 +192,7 @@ var StorageMigrator = {
 		var self = this;
 		this.logPrint(3, "Migrating completed events");
 		
-		this.oldStorage.listEach( 'global/schedule',
+		oldStorage.listEach( 'global/schedule',
 			function(event, idx, callback) {
 				var key = 'logs/events/' + event.id;
 				self.copyList( key, { ignore: true } );
@@ -197,9 +208,9 @@ var StorageMigrator = {
 		var self = this;
 		this.logPrint(3, "Migrating completed jobs");
 		
-		var unique_cleanup_lists = {};
+		const unique_cleanup_lists = new Set();
 		
-		this.oldStorage.listEach( 'logs/completed',
+		oldStorage.listEach( 'logs/completed',
 			function(job, idx, callback) {
 				self.copyKey( 'jobs/' + job.id, { ignore: true } );
 				self.copyKey( 'jobs/' + job.id + '/log.txt.gz', { ignore: true } );
@@ -211,11 +222,11 @@ var StorageMigrator = {
 				// get hash of unique exp dates, to grab cleanup lists
 				var dargs = Tools.getDateArgs( key_expires );
 				var cleanup_list_path = '_cleanup/' + dargs.yyyy + '/' + dargs.mm + '/' + dargs.dd;
-				unique_cleanup_lists[ cleanup_list_path ] = true;
+				unique_cleanup_lists.add(cleanup_list_path);
 				
 				dargs = Tools.getDateArgs( log_expires );
 				cleanup_list_path = '_cleanup/' + dargs.yyyy + '/' + dargs.mm + '/' + dargs.dd;
-				unique_cleanup_lists[ cleanup_list_path ] = true;
+				unique_cleanup_lists.add(cleanup_list_path);
 				
 				process.nextTick( callback );
 			},
@@ -223,13 +234,13 @@ var StorageMigrator = {
 				// now queue up list copies for cleanup lists
 				self.logPrint(3, "Migrating cleanup lists");
 				
-				for (var key in unique_cleanup_lists) {
+				for (const key of unique_cleanup_lists) {
 					self.copyList( key, { ignore: true } );
 				}
 				
 				// Note: we are deliberately skipping the cleanup master hash, e.g. _cleanup/expires
 				// This is only needed for records that CHANGE their expiration after the fact,
-				// which never happens with Cronicle.
+				// which never happens with Cronicle Classic.
 				
 				self.waitForQueue();
 			}
@@ -241,14 +252,14 @@ var StorageMigrator = {
 		var self = this;
 		this.logPrint(3, "Waiting for storage queue");
 		
-		this.queueMax = this.newStorage.queue.length();
+		this.queueMax = newStorage.queue.length();
 		this.logDebug(5, "Queue length: " + this.queueMax);
 		
 		if (!args.verbose && !args.debug && !args.dryrun && !args.dots) {
 			cli.progress.start({ max: this.queueMax });
 		}
 		
-		this.newStorage.waitForQueueDrain( this.finish.bind(this) );
+		newStorage.waitForQueueDrain( this.finish.bind(this) );
 	},
 	
 	finish: function() {
@@ -267,10 +278,10 @@ var StorageMigrator = {
 		async.series(
 			[
 				function(callback) {
-					self.oldStorage.shutdown(callback);
+					oldStorage.shutdown(callback);
 				},
 				function(callback) {
-					self.newStorage.shutdown(callback);
+					newStorage.shutdown(callback);
 				},
 			],
 			function(err) {
@@ -281,36 +292,44 @@ var StorageMigrator = {
 		); // series
 	},
 	
+	/** @param {string} username */
 	normalizeUsername: function(username) {
 		// lower-case, strip all non-alpha
 		if (!username) return '';
 		return username.toString().toLowerCase().replace(/\W+/g, '');
 	},
 	
+	/** @param {string} key @param {{ignore?: boolean}} [opts] */
 	copyKey: function(key, opts) {
 		// enqueue key for copy
 		this.logDebug(9, "Enqueuing key for copy: " + key, opts);
 		
-		this.newStorage.enqueue( Tools.mergeHashes({
+		const task = /** @type {const} */ ({
 			action: 'custom',
 			copy_type: 'key',
 			copy_key: key,
-			handler: this.dequeue.bind(this)
-		}, opts || {} ));
+			handler: this.dequeue.bind(this),
+			...opts
+		});
+		newStorage.enqueue(task);
 	},
 	
+	/** @param {string} key @param {{ignore?: boolean}} [opts] */
 	copyList: function(key, opts) {
 		// enqueue list for copy
 		this.logDebug(9, "Enqueuing list for copy: " + key, opts);
 		
-		this.newStorage.enqueue( Tools.mergeHashes({
+		const task = /** @type {const} */ ({
 			action: 'custom',
 			copy_type: 'list',
 			copy_key: key,
-			handler: this.dequeue.bind(this)
-		}, opts || {} ));
+			handler: this.dequeue.bind(this),
+			...opts
+		});
+		newStorage.enqueue(task);
 	},
 	
+	/** @param {{copy_type: "list" | "key", copy_key: string, ignore?: boolean}} task @param {() => void} callback */
 	dequeue: function(task, callback) {
 		// copy list or key
 		var self = this;
@@ -319,10 +338,10 @@ var StorageMigrator = {
 		switch (task.copy_type) {
 			case 'list':
 				// copy whole list
-				this.oldStorage.get(key, function(err, list) {
+				oldStorage.listGetInfo(key, function(...[err, list]) {
 					if (err) {
 						if (task.ignore) return callback();
-						self.fatal("Failed to get list: " + key + ": " + err);
+						return self.fatal("Failed to get list: " + key + ": " + err);
 					}
 					
 					self.copyKey( key ); // list header
@@ -337,12 +356,12 @@ var StorageMigrator = {
 			
 			default:
 				// copy record
-				if (this.newStorage.isBinaryKey(key)) {
+				if (newStorage.isBinaryKey(key)) {
 					// binary record, use streams
-					this.oldStorage.getStream(key, function(err, stream) {
+					oldStorage.getStream(key, function(...[err, stream]) {
 						if (err) {
 							if (task.ignore) return callback();
-							self.fatal("Failed to getStream key: " + key + ": " + err);
+							return self.fatal("Failed to getStream key: " + key + ": " + err);
 						}
 						
 						if (args.dryrun) {
@@ -355,7 +374,7 @@ var StorageMigrator = {
 							return;
 						}
 						
-						self.newStorage.putStream(key, stream, function(err) {
+						newStorage.putStream(key, stream, function(err) {
 							if (err) {
 								if (task.ignore) return callback();
 								self.fatal("Failed to putStream key: " + key + ": " + err);
@@ -366,7 +385,7 @@ var StorageMigrator = {
 							self.numRecords++;
 							
 							if (self.queueMax) {
-								var queueCurrent = self.newStorage.queue.length();
+								var queueCurrent = newStorage.queue.length();
 								cli.progress.update( self.queueMax - queueCurrent );
 							}
 							
@@ -376,7 +395,7 @@ var StorageMigrator = {
 				}
 				else {
 					// standard JSON record
-					this.oldStorage.get(key, function(err, data) {
+					oldStorage.get(key, function(...[err, data]) {
 						if (err) {
 							if (task.ignore) return callback();
 							self.fatal("Failed to get key: " + key + ": " + err);
@@ -388,7 +407,7 @@ var StorageMigrator = {
 							return callback();
 						}
 						
-						self.newStorage.put(key, data, function(err) {
+						newStorage.put(key, data, function(err) {
 							if (err) {
 								if (task.ignore) return callback();
 								self.fatal("Failed to put key: " + key + ": " + err);
@@ -399,7 +418,7 @@ var StorageMigrator = {
 							self.numRecords++;
 							
 							if (self.queueMax) {
-								var queueCurrent = self.newStorage.queue.length();
+								var queueCurrent = newStorage.queue.length();
 								cli.progress.update( self.queueMax - queueCurrent );
 							}
 							
@@ -411,10 +430,12 @@ var StorageMigrator = {
 		} // switch copy_type
 	},
 	
+	/** @param {number} level @param {string} msg @param {unknown} [data] */
 	logDebug: function(level, msg, data) {
-		this.logger.debug( level, msg, data );
+		logger.debug( level, msg, data );
 	},
 	
+	/** @param {number} level @param {string} msg @param {unknown} [data] */
 	logPrint: function(level, msg, data) {
 		// echo message to console and log it
 		switch (level) {
@@ -426,12 +447,13 @@ var StorageMigrator = {
 			default: print( msg + "\n" ); break;
 		}
 		if (data) print( gray( JSON.stringify(data) ) + "\n" );
-		this.logger.debug( level, msg, data );
+		logger.debug( level, msg, data );
 	},
 	
+	/** @param {string} msg */
 	fatal: function(msg) {
 		// log fatal error and die
-		this.logger.error('fatal', msg);
+		logger.error('fatal', msg);
 		die( "\n" + bold.red("ERROR: ") + bold(msg) + "\n\n" );
 	}
 	

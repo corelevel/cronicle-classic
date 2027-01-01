@@ -2,6 +2,7 @@
 
 Class.add( Page.Admin, {
 	
+	/** @param {BrowserRoute} args */
 	gosub_users: function(args) {
 		// show user list
 		app.setWindowTitle( "User List" );
@@ -11,6 +12,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'user/admin_get_users', copy_object(args), this.receive_users.bind(this) );
 	},
 	
+	/** @param {{rows: BrowserUser[]}} resp */
 	receive_users: function(resp) {
 		// receive page of users from server, render it
 		this.lastUsersResp = resp;
@@ -37,18 +39,16 @@ Class.add( Page.Admin, {
 		
 		var cols = ['Username', 'Full Name', 'Email Address', 'Status', 'Type', 'Created', 'Actions'];
 		
-		// html += '<div style="padding:5px 15px 15px 15px;">';
 		html += '<div style="padding:20px 20px 30px 20px">';
 		
 		html += '<div class="subtitle">';
 			html += 'User Accounts';
-			// html += '<div class="subtitle_widget"><span class="link" onMouseUp="$P().refresh_user_list()"><b>Refresh</b></span></div>';
 			html += '<div class="subtitle_widget"><i class="fa fa-search">&nbsp;</i><input type="text" id="fe_ul_search" size="15" placeholder="Find username..." style="border:0px;"/></div>';
 			html += '<div class="clear"></div>';
 		html += '</div>';
 		
 		var self = this;
-		html += this.getPaginatedTable( resp, cols, 'user', function(user, idx) {
+		html += this.getPaginatedTable( resp, cols, 'user', /** @param {BrowserUser} user @param {number} idx */ function(user, idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().edit_user('+idx+')"><b>Edit</b></span>',
 				'<span class="link" onMouseUp="$P().delete_user('+idx+')"><b>Delete</b></span>'
@@ -59,7 +59,7 @@ Class.add( Page.Admin, {
 				'<div class="ellip" style="max-width:'+col_width+'px;"><a href="mailto:'+user.email+'">'+encode_entities(user.email)+'</a></div>',
 				user.active ? '<span class="color_label green"><i class="fa fa-check">&nbsp;</i>Active</span>' : '<span class="color_label red"><i class="fa fa-warning">&nbsp;</i>Suspended</span>',
 				user.privileges.admin ? '<span class="color_label purple"><i class="fa fa-lock">&nbsp;</i>Admin</span>' : '<span class="color_label gray">Standard</span>',
-				'<span title="'+get_nice_date_time(user.created, true)+'">'+get_nice_date(user.created, true)+'</span>',
+				encode_entities(formatDateTime(user.created)),
 				actions.join(' | ')
 			];
 		} );
@@ -76,7 +76,7 @@ Class.add( Page.Admin, {
 		
 		setTimeout( function() {
 			$('#fe_ul_search').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().do_user_search( $('#fe_ul_search').val() );
 				}
@@ -86,6 +86,7 @@ Class.add( Page.Admin, {
 		}, 1 );
 	},
 	
+	/** @param {string} username */
 	do_user_search: function(username) {
 		// see if user exists, edit if so
 		app.api.post( 'user/admin_get_user', { username: username }, 
@@ -98,6 +99,7 @@ Class.add( Page.Admin, {
 		);
 	},
 	
+	/** @param {number} idx */
 	edit_user: function(idx) {
 		// jump to edit sub
 		if (idx > -1) Nav.go( '#Admin?sub=edit_user&username=' + this.users[idx].username );
@@ -107,12 +109,14 @@ Class.add( Page.Admin, {
 		else Nav.go( '#Admin?sub=new_user' );
 	},
 	
+	/** @param {number} idx */
 	delete_user: function(idx) {
 		// delete user from search results
 		this.user = this.users[idx];
 		this.show_delete_account_dialog();
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_new_user: function(args) {
 		// create new user
 		var html = '';
@@ -202,7 +206,7 @@ Class.add( Page.Admin, {
 		});
 	},
 	
-	do_new_user: function(force) {
+	do_new_user: function() {
 		// create new user
 		app.clearError();
 		var user = this.get_user_form_json();
@@ -235,7 +239,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'user/admin_create', user, this.new_user_finish.bind(this) );
 	},
 	
-	new_user_finish: function(resp) {
+	new_user_finish: function() {
 		// new user created successfully
 		app.hideProgress();
 		
@@ -246,12 +250,14 @@ Class.add( Page.Admin, {
 		}, 150 );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_edit_user: function(args) {
 		// edit user subpage
 		this.div.addClass('loading');
 		app.api.post( 'user/admin_get_user', { username: args.username }, this.receive_user.bind(this) );
 	},
 	
+	/** @param {{user: BrowserUser}} resp */
 	receive_user: function(resp) {
 		// edit existing user
 		var html = '';
@@ -302,11 +308,10 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 		
 		setTimeout( function() {
-			$('#fe_eu_username').attr('disabled', true);
+			$('#fe_eu_username').prop('disabled', true);
 			
 			if (app.config.external_users) {
 				app.showMessage('warning', "Users are managed by an external system, so making changes here may have little effect.");
-				// self.div.find('input').prop('disabled', true);
 			}
 		}, 1 );
 	},
@@ -329,7 +334,8 @@ Class.add( Page.Admin, {
 		app.api.post( 'user/admin_update', user, this.save_user_finish.bind(this) );
 	},
 	
-	save_user_finish: function(resp, tx) {
+	/** @param {{user: BrowserUser}} resp */
+	save_user_finish: function(resp) {
 		// new user created successfully
 		app.hideProgress();
 		app.showMessage('success', "The user was saved successfully.");
@@ -365,7 +371,7 @@ Class.add( Page.Admin, {
 		} );
 	},
 	
-	delete_user_finish: function(resp, tx) {
+	delete_user_finish: function() {
 		// finished deleting, immediately log user out
 		var self = this;
 		app.hideProgress();
@@ -430,7 +436,7 @@ Class.add( Page.Admin, {
 		}
 		
 		// user can be limited to certain categories
-		var priv = { id: "cat_limit", title: "Limit to Categories" };
+		priv = { id: "cat_limit", title: "Limit to Categories" };
 		var has_priv = !!user.privileges[ priv.id ];
 		var priv_visible = !user_is_admin;
 		
@@ -443,14 +449,13 @@ Class.add( Page.Admin, {
 		priv_html += '<div class="priv_group_other">';
 		
 		// sort by title ascending
-		var categories = app.categories.sort( function(a, b) {
-			// return (b.title < a.title) ? 1 : -1;
+		var categories = (app.categories || []).sort( function(a, b) {
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
-		for (var idx = 0, len = categories.length; idx < len; idx++) {
+		for (let idx = 0, len = categories.length; idx < len; idx++) {
 			var cat = categories[idx];
-			var priv = { id: 'cat_' + cat.id, title: cat.title };
+			let priv = { id: 'cat_' + cat.id, title: cat.title };
 			var has_priv = !!user.privileges[ priv.id ];
 			var priv_visible = !!user.privileges.cat_limit;
 			
@@ -464,7 +469,7 @@ Class.add( Page.Admin, {
 		priv_html += '</div>';
 		
 		// user can be limited to certain server groups
-		var priv = { id: "grp_limit", title: "Limit to Server Groups" };
+		priv = { id: "grp_limit", title: "Limit to Server Groups" };
 		var has_priv = !!user.privileges[ priv.id ];
 		var priv_visible = !user_is_admin;
 		
@@ -477,14 +482,13 @@ Class.add( Page.Admin, {
 		priv_html += '<div class="priv_group_other">';
 		
 		// sort by title ascending
-		var groups = app.server_groups.sort( function(a, b) {
-			// return (b.title < a.title) ? 1 : -1;
+		var groups = (app.server_groups || []).sort( function(a, b) {
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
-		for (var idx = 0, len = groups.length; idx < len; idx++) {
+		for (let idx = 0, len = groups.length; idx < len; idx++) {
 			var group = groups[idx];
-			var priv = { id: 'grp_' + group.id, title: group.title };
+			let priv = { id: 'grp_' + group.id, title: group.title };
 			var has_priv = !!user.privileges[ priv.id ];
 			var priv_visible = !!user.privileges.grp_limit;
 			
@@ -533,7 +537,7 @@ Class.add( Page.Admin, {
 			full_name: trim($('#fe_eu_fullname').val()),
 			email: trim($('#fe_eu_email').val()),
 			password: $('#fe_eu_password').val(),
-			privileges: {}
+			privileges: /** @type {Record<string, number>} */ ({})
 		};
 		
 		user.privileges.admin = $('#fe_eu_priv_admin').is(':checked') ? 1 : 0;
@@ -549,9 +553,8 @@ Class.add( Page.Admin, {
 			
 			if (user.privileges.cat_limit) {
 				var num_cat_privs = 0;
-				for (var idx = 0, len = app.categories.length; idx < len; idx++) {
-					var cat = app.categories[idx];
-					var priv = { id: 'cat_' + cat.id };
+				for (const cat of app.categories || []) {
+					let priv = { id: 'cat_' + cat.id };
 					if ($('#fe_eu_priv_'+priv.id).is(':checked')) {
 						user.privileges[ priv.id ] = 1;
 						num_cat_privs++;
@@ -566,9 +569,8 @@ Class.add( Page.Admin, {
 			
 			if (user.privileges.grp_limit) {
 				var num_grp_privs = 0;
-				for (var idx = 0, len = app.server_groups.length; idx < len; idx++) {
-					var grp = app.server_groups[idx];
-					var priv = { id: 'grp_' + grp.id };
+				for (const grp of app.server_groups || []) {
+					let priv = { id: 'grp_' + grp.id };
 					if ($('#fe_eu_priv_'+priv.id).is(':checked')) {
 						user.privileges[ priv.id ] = 1;
 						num_grp_privs++;

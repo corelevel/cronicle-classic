@@ -1,17 +1,17 @@
-&larr; *[Return to the main document](https://github.com/jhuckaby/Cronicle/blob/master/README.md)*
+*[Return to the main document](../README.md)*
 
 <hr/>
 
-<!-- toc -->
 - [Development](#development)
 	* [Installing Dev Tools](#installing-dev-tools)
 	* [Manual Installation](#manual-installation)
 	* [Starting in Debug Mode](#starting-in-debug-mode)
-	* [Running Unit Tests](#running-unit-tests)
+	* [Local verification](#local-verification)
+	* [Production distribution](#production-distribution)
 
 # Development
 
-Cronicle runs as a component in the [pixl-server](https://www.npmjs.com/package/pixl-server) framework.  It is highly recommended to read and understand that module and its component system before attempting to develop Cronicle.  The following server components are also used:
+Cronicle Classic runs as a component in the [pixl-server](https://www.npmjs.com/package/pixl-server) framework. It is highly recommended to read and understand that module and its component system before attempting to develop Cronicle Classic. The following server components are also used:
 
 | Module Name | Description | License |
 |-------------|-------------|---------|
@@ -20,7 +20,7 @@ Cronicle runs as a component in the [pixl-server](https://www.npmjs.com/package/
 | [pixl-server-user](https://www.npmjs.com/package/pixl-server-user) | A basic user login system for the pixl-server framework. | MIT |
 | [pixl-server-web](https://www.npmjs.com/package/pixl-server-web) | A web server component for the pixl-server framework. | MIT |
 
-In addition, Cronicle uses the following server-side PixlCore utility modules:
+In addition, Cronicle Classic uses the following server-side PixlCore utility modules:
 
 | Module Name | Description | License |
 |-------------|-------------|---------|
@@ -33,9 +33,8 @@ In addition, Cronicle uses the following server-side PixlCore utility modules:
 | [pixl-perf](https://www.npmjs.com/package/pixl-perf) | A simple, high precision performance tracking system. | MIT |
 | [pixl-request](https://www.npmjs.com/package/pixl-request) | A very simple module for making HTTP requests. | MIT |
 | [pixl-tools](https://www.npmjs.com/package/pixl-tools) | A set of miscellaneous utility functions for Node.js. | MIT |
-| [pixl-unit](https://www.npmjs.com/package/pixl-unit) | A very simple unit test runner for Node.js. | MIT |
 
-For the client-side, the Cronicle web application is built on the [pixl-webapp](https://www.npmjs.com/package/pixl-webapp) HTML5/CSS/JavaScript framework:
+For the client-side, the Cronicle Classic web application is built on the [pixl-webapp](https://www.npmjs.com/package/pixl-webapp) HTML5/CSS/JavaScript framework:
 
 | Module Name | Description | License |
 |-------------|-------------|---------|
@@ -59,11 +58,11 @@ For Mac OS X, download [Apple's Xcode](https://developer.apple.com/xcode/downloa
 
 ## Manual Installation
 
-Here is how you can download the very latest Cronicle dev build and install it manually (may contain bugs!):
+Here is how you can download the very latest Cronicle Classic dev build and install it manually (may contain bugs!):
 
 ```
-git clone https://github.com/jhuckaby/Cronicle.git
-cd Cronicle
+git clone https://github.com/corelevel/cronicle-classic.git
+cd cronicle-classic
 npm install
 node bin/build.js dev
 ```
@@ -92,13 +91,13 @@ htdocs/css/mat*
 
 ## Starting in Debug Mode
 
-To start Cronicle in debug mode, issue the following command:
+To start Cronicle Classic in debug mode, issue the following command:
 
 ```
 ./bin/debug.sh
 ```
 
-This will launch the service without forking a daemon process, and echo the entire debug log contents to the console.  This is great for debugging server-side issues.  Beware of file permissions if you run as a non-root user.  Hit Ctrl-C to shut down the service when in this mode.
+This will launch the service without forking a daemon process, and echo the entire debug log contents to the console. This is great for debugging server-side issues. Beware of file permissions if you run as a non-root user. Hit Ctrl-C to shut down the service when in this mode.
 
 Also, you can force it to become the primary server right away, so there is no delay before you can use the web app:
 
@@ -106,24 +105,38 @@ Also, you can force it to become the primary server right away, so there is no d
 ./bin/debug.sh --master
 ```
 
-Do not use the `--master` switch on multiple servers in a cluster.  For multi-server setups, it is much better to wait for Cronicle to decide who should become primary (~60 seconds after startup).
+Do not use the `--master` switch on multiple servers in a cluster. For multi-server setups, it is much better to wait for Cronicle Classic to decide who should become primary (~60 seconds after startup).
 
-Please note that when starting Cronicle in debug mode, all existing events with [Run All Mode](WebUI.md#run-all-mode) set will instantly be "caught up" to the current time, and not run any previous jobs.  Also, some features are not available in debug mode, namely the "Restart" and "Shut Down" links in the UI.
+Please note that when starting Cronicle Classic in debug mode, all existing events with [Run All Mode](WebUI.md#run-all-mode) set will instantly be "caught up" to the current time, and not run any previous jobs. Also, some features are not available in debug mode, namely the "Restart" and "Shut Down" links in the UI.
 
-## Running Unit Tests
+## Local verification
 
-Cronicle comes with a full unit test suite, which runs via the [pixl-unit](https://www.npmjs.com/package/pixl-unit) module (which should be installed automatically).  To run the unit tests, make sure Cronicle isn't already running, and type this:
+Use Node.js 26 or newer. From a fresh checkout, install the locked dependencies and browser engines as a regular user.
 
-```
-npm test
-```
-
-If any tests fail, please open a [GitHub issue](https://github.com/jhuckaby/Cronicle/issues) and include the full unit test log, which can be found here:
-
-```
-/opt/cronicle/logs/unit.log
+```sh
+npm ci
+npx playwright install chromium firefox webkit
+npm run verify
 ```
 
-<hr/>
+On Linux, use `npx playwright install --with-deps chromium firefox webkit` if system libraries are missing. Installing system packages may require administrator privileges. If WebKit reports a symbol lookup error under `/snap/core20/` in VS Code, run from a regular terminal or try `env -u GIO_MODULE_DIR npm run test:e2e -- --project=webkit`.
 
-&larr; *[Return to the main document](https://github.com/jhuckaby/Cronicle/blob/master/README.md)*
+| Command | What it checks |
+| --- | --- |
+| `npm run typecheck` | TypeScript checks first-party Node and browser JavaScript with `checkJs`, plus the Playwright TypeScript files. It emits no files. |
+| `npm test` or `npm run test:node` | Runs the native unit suite in reference order in a disposable installation. |
+| `npm run build` | Builds and validates the production distribution in `dist/`. |
+| `npm run test:e2e` | Builds a fresh distribution, then runs the browser tests in Chromium, Firefox and WebKit. |
+| `npm run verify` | Runs the type check, unit suite, build and browser tests in order. Stops on failure. |
+
+Use `npm run test:e2e -- --project=firefox` to run a single engine. Substitute `chromium` or `webkit` as needed. Each Playwright worker runs its own temporary copy, initializes the default test administrator and binds to a loopback port. The tests exercise login, logout, protected navigation, plugin validation and the lifecycle of an on-demand event. The bundled Test Plugin runs a one-second job whose result must appear in Completed.
+
+The test commands work while a separate development installation is running. They disable UDP discovery, discard inherited `CRONICLE_` settings and remove temporary installations after the run. Use the npm commands to get this isolation. Playwright writes failure details under `test-results/`.
+
+The type checker uses separate Node and browser configurations. Keep declarations for Pixl globals in `types/` and add JSDoc where more precise types are available. Generated bundles and linked vendor scripts are excluded.
+
+## Production distribution
+
+`npm run build` stages application sources and `defaults/`, runs the distribution builder there and checks the bundled script syntax, HTML references and gzip contents. This preserves the checkout's configuration and development links. Build from clean sample files because the distribution includes their contents and a newly generated secret.
+
+Treat `dist/` as disposable output. Copy the entire directory to a fresh deployment location, preserving relative symlinks. Run `npm ci --omit=dev` there to populate `node_modules/` and resolve the linked assets. Then follow [first-time setup](Setup.md#setup). Keep deployment configuration and live data outside the build output. See the [isolation decision](adr/0001-isolated-verification.md).

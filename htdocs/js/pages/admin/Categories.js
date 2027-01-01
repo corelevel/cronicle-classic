@@ -2,6 +2,7 @@
 
 Class.add( Page.Admin, {
 	
+	/** @param {BrowserRoute} args */
 	gosub_categories: function(args) {
 		// show category list
 		this.div.removeClass('loading');
@@ -33,14 +34,14 @@ Class.add( Page.Admin, {
 		html += '</div>';
 		
 		// sort by title ascending
-		this.categories = app.categories.sort( function(a, b) {
+		this.categories = (app.categories || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
 		
 		// render table
 		var self = this;
-		html += this.getBasicTable( this.categories, cols, 'category', function(cat, idx) {
+		html += this.getBasicTable( this.categories, cols, 'category', /** @param {BrowserCategory} cat @param {number} idx */ function(cat, idx) {
 			var actions = [
 				'<span class="link" onMouseUp="$P().edit_category('+idx+')"><b>Edit</b></span>',
 				'<span class="link" onMouseUp="$P().delete_category('+idx+')"><b>Delete</b></span>'
@@ -49,6 +50,7 @@ Class.add( Page.Admin, {
 			var cat_events = find_objects( app.schedule, { category: cat.id } );
 			var num_events = cat_events.length;
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big"><span class="link" onMouseUp="$P().edit_category('+idx+')">' + self.getNiceCategory(cat, col_width) + '</span></div>',
 				'<div class="ellip" style="max-width:'+col_width+'px;">' + encode_entities(cat.description || '(No description)') + '</div>',
@@ -81,18 +83,21 @@ Class.add( Page.Admin, {
 		this.div.html( html );
 	},
 	
+	/** @param {number} idx */
 	edit_category: function(idx) {
 		// jump to edit sub
 		if (idx > -1) Nav.go( '#Admin?sub=edit_category&id=' + this.categories[idx].id );
 		else Nav.go( '#Admin?sub=new_category' );
 	},
 	
+	/** @param {number} idx */
 	delete_category: function(idx) {
 		// delete key from search results
 		this.category = this.categories[idx];
 		this.show_delete_category_dialog();
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_new_category: function(args) {
 		// create new Category
 		var html = '';
@@ -155,7 +160,7 @@ Class.add( Page.Admin, {
 		Nav.go( 'Admin?sub=categories' );
 	},
 	
-	do_new_category: function(force) {
+	do_new_category: function() {
 		// create new category
 		app.clearError();
 		var category = this.get_category_form_json();
@@ -173,7 +178,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/create_category', category, this.new_category_finish.bind(this) );
 	},
 	
-	new_category_finish: function(resp) {
+	new_category_finish: function() {
 		// new Category created successfully
 		app.hideProgress();
 		
@@ -186,6 +191,7 @@ Class.add( Page.Admin, {
 		}, 150 );
 	},
 	
+	/** @param {BrowserRoute} args */
 	gosub_edit_category: function(args) {
 		// edit existing Category
 		var html = '';
@@ -248,7 +254,7 @@ Class.add( Page.Admin, {
 		app.api.post( 'app/update_category', category, this.save_category_finish.bind(this) );
 	},
 	
-	save_category_finish: function(resp, tx) {
+	save_category_finish: function() {
 		// new category saved successfully
 		var self = this;
 		var category = this.category;
@@ -304,7 +310,7 @@ Class.add( Page.Admin, {
 		} );
 	},
 	
-	delete_category_finish: function(resp, tx) {
+	delete_category_finish: function() {
 		// finished deleting category
 		var self = this;
 		app.hideProgress();
@@ -426,6 +432,7 @@ Class.add( Page.Admin, {
 		return html;
 	},
 	
+	/** @param {string} color */
 	select_color: function(color) {
 		// click on a color swatch
 		this.category.color = (color == 'plain') ? '' : color;

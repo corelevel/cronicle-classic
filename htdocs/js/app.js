@@ -1,5 +1,4 @@
 // Cronicle Web App
-// Author: Joseph Huckaby
 // Copyright (c) 2015 Joseph Huckaby and PixlCore.com
 
 if (!window.app) throw new Error("App Framework is not present.");
@@ -18,6 +17,7 @@ app.extend({
 		schedule_group_by: 'category'
 	},
 	
+	/** @param {{code?: string | number, config: typeof config, master_hostname: string}} resp */
 	receiveConfig: function(resp) {
 		// receive config from server
 		if (resp.code) {
@@ -28,13 +28,11 @@ app.extend({
 		delete resp.code;
 		window.config = resp.config;
 		
-		for (var key in resp) {
-			this[key] = resp[key];
-		}
+		Object.assign(this, resp);
 		
 		// allow visible app name to be changed in config
 		this.name = config.name;
-		$('#d_header_title').html( '<b>' + this.name + '</b>' );
+		$('#d_header_title b, #d_footer_name').text(this.name);
 		
 		// hit the master server directly from now on
 		this.setMasterHostname( resp.master_hostname );
@@ -72,7 +70,7 @@ app.extend({
 		this.server_groups = [];
 		
 		// timezone support
-		this.tz = this.config.tz || jstz.determine().name();
+		this.tz = this.config.use_server_timezone === false ? Intl.DateTimeFormat().resolvedOptions().timeZone : this.config.tz;
 		this.zones = moment.tz.names();
 		
 		// preload a few essential images
@@ -90,7 +88,7 @@ app.extend({
 		}
 		
 		// pop version into footer
-		$('#d_footer_version').html( "Version " + this.version || 0 );
+		$('#d_footer_version').html( "Version " + (this.version || 0) );
 		
 		// some css classing for browser-specific adjustments
 		var ua = navigator.userAgent;
@@ -128,14 +126,13 @@ app.extend({
 		$('#d_header_user_container').html( html );
 	},
 	
+	/** @param {BrowserSession & {code?: number}} resp */
 	doUserLogin: function(resp) {
 		// user login, called from login page, or session recover
 		// overriding this from base.js, so we can pass the session ID to the websocket
 		delete resp.code;
 		
-		for (var key in resp) {
-			this[key] = resp[key];
-		}
+		Object.assign(this, resp);
 		
 		if (this.isCategoryLimited() || this.isGroupLimited()) {
 			this.pruneSchedule();
@@ -163,6 +160,7 @@ app.extend({
 		this.socket.emit( 'authenticate', { token: resp.session_id } );
 	},
 	
+	/** @param {boolean} [bad_cookie] */
 	doUserLogout: function(bad_cookie) {
 		// log user out and redirect to login screen
 		var self = this;
@@ -176,7 +174,7 @@ app.extend({
 		this.api.post( 'user/logout', {
 			session_id: this.getPref('session_id')
 		}, 
-		function(resp, tx) {
+		function(resp) {
 			delete self.user;
 			delete self.username;
 			delete self.user_info;
@@ -240,7 +238,8 @@ app.extend({
 			else if (resp.location) {
 				Debug.trace("External User API requires redirect");
 				app.showProgress(1.0, "Logging in...");
-				setTimeout( function() { window.location = resp.location; }, 250 );
+				const location = resp.location;
+				setTimeout( function() { window.location.href = location; }, 250 );
 			}
 			else app.doError(resp.description || "Unknown login error.");
 		} );
@@ -388,6 +387,7 @@ app.extend({
 		}, 5000 );
 	},
 	
+	/** @param {{active_jobs: Record<string, {category: string, target: string}>, jobs_changed?: boolean}} data */
 	updateActiveJobs: function(data) {
 		// update active jobs
 		var jobs = data.active_jobs;
@@ -460,6 +460,7 @@ app.extend({
 		return( app.user && app.user.privileges && app.user.privileges.grp_limit );
 	},
 	
+	/** @param {string} cat_id */
 	hasCategoryAccess: function(cat_id) {
 		// check if user has access to specific category
 		if (!app.user || !app.user.privileges) return false;
@@ -470,6 +471,7 @@ app.extend({
 		return( !!app.user.privileges[priv_id] );
 	},
 	
+	/** @param {string} grp_id */
 	hasGroupAccess: function(grp_id) {
 		// check if user has access to specific server group
 		if (!app.user || !app.user.privileges) return false;
@@ -483,7 +485,7 @@ app.extend({
 		// make sure grp_id is a hostname from this point on
 		if (find_object(app.server_groups, { id: grp_id })) return false;
 		
-		var groups = app.server_groups.filter( function(group) {
+		var groups = (app.server_groups || []).filter( function(group) {
 			return grp_id.match( group.regexp );
 		} );
 		
@@ -496,6 +498,7 @@ app.extend({
 		return false;
 	},
 	
+	/** @param {string} priv_id */
 	hasPrivilege: function(priv_id) {
 		// check if user has privilege
 		if (!app.user || !app.user.privileges) return false;
@@ -503,6 +506,7 @@ app.extend({
 		return( !!app.user.privileges[priv_id] );
 	},
 	
+	/** @param {{master_hostname?: string}} data */
 	recalculateMaster: function(data) {
 		// Oops, we're connected to a slave!  Master must have been restarted.
 		// If slave knows who is master, switch now, otherwise go into wait loop
@@ -516,6 +520,7 @@ app.extend({
 		}
 	},
 	
+	/** @param {string} hostname */
 	setMasterHostname: function(hostname) {
 		// set new master hostname, update stuff
 		Debug.trace("New Master Hostname: " + hostname);
@@ -535,28 +540,29 @@ app.extend({
 		Debug.trace("API calls now going to: " + this.base_api_url);
 	},
 	
+	/** @param {number} when */
 	setHeaderClock: function(when) {
 		// move the header clock hands to the selected time
 		
 		if (!when) when = time_now();
-		var dargs = get_date_args( when );
+		var clock = moment.tz(when * 1000, this.tz);
 		
 		// hour hand
-		var hour = (((dargs.hour + (dargs.min / 60)) % 12) / 12) * 360;
+		var hour = (((clock.hour() + (clock.minute() / 60)) % 12) / 12) * 360;
 		$('#d_header_clock_hour').css({
 			transform: 'rotateZ('+hour+'deg)',
 			'-webkit-transform': 'rotateZ('+hour+'deg)'
 		});
 		
 		// minute hand
-		var min = ((dargs.min + (dargs.sec / 60)) / 60) * 360;
+		var min = ((clock.minute() + (clock.second() / 60)) / 60) * 360;
 		$('#d_header_clock_minute').css({
 			transform: 'rotateZ('+min+'deg)',
 			'-webkit-transform': 'rotateZ('+min+'deg)'
 		});
 		
 		// second hand
-		var sec = (dargs.sec / 60) * 360;
+		var sec = (clock.second() / 60) * 360;
 		$('#d_header_clock_second').css({
 			transform: 'rotateZ('+sec+'deg)',
 			'-webkit-transform': 'rotateZ('+sec+'deg)'
@@ -570,17 +576,11 @@ app.extend({
 		}
 		
 		// date/time in tab bar
-		// $('#d_tab_time, #d_scroll_time > span').html( get_nice_date_time( when, true, true ) );
 		var num_active = num_keys( app.activeJobs || {} );
 		var nice_active = commify(num_active) + ' ' + pluralize('Job', num_active);
 		if (!num_active) nice_active = "Idle";
 		
-		$('#d_tab_time > span, #d_scroll_time > span').html(
-			// get_nice_date_time( when, true, true ) + ' ' + 
-			get_nice_time(when, true) + ' ' + 
-			moment.tz( when * 1000, app.tz).format("z") + ' - ' + 
-			nice_active
-		);
+		$('#d_tab_time > span, #d_scroll_time > span').text(clock.format(config.date_time_format) + ' ' + clock.zoneAbbr() + ' · ' + nice_active);
 	},
 	
 	updateMasterSwitch: function() {
@@ -654,6 +654,7 @@ app.extend({
 		return '<span class="link password_toggle" onMouseUp="app.toggle_password_field(this)">' + text + '</span>';
 	},
 	
+	/** @param {HTMLElement} span */
 	toggle_password_field: function(span) {
 		// toggle password field visible / masked
 		var $span = $(span);
@@ -670,6 +671,7 @@ app.extend({
 		}
 	},
 	
+	/** @param {string} sel */
 	password_strengthify: function(sel) {
 		// add password strength meter (text field should be wrapped by div)
 		var $field = $(sel);
@@ -689,11 +691,12 @@ app.extend({
 		if (!window.zxcvbn) load_script('js/external/zxcvbn.js');
 	},
 	
+	/** @param {JQuery<HTMLElement>} $field @param {JQuery<HTMLElement>} $cont */
 	update_password_strength: function($field, $cont) {
 		// update password strength indicator after keypress
 		if (window.zxcvbn) {
 			var password = $field.val();
-			var result = zxcvbn( password );
+			var result = window.zxcvbn( password );
 			// Debug.trace("Password score: " + password + ": " + result.score);
 			var $bar = $cont.find('div.psi_bar');
 			$bar.removeClass('str0 str1 str2 str3 str4');
@@ -711,6 +714,7 @@ app.extend({
 		return "The password you entered is <b>insecure</b>, and could be easily compromised by hackers.  Our anaysis indicates that it could be cracked via brute force " + est_length + ". For more details see <a href=\"http://en.wikipedia.org/wiki/Password_strength\" target=\"_blank\">this article</a>.<br/><br/>Do you really want to use this password?";
 	},
 	
+	/** @param {string} id @param {string} label @param {boolean | string} checked */
 	get_color_checkbox_html: function(id, label, checked) {
 		// get html for color label checkbox, with built-in handlers to toggle state
 		if (checked === true) checked = "checked";
@@ -719,6 +723,7 @@ app.extend({
 		return '<span id="'+id+'" class="color_label checkbox ' + checked + '" onMouseUp="app.toggle_color_checkbox(this)"><i class="fa '+(checked.match(/\bchecked\b/) ? 'fa-check-square-o' : 'fa-square-o')+'">&nbsp;</i>'+label+'</span>';
 	},
 	
+	/** @param {HTMLElement} elem */
 	toggle_color_checkbox: function(elem) {
 		// toggle color checkbox state
 		var $elem = $(elem);
@@ -734,17 +739,21 @@ app.extend({
 	
 }); // app
 
+/** @param {number[]} arr @param {boolean} [ranges] */
 function get_pretty_int_list(arr, ranges) {
 	// compose int array to string using commas + spaces, and
 	// the english "and" to group the final two elements.
 	// also detect sequences and collapse those into dashed ranges
 	if (!arr || !arr.length) return '';
 	if (arr.length == 1) return arr[0].toString();
-	arr = deep_copy_object(arr).sort( function(a, b) { return a - b; } );
+	arr = arr.slice().sort( function(a, b) { return a - b; } );
+	/** @type {(number | string)[]} */
+	let labels = arr;
 	
 	// check for ranges and collapse them
 	if (ranges) {
 		var groups = [];
+		/** @type {number[]} */
 		var group = [];
 		for (var idx = 0, len = arr.length; idx < len; idx++) {
 			var elem = arr[idx];
@@ -752,24 +761,43 @@ function get_pretty_int_list(arr, ranges) {
 			else { groups.push(group); group = [elem]; }
 		}
 		if (group.length) groups.push(group);
-		arr = [];
-		for (var idx = 0, len = groups.length; idx < len; idx++) {
-			var group = groups[idx];
-			if (group.length == 1) arr.push( group[0] );
+		labels = [];
+		for (let idx = 0, len = groups.length; idx < len; idx++) {
+			group = groups[idx];
+			if (group.length == 1) labels.push( group[0] );
 			else if (group.length == 2) {
-				arr.push( group[0] );
-				arr.push( group[1] );
+				labels.push( group[0] );
+				labels.push( group[1] );
 			}
 			else {
-				arr.push( group[0] + ' - ' + group[group.length - 1] );
+				labels.push( group[0] + ' - ' + group[group.length - 1] );
 			}
 		}
 	} // ranges
 	
-	if (arr.length == 1) return arr[0].toString();
-	return arr.slice(0, arr.length - 1).join(', ') + ' and ' + arr[ arr.length - 1 ];
+	if (labels.length == 1) return labels[0].toString();
+	return labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1];
 }
 
+/** @param {number} epoch */
+function formatDateTime(epoch, timezone = app.tz, pattern = config.date_time_format) {
+	return moment.tz(epoch * 1000, timezone).format(pattern);
+}
+
+/** @param {number | string} hour @param {number | null} [minute] */
+function formatScheduleTime(hour, minute = null) {
+	// Recurring schedules have no date or UTC offset. Use the configured hour cycle.
+	var tokens = String(config.date_time_format).replace(/\[[^\]]*\]|\\./g, '').replace(/LTS|LT|LLLL|LLL|llll|lll/g, function(token) {
+		return moment.localeData().longDateFormat(/** @type {'LTS'|'LT'|'LLLL'|'LLL'|'llll'|'lll'} */ (token));
+	});
+	var hourToken = (tokens.match(/HH?|hh?|kk?/) || ['HH'])[0];
+	var period = tokens.match(/[aA]/);
+	var pattern = hourToken + (minute === null ? '' : ':mm');
+	if (hourToken[0] === 'h' && period) pattern += ' ' + period[0];
+	return formatDateTime(Number(hour) * 3600 + Number(minute) * 60, 'UTC', pattern);
+}
+
+/** @param {BrowserTiming | false | null | undefined} timing @param {string} [timezone] */
 function summarize_event_timing(timing, timezone) {
 	// summarize event timing into human-readable string
 	if (!timing) return "On demand";
@@ -810,7 +838,7 @@ function summarize_event_timing(timing, timezone) {
 	var hour_str = '';
 	if (timing.hours && timing.hours.length) {
 		hour_str = get_pretty_int_list(timing.hours, true).replace(/(\d+)/g, function(m_all, m_g1) {
-			return _hour_names[ parseInt(m_g1) ];
+			return formatScheduleTime(m_g1);
 		});
 	}
 	
@@ -849,10 +877,7 @@ function summarize_event_timing(timing, timezone) {
 	
 	// compress single hour + single minute
 	if (timing.hours && timing.hours.length == 1 && timing.minutes && timing.minutes.length == 1) {
-		hour_str.match(/^(\d+)(\w+)$/);
-		var hr = RegExp.$1;
-		var ampm = RegExp.$2;
-		var new_str = hr + min_str + ampm;
+		var new_str = formatScheduleTime(timing.hours[0], timing.minutes[0]);
 		
 		if (mday_str || wday_str) groups.push( 'at ' + new_str );
 		else groups.push( 'daily at ' + new_str );
@@ -894,12 +919,13 @@ function summarize_event_timing(timing, timezone) {
 	
 	if (timezone && (timezone != app.tz)) {
 		// get tz abbreviation
-		output += ' (' + moment.tz.zone(timezone).abbr( (new Date()).getTime() ) + ')';
+		output += ' (' + (moment.tz.zone(timezone)?.abbr(Date.now()) || timezone) + ')';
 	}
 	
 	return output;
 };
 
+/** @param {number[]} arr @param {number} [max] */
 function detect_num_interval(arr, max) {
 	// detect interval between array elements, return if found
 	// all elements must have same interval between them
@@ -922,6 +948,7 @@ function detect_num_interval(arr, max) {
 // Crontab Parsing Tools
 // by Joseph Huckaby, (c) 2015, MIT License
 
+/** @type {Record<string, number>} */
 var cron_aliases = {
 	jan: 1,
 	feb: 2,
@@ -946,17 +973,18 @@ var cron_aliases = {
 };
 var cron_alias_re = new RegExp("\\b(" + hash_keys_to_array(cron_aliases).join('|') + ")\\b", "g");
 
+/** @param {BrowserTiming} timing @param {string} raw @param {keyof BrowserTiming} key @param {number} min @param {number} max @param {string} rand_seed */
 function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	// parse one crontab part, e.g. 1,2,3,5,20-25,30-35,59
 	// can contain single number, and/or list and/or ranges and/or these things: */5 or 10-50/5
 	if (raw == '*') { return; } // wildcard
 	if (raw == 'h') {
 		// unique value over accepted range, but locked to random seed
-		// https://github.com/jhuckaby/Cronicle/issues/6
-		raw = min + (parseInt( hex_md5(rand_seed), 16 ) % ((max - min) + 1));
-		raw = '' + raw;
+		// Upstream issue #6
+		raw = String(min + (parseInt( hex_md5(rand_seed), 16 ) % ((max - min) + 1)));
 	}
 	if (!raw.match(/^[\w\-\,\/\*]+$/)) { throw new Error("Invalid crontab format: " + raw); }
+	/** @type {Record<string, number>} */
 	var values = {};
 	var bits = raw.split(/\,/);
 	
@@ -970,21 +998,21 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 			// simple range, e.g. 25-30
 			var start = parseInt( RegExp.$1 );
 			var end = parseInt( RegExp.$2 );
-			for (var idy = start; idy <= end; idy++) { values[idy] = 1; }
+			for (let idy = start; idy <= end; idy++) { values[idy] = 1; }
 		}
 		else if (bit.match(/^\*\/(\d+)$/)) {
 			// simple step interval, e.g. */5
 			var step = parseInt( RegExp.$1 );
-			var start = min;
-			var end = max;
-			for (var idy = start; idy <= end; idy += step) { values[idy] = 1; }
+			let start = min;
+			let end = max;
+			for (let idy = start; idy <= end; idy += step) { values[idy] = 1; }
 		}
 		else if (bit.match(/^(\d+)\-(\d+)\/(\d+)$/)) {
 			// range step inverval, e.g. 1-31/5
 			var start = parseInt( RegExp.$1 );
 			var end = parseInt( RegExp.$2 );
 			var step = parseInt( RegExp.$3 );
-			for (var idy = start; idy <= end; idy += step) { values[idy] = 1; }
+			for (let idy = start; idy <= end; idy += step) { values[idy] = 1; }
 		}
 		else {
 			throw new Error("Invalid crontab format: " + bit + " (" + raw + ")");
@@ -992,10 +1020,12 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	}
 	
 	// min max
+	/** @type {Record<string, number>} */
 	var to_add = {};
+	/** @type {Record<string, number>} */
 	var to_del = {};
-	for (var value in values) {
-		value = parseInt( value );
+	for (const key in values) {
+		let value = parseInt( key );
 		if (value < min) {
 			to_del[value] = 1;
 			to_add[min] = 1;
@@ -1012,19 +1042,17 @@ function parse_crontab_part(timing, raw, key, min, max, rand_seed) {
 	for (var value in to_add) values[value] = 1;
 	
 	// convert to sorted array
-	var list = hash_keys_to_array(values);
-	for (var idx = 0, len = list.length; idx < len; idx++) {
-		list[idx] = parseInt( list[idx] );
-	}
-	list = list.sort( function(a, b) { return a - b; } );
+	var list = Object.keys(values).map(value => parseInt(value)).sort((a, b) => a - b);
 	if (list.length) timing[key] = list;
 };
 
+/** @param {string} raw @param {string} [rand_seed] */
 function parse_crontab(raw, rand_seed) {
 	// parse standard crontab syntax, return timing object
 	// e.g. 1,2,3,5,20-25,30-35,59 23 31 12 * *
 	// optional 6th element == years
 	if (!rand_seed) rand_seed = get_unique_id();
+	/** @type {BrowserTiming} */
 	var timing = {};
 	
 	// resolve all @shortcuts
@@ -1037,7 +1065,7 @@ function parse_crontab(raw, rand_seed) {
 	
 	// expand all month/wday aliases
 	raw = raw.replace(cron_alias_re, function(m_all, m_g1) {
-		return cron_aliases[m_g1];
+		return String(cron_aliases[m_g1]);
 	} );
 	
 	// at this point string should not contain any alpha characters or '@', except for 'h'
@@ -1061,8 +1089,9 @@ function parse_crontab(raw, rand_seed) {
 
 // TAB handling code from http://www.webdeveloper.com/forum/showthread.php?t=32317
 // Hacked to do my bidding - JH 2008-09-15
+/** @param {BrowserTextInput} input @param {number} selectionStart @param {number} selectionEnd */
 function setSelectionRange(input, selectionStart, selectionEnd) {
-  if (input.setSelectionRange) {
+  if ('setSelectionRange' in input) {
     input.focus();
     input.setSelectionRange(selectionStart, selectionEnd);
   }
@@ -1075,11 +1104,12 @@ function setSelectionRange(input, selectionStart, selectionEnd) {
   }
 };
 
+/** @param {BrowserTextInput} input @param {string} replaceString */
 function replaceSelection (input, replaceString) {
 	var oldScroll = input.scrollTop;
-	if (input.setSelectionRange) {
-		var selectionStart = input.selectionStart;
-		var selectionEnd = input.selectionEnd;
+	if ('setSelectionRange' in input) {
+		var selectionStart = input.selectionStart ?? 0;
+		var selectionEnd = input.selectionEnd ?? 0;
 		input.value = input.value.substring(0, selectionStart)+ replaceString + input.value.substring(selectionEnd);
 
 		if (selectionStart != selectionEnd){ 
@@ -1104,6 +1134,7 @@ function replaceSelection (input, replaceString) {
 	input.scrollTop = oldScroll;
 };
 
+/** @param {BrowserTextInput} item @param {KeyboardEvent} e */
 function catchTab(item,e){
 	var c = e.which ? e.which : e.keyCode;
 
@@ -1114,6 +1145,7 @@ function catchTab(item,e){
 	}
 };
 
+/** @param {number} sec @param {boolean} [abbrev] */
 function get_text_from_seconds_round_custom(sec, abbrev) {
 	// convert raw seconds to human-readable relative time
 	// round to nearest instead of floor, but allow one decimal point if under 10 units

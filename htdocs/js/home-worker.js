@@ -1,12 +1,11 @@
 // Cronicle App
-// Author: Joseph Huckaby
 // Copyright (c) 2015 - 2018 Joseph Huckaby and PixlCore.com
 // MIT License
 
 // Worker thread for the Home tab
 // Processes schedule to predict upcoming jobs
 
-var window = {};
+Object.assign(self, { window: {} });
 
 importScripts(
 	'external/moment.min.js',
@@ -101,6 +100,7 @@ onmessage = function(e) {
 	);
 };
 
+/** @param {BrowserTiming} timing @param {moment.Moment} margs */
 function check_event_hour(timing, margs) {
 	// check if event needs to run, up to the hour (do not check minute)
 	if (!timing) return false;

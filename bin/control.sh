@@ -21,12 +21,9 @@
 # add some common paths
 PATH=$PATH:/usr/bin:/bin:/usr/local/bin:/usr/sbin:/sbin:/usr/local/sbin
 #
-# the name of your binary
-NAME="Cronicle Server"
-#
 # home directory
 HOMEDIR="$(dirname "$(cd -- "$(dirname "$0")" && (pwd -P 2>/dev/null || pwd))")"
-cd $HOMEDIR
+cd "$HOMEDIR" || exit 1
 #
 # the path to your binary, including options if necessary
 BINARY="node $HOMEDIR/lib/main.js"
@@ -37,8 +34,30 @@ PIDFILE=$HOMEDIR/logs/cronicled.pid
 # --------------------                              --------------------
 # ||||||||||||||||||||   END CONFIGURATION SECTION  ||||||||||||||||||||
 
+# Registered services and manual control commands use the same runtime account.
+# Keep the installer privileged so upgrades can replace root-owned code.
+if [ -f .cronicle-service-account ] && [ "${1:-}" != upgrade ]; then
+	service_uid=$(id -u cronicle-classic) || exit 1
+	if [ "$service_uid" = 0 ]; then
+		echo "The cronicle-classic service account must be non-root." >&2
+		exit 1
+	fi
+	if [ "$EUID" = 0 ]; then
+		if command -v runuser >/dev/null 2>&1; then
+			exec runuser -u cronicle-classic -- "$HOMEDIR/bin/control.sh" "$@"
+		fi
+		exec sudo -H -u cronicle-classic -- "$HOMEDIR/bin/control.sh" "$@"
+	elif [ "$EUID" != "$service_uid" ]; then
+		echo "Run this command as cronicle-classic or root." >&2
+		exit 1
+	fi
+fi
+
 # Support for nvm and it's bizarre path system
 [ ! -x "$(which node)" ] && [ -s ~/.nvm/nvm.sh ] && \. ~/.nvm/nvm.sh
+
+DISPLAY_NAME=$(node -p "require('./package.json').displayName") || exit 1
+NAME="$DISPLAY_NAME Server"
 
 ERROR=0
 ARGV="$@"
@@ -55,7 +74,7 @@ do
 			# make sure process is actually ours
 			PS=`ps -p $PID -o args= | sed 's/[ \t]*$//'`
 			
-			if [ "$PS" = "$NAME" ] ; then
+			if [ "$PS" = "$NAME" ] || [ "$PS" = "Cronicle Server" ]; then
 				STATUS="$NAME running (pid $PID)"
 				RUNNING=1
 			else
@@ -134,7 +153,8 @@ do
 		exit
 	;;
 	upgrade)
-		node $HOMEDIR/bin/install.js $2 || exit 1
+		shift
+		node "$HOMEDIR/bin/install.js" "$@" || exit 1
 		exit
 	;;
 	migrate)

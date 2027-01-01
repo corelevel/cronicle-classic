@@ -1,0 +1,6 @@
+htdocs/js/pages/JobDetails.class.js(86,34): error TS7006: Parameter 'job' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(187,28): error TS7006: Parameter 'resp' implicitly has an 'any' type.
+htdocs/js/pages/JobDetails.class.js(354,49): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(359,20): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(359,61): error TS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.
+htdocs/js/pages/JobDetails.class.js(1166,33): error TS7006: Parameter 'job' implicitly has an 'any' type.

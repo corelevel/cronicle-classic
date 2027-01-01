@@ -1,0 +1,27 @@
+x-daemon: &daemon
+  image: ${CLUSTER_IMAGE:?missing fixture image}
+  environment:
+    - CLUSTER_SECRET
+  init: true
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3012/api/app/ping').then(r => r.json()).then(data => process.exit(data.code === 0 ? 0 : 1)).catch(() => process.exit(1))"]
+    interval: 1s
+    timeout: 3s
+    retries: 60
+
+services:
+  master:
+    <<: *daemon
+    hostname: master
+    command: ["master"]
+    ports: ["127.0.0.1::3012"]
+    volumes: ["master-data:/opt/cronicle-classic/data"]
+  worker:
+    <<: *daemon
+    hostname: worker
+    command: ["worker"]
+    volumes: ["worker-data:/opt/cronicle-classic/data"]
+
+volumes:
+  master-data:
+  worker-data:

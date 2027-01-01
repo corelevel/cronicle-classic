@@ -1,3 +1,17 @@
+/** @typedef {{id: string, epoch: number}} UpcomingEvent */
+/** @typedef {{id: string, title?: string}} QueuedEvent */
+/**
+ * @typedef {object} DashboardJob
+ * @property {string} id
+ * @property {string} event_title
+ * @property {string} hostname
+ * @property {string} category
+ * @property {string} plugin
+ * @property {number} time_start
+ * @property {number} [progress]
+ * @property {number | boolean} [pending]
+ * @property {string} [log_file]
+ */
 Class.subclass( Page.Base, "Page.Home", {	
 	
 	bar_width: 100,
@@ -41,6 +55,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		this.div.html( html );
 	},
 	
+	/** @param {BrowserRoute & {keywords?: string, target?: string, plugin?: string, category?: string}} args */
 	onActivate: function(args) {
 		// page activation
 		if (!this.requireLogin(args)) return true;
@@ -54,11 +69,11 @@ Class.subclass( Page.Base, "Page.Home", {
 		this.upcoming_offset = 0;
 		
 		// presort some stuff for the filter menus
-		app.categories.sort( function(a, b) {
+		(app.categories || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
-		app.plugins.sort( function(a, b) {
+		(app.plugins || []).sort( function(a, b) {
 			// return (b.title < a.title) ? 1 : -1;
 			return a.title.toLowerCase().localeCompare( b.title.toLowerCase() );
 		} );
@@ -79,7 +94,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		
 		setTimeout( function() {
 			$('#fe_home_keywords').keypress( function(event) {
-				if (event.keyCode == '13') { // enter key
+				if (event.keyCode == 13) { // enter key
 					event.preventDefault();
 					$P().set_search_filters();
 				}
@@ -110,10 +125,10 @@ Class.subclass( Page.Base, "Page.Home", {
 				html += '<div class="info_value">' + commify( active_events.length ) + '</div>';
 				
 				html += '<div class="info_label">TOTAL CATEGORIES</div>';
-				html += '<div class="info_value">' + commify( app.categories.length ) + '</div>';
+				html += '<div class="info_value">' + commify( app.categories?.length || 0 ) + '</div>';
 				
 				html += '<div class="info_label">TOTAL PLUGINS</div>';
-				html += '<div class="info_value">' + commify( app.plugins.length ) + '</div>';
+				html += '<div class="info_value">' + commify( app.plugins?.length || 0 ) + '</div>';
 			html += '</div>';
 			
 			html += '<div style="float:left; width:25%;">';
@@ -178,7 +193,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		// send message to worker to refresh upcoming
 		this.worker_start_time = hires_time_now();
 		this.worker.postMessage({
-			default_tz: app.tz,
+			default_tz: config.tz,
 			schedule: app.schedule,
 			state: app.state,
 			categories: app.categories,
@@ -186,6 +201,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		});
 	},
 	
+	/** @param {number} offset */
 	nav_upcoming: function(offset) {
 		// refresh upcoming events with new offset
 		this.upcoming_offset = offset;
@@ -213,6 +229,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		this.nav_upcoming(0);
 	},
 	
+	/** @param {{data: UpcomingEvent[]}} e */
 	render_upcoming_events: function(e) {
 		// receive data from worker, render table now
 		var self = this;
@@ -267,10 +284,9 @@ Class.subclass( Page.Base, "Page.Home", {
 			offset: this.upcoming_offset,
 			pagination_link: '$P().nav_upcoming',
 			
-			callback: function(stub, idx) {
+			/** @param {UpcomingEvent} stub */
+			callback: function(stub) {
 				var item = find_object( app.schedule, { id: stub.id } ) || {};
-				// var dargs = get_date_args( stub.epoch );
-				var margs = moment.tz(stub.epoch * 1000, item.timezone || app.tz);
 				
 				var actions = [
 					'<a href="#Schedule?sub=edit_event&id='+item.id+'"><b>Edit Event</b></a>'
@@ -290,13 +306,13 @@ Class.subclass( Page.Base, "Page.Home", {
 					group.multiplex = 1;
 				}
 				
+				/** @type {TableRow} */
 				var tds = [
 					'<div class="td_big" style="white-space:nowrap;"><a href="#Schedule?sub=edit_event&id='+item.id+'">' + self.getNiceEvent('<b>' + item.title + '</b>', col_width) + '</a></div>',
 					self.getNiceCategory( cat, col_width ),
 					self.getNicePlugin( plugin, col_width ),
 					self.getNiceGroup( group, item.target, col_width ),
-					// dargs.hour12 + ':' + dargs.mi + ' ' + dargs.ampm.toUpperCase(),
-					margs.format("h:mm A z"),
+					encode_entities(formatDateTime(stub.epoch)),
 					nice_countdown,
 					actions.join(' | ')
 				];
@@ -335,7 +351,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		
 		// render table
 		var self = this;
-		html += this.getBasicTable( this.jobs, cols, 'active job', function(job, idx) {
+		html += this.getBasicTable( this.jobs, cols, 'active job', function(/** @type {DashboardJob} */ job, /** @type {number} */ idx) {
 			var actions = [
 				// '<span class="link" onMouseUp="$P().go_job_details('+idx+')"><b>Details</b></span>',
 				'<span class="link" onMouseUp="$P().abort_job('+idx+')"><b>Abort Job</b></span>'
@@ -344,7 +360,8 @@ Class.subclass( Page.Base, "Page.Home", {
 			var cat = job.category ? find_object( app.categories || [], { id: job.category } ) : { title: 'n/a' };
 			// var group = item.target ? find_object( app.server_groups || [], { id: item.target } ) : null;
 			var plugin = job.plugin ? find_object( app.plugins || [], { id: job.plugin } ) : { title: 'n/a' };
-			var tds = null;
+			/** @type {TableRow} */
+			var tds;
 			
 			if (job.pending && job.log_file) {
 				// job in retry delay
@@ -417,6 +434,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		var col_width = Math.floor( ((size.width * 0.9) + 50) / 6 );
 		var cols = ['Event Name', 'Category', 'Plugin', 'Target', 'Queued Jobs', 'Actions'];
 		
+		/** @type {QueuedEvent[]} */
 		var stubs = [];
 		var sorted_ids = hash_keys_to_array(app.eventQueue).sort( function(a, b) {
 			return (app.eventQueue[a] < app.eventQueue[b]) ? 1 : -1;
@@ -429,7 +447,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		
 		// render table
 		var html = '';
-		html += this.getBasicTable( stubs, cols, 'event', function(stub, idx) {
+		html += this.getBasicTable( stubs, cols, 'event', function(/** @type {QueuedEvent} */ stub, /** @type {number} */ idx) {
 			var queue_count = app.eventQueue[ stub.id ] || 0;
 			var item = find_object( app.schedule, { id: stub.id } ) || {};
 			
@@ -444,6 +462,7 @@ Class.subclass( Page.Base, "Page.Home", {
 				'<span class="link" onMouseUp="$P().flush_event_queue('+idx+')"><b>Flush Queue</b></span>'
 			];
 			
+			/** @type {TableRow} */
 			var tds = [
 				'<div class="td_big" style="white-space:nowrap;"><a href="#Schedule?sub=edit_event&id='+item.id+'">' + self.getNiceEvent('<b>' + item.title + '</b>', col_width) + '</a></div>',
 				self.getNiceCategory( cat, col_width ),
@@ -466,12 +485,14 @@ Class.subclass( Page.Base, "Page.Home", {
 		$('#d_home_queue_container').show();
 	},
 	
+	/** @param {number} idx */
 	go_job_details: function(idx) {
 		// jump to job details page
 		var job = this.jobs[idx];
 		Nav.go( '#JobDetails?id=' + job.id );
 	},
 	
+	/** @param {number} idx */
 	abort_job: function(idx) {
 		// abort job, after confirmation
 		var job = this.jobs[idx];
@@ -487,6 +508,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		} );
 	},
 	
+	/** @param {number} idx */
 	flush_event_queue: function(idx) {
 		// abort job, after confirmation
 		var stub = this.queue_stubs[idx];
@@ -502,12 +524,14 @@ Class.subclass( Page.Base, "Page.Home", {
 		} );
 	},
 	
+	/** @param {DashboardJob} job */
 	getNiceJobElapsedTime: function(job) {
 		// render nice elapsed time display
 		var elapsed = Math.floor( Math.max( 0, app.epoch - job.time_start ) );
 		return get_text_from_seconds( elapsed, true, false );
 	},
 	
+	/** @param {DashboardJob} job */
 	getNiceJobProgressBar: function(job) {
 		// render nice progress bar for job
 		var html = '';
@@ -525,6 +549,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		return html;
 	},
 	
+	/** @param {DashboardJob} job */
 	getNiceJobRemainingTime: function(job) {
 		// get nice job remaining time, using elapsed and progress
 		var elapsed = Math.floor( Math.max( 0, app.epoch - job.time_start ) );
@@ -536,6 +561,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		else return 'n/a';
 	},
 	
+	/** @param {{log_file?: string, when: number}} job */
 	getNiceJobPendingText: function(job) {
 		// get nice display for pending job status
 		var html = '';
@@ -550,6 +576,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		return html;
 	},
 	
+	/** @param {{jobs_changed?: boolean}} data */
 	onStatusUpdate: function(data) {
 		// received status update (websocket), update page if needed
 		if (data.jobs_changed) {
@@ -594,7 +621,8 @@ Class.subclass( Page.Base, "Page.Home", {
 		} // quick update
 	},
 	
-	onDataUpdate: function(key, value) {
+	/** @param {string} key */
+	onDataUpdate: function(key) {
 		// recieved data update (websocket)
 		switch (key) {
 			case 'state':
@@ -611,7 +639,7 @@ Class.subclass( Page.Base, "Page.Home", {
 		}
 	},
 	
-	onResizeDelay: function(size) {
+	onResizeDelay: function() {
 		// called 250ms after latest window resize
 		// so we can run more expensive redraw operations
 		$('#d_home_active_jobs').html( this.get_active_jobs_html() );

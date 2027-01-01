@@ -2,6 +2,7 @@
 
 // Build Cronicle CHANGELOG.md file
 
+const { displayName } = require('../package.json');
 var fs = require('fs');
 var Path = require('path');
 var cp = require('child_process');
@@ -23,7 +24,7 @@ if (!debug && porcelain.length) {
 var tags = cp.execSync('git tag --list --sort=version:refname', { encoding: 'utf8' }).trim().split(/\n/).reverse();
 
 var md = '';
-md += "# Cronicle Changelog\n";
+md += "# " + displayName + " Changelog\n";
 
 var last_tag = tags.pop();
 if (!tags.length) {
@@ -45,11 +46,11 @@ tags.forEach( function(tag, idx) {
 		var lines = chunk.trim().split(/\n/);
 		var line = lines.shift();
 		
-		var matches = line.trim().match(/^(\w+)\s+(\w+)\s+([\d\-]+)\s+(.+)$/);
+		var matches = line?.trim().match(/^(\w+)\s+(\w+)\s+([\d\-]+)\s+(.+)$/);
 		if (!matches) return;
 		if (matches[4].match(/\b(CHANGELOG)\b/)) return;
 		
-		var url = 'https://github.com/jhuckaby/cronicle/commit/' + matches[2];
+		var url = 'https://github.com/corelevel/cronicle-classic/commit/' + matches[2];
 		
 		if (first) {
 			md += `> ` + Tools.formatDate( matches[3] + ' 00:00:00', '[mmmm] [mday], [yyyy]' ) + "\n\n";

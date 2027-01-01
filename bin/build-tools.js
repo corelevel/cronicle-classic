@@ -5,9 +5,11 @@
 // Can also compact & bundle JS/CSS together for distribution.
 // Copyright (c) 2015 Joseph Huckaby, MIT License.
 
+const { displayName } = require('../package.json');
 var path = require('path');
 var fs = require('fs');
 var zlib = require('zlib');
+const { pipeline } = require('node:stream');
 var util = require('util');
 var os = require('os');
 var cp = require('child_process');
@@ -18,6 +20,9 @@ var Tools = require('pixl-tools');
 var mkdirp = Tools.mkdirp;
 var glob = Tools.glob;
 
+/** @typedef {(error?: NodeJS.ErrnoException | null) => void} FileCallback */
+
+/** @param {string} file */
 var fileStatSync = function(file) {
 	// no-throw version of fs.statSync
 	var stats = null;
@@ -26,12 +31,18 @@ var fileStatSync = function(file) {
 	return stats;
 };
 
+/** @param {string} file */
 var fileExistsSync = function(file) {
 	// replacement for fs.existsSync which is being removed
 	return !!fileStatSync(file);
 };
 
-var symlinkFile = exports.symlinkFile = function symlinkFile( old_file, new_file, callback ) {
+/**
+ * @param {string} old_file
+ * @param {string} new_file
+ * @param {FileCallback} callback
+ */
+function symlinkFile( old_file, new_file, callback ) {
 	// create symlink to file
 	// Note: 'new_file' is the object that will be created on the filesystem
 	// 'old_file' should already exist, and is the file being pointed to
@@ -59,9 +70,11 @@ var symlinkFile = exports.symlinkFile = function symlinkFile( old_file, new_file
 	var sym_old = path.relative( path.dirname(sym_new), path.resolve(old_file) );
 	
 	fs.symlink( sym_old, sym_new, callback );
-};
+}
+exports.symlinkFile = symlinkFile;
 
-var copyFile = exports.copyFile = function copyFile( old_file, new_file, callback ) {
+/** @param {string} old_file @param {string} new_file @param {FileCallback} callback */
+function copyFile( old_file, new_file, callback ) {
 	// copy file
 	if (new_file.match(/\/$/)) new_file += path.basename(old_file);
 	console.log( "Copy: " + old_file + " --> " + new_file );
@@ -75,11 +88,16 @@ var copyFile = exports.copyFile = function copyFile( old_file, new_file, callbac
 	
 	var inp = fs.createReadStream(old_file);
 	var outp = fs.createWriteStream(new_file);
-	inp.on('end', callback );
-	inp.pipe( outp );
-};
+	pipeline(inp, outp, callback);
+}
+exports.copyFile = copyFile;
 
-var copyFiles = exports.copyFiles = function copyFiles( src_spec, dest_dir, callback ) {
+/**
+ * @param {string} src_spec
+ * @param {string} dest_dir
+ * @param {FileCallback} callback
+ */
+function copyFiles( src_spec, dest_dir, callback ) {
 	// copy multiple files to destination directory using filesystem globbing
 	dest_dir = dest_dir.replace(/\/$/, '');
 	
@@ -99,9 +117,11 @@ var copyFiles = exports.copyFiles = function copyFiles( src_spec, dest_dir, call
 			callback( err || new Error("No files found matching: " + src_spec) );
 		}
 	} );
-};
+}
+exports.copyFiles = copyFiles;
 
-var compressFile = exports.compressFile = function compressFile( src_file, gz_file, callback ) {
+/** @param {string} src_file @param {string} gz_file @param {FileCallback} callback */
+function compressFile( src_file, gz_file, callback ) {
 	// gzip compress file
 	console.log( "Compress: " + src_file + " --> " + gz_file );
 	
@@ -112,35 +132,51 @@ var compressFile = exports.compressFile = function compressFile( src_file, gz_fi
 	var gzip = zlib.createGzip();
 	var inp = fs.createReadStream( src_file );
 	var outp = fs.createWriteStream( gz_file );
-	inp.on('end', callback );
-	inp.pipe(gzip).pipe(outp);
-};
+	pipeline(inp, gzip, outp, callback);
+}
+exports.compressFile = compressFile;
 
-var copyCompress = exports.copyCompress = function copyCompress( old_file, new_file, callback ) {
+/**
+ * @param {string} old_file
+ * @param {string} new_file
+ * @param {FileCallback} callback
+ */
+function copyCompress( old_file, new_file, callback ) {
 	// copy file and create gzip version as well
 	if (new_file.match(/\/$/)) new_file += path.basename(old_file);
 	
 	copyFile( old_file, new_file, function(err) {
 		if (err) return callback(err);
 		
-		// Make a compressed copy, so node-static will serve it up to browsers
+		// Make a compressed copy, for the web server to serve to browsers
 		compressFile( old_file, new_file + '.gz', callback );
 	} );
-};
+}
+exports.copyCompress = copyCompress;
 
-var symlinkCompress = exports.symlinkCompress = function symlinkCompress( old_file, new_file, callback ) {
+/**
+ * @param {string} old_file
+ * @param {string} new_file
+ * @param {FileCallback} callback
+ */
+function symlinkCompress( old_file, new_file, callback ) {
 	// symlink file and create gzip version as well
 	if (new_file.match(/\/$/)) new_file += path.basename(old_file);
 	
 	symlinkFile( old_file, new_file, function(err) {
 		if (err) return callback(err);
 		
-		// Make a compressed copy, so node-static will serve it up to browsers
+		// Make a compressed copy, for the web server to serve to browsers
 		compressFile( old_file, new_file + '.gz', callback );
 	} );
-};
+}
+exports.symlinkCompress = symlinkCompress;
 
-var deleteFile = exports.deleteFile = function deleteFile( file, callback ) {
+/**
+ * @param {string} file
+ * @param {FileCallback} callback
+ */
+function deleteFile( file, callback ) {
 	// delete file
 	console.log( "Delete: " + file );
 	
@@ -148,9 +184,14 @@ var deleteFile = exports.deleteFile = function deleteFile( file, callback ) {
 		fs.unlink( file, callback );
 	}
 	else callback();
-};
+}
+exports.deleteFile = deleteFile;
 
-var deleteFiles = exports.deleteFiles = function deleteFiles( spec, callback ) {
+/**
+ * @param {string} spec
+ * @param {FileCallback} callback
+ */
+function deleteFiles( spec, callback ) {
 	// delete multiple files using filesystem globbing
 	glob(spec, {}, function (err, files) {
 		// got files
@@ -164,9 +205,15 @@ var deleteFiles = exports.deleteFiles = function deleteFiles( spec, callback ) {
 			callback( err );
 		}
 	} );
-};
+}
+exports.deleteFiles = deleteFiles;
 
-var chmodFiles = exports.chmodFiles = function chmodFiles( mode, spec, callback ) {
+/**
+ * @param {import("node:fs").Mode} mode
+ * @param {string} spec
+ * @param {FileCallback} callback
+ */
+function chmodFiles( mode, spec, callback ) {
 	// chmod multiple files to specified mode using filesystem globbing
 	glob(spec, {}, function (err, files) {
 		// got files
@@ -180,9 +227,16 @@ var chmodFiles = exports.chmodFiles = function chmodFiles( mode, spec, callback 
 			callback( err || new Error("No files found matching: " + spec) );
 		}
 	} );
-};
+}
+exports.chmodFiles = chmodFiles;
 
-var copyDir = exports.copyDir = function copyDir( src_dir, dest_dir, exclusive, callback ) {
+/**
+ * @param {string} src_dir
+ * @param {string} dest_dir
+ * @param {boolean} exclusive
+ * @param {FileCallback} callback
+ */
+function copyDir( src_dir, dest_dir, exclusive, callback ) {
 	// recursively copy dir and contents, optionally with exclusive mode
 	// symlinks are followed, and the target is copied instead
 	var src_spec = src_dir + '/*';
@@ -211,9 +265,22 @@ var copyDir = exports.copyDir = function copyDir( src_dir, dest_dir, exclusive, 
 			callback( err );
 		}
 	} );
-};
+}
+exports.copyDir = copyDir;
 
-var bundleCompress = exports.bundleCompress = function bundleCompress( args, callback ) {
+/**
+ * @typedef {object} BundleOptions
+ * @property {string} html_file
+ * @property {string} dest_bundle
+ * @property {string} dest_bundle_tag
+ * @property {string} match_key
+ * @property {string} [header]
+ * @property {boolean} [uglify]
+ * @property {boolean} [strip_source_maps]
+ * @property {string} [src_html]
+ */
+/** @param {BundleOptions} args @param {FileCallback} callback */
+function bundleCompress( args, callback ) {
 	// compress bundle of files
 	var html_file = args.html_file;
 	var html_dir = path.dirname( html_file );
@@ -227,10 +294,12 @@ var bundleCompress = exports.bundleCompress = function bundleCompress( args, cal
 	
 	if (raw_html.match(regexp)) {
 		var files_raw = RegExp.$1;
+		/** @type {string[]} */
 		var files = [];
 		
 		files_raw.replace( /\b(src|href)\=[\"\']([^\"\']+)[\"\']/ig, function(m_all, m_g1, m_g2) {
 			files.push( path.join(html_dir, m_g2) );
+			return m_all;
 		} );
 		
 		if (files.length) {
@@ -244,8 +313,11 @@ var bundleCompress = exports.bundleCompress = function bundleCompress( args, cal
 			
 			if (args.uglify) {
 				console.log("Running UglifyJS...");
-				var result = UglifyJS.minify( files );
-				if (!result || !result.code) return callback( new Error("Failed to bundle script: Uglify failure") );
+				var sources;
+				try { sources = files.map(file => fs.readFileSync(file, 'utf8')); }
+				catch (err) { return callback(err instanceof Error ? err : new Error(String(err))); }
+				var result = UglifyJS.minify( sources );
+				if (typeof result.code !== 'string') return callback( new Error("Failed to bundle script: Uglify failure") );
 				raw_output += result.code;
 			}
 			else {
@@ -286,9 +358,11 @@ var bundleCompress = exports.bundleCompress = function bundleCompress( args, cal
 	else {
 		callback( new Error("Could not locate match in HTML source: " + args.src_html + ": " + args.match_key) );
 	}
-};
+}
+exports.bundleCompress = bundleCompress;
 
-var generateSecretKey = exports.generateSecretKey = function generateSecretKey( args, callback ) {
+/** @param {{file: string, key: string}} args @param {FileCallback} callback */
+function generateSecretKey( args, callback ) {
 	// generate random secret key for a specified JSON config file
 	// use regular expression to preserve natural file format
 	var file = args.file;
@@ -303,9 +377,12 @@ var generateSecretKey = exports.generateSecretKey = function generateSecretKey( 
 		text = text.replace(regex, '$1' + secret_key + '$3');
 		fs.writeFile( file, text, callback );
 	});
-};
+}
+exports.generateSecretKey = generateSecretKey;
 
-var addToServerStartup = exports.addToServerStartup = function addToServerStartup( args, callback ) {
+/** @param {{src_file: string, dest_dir: string, service_name: string}} args
+ * @param {(error?: Error | null, stdout?: string, stderr?: string) => void} callback */
+function addToServerStartup( args, callback ) {
 	// add service to init.d 
 	// (RedHat and Ubuntu only -- do nothing on OS X)
 	var src_file = args.src_file;
@@ -319,7 +396,7 @@ var addToServerStartup = exports.addToServerStartup = function addToServerStartu
 	// skip on os x, and if init dir is missing
 	if (os.platform() == 'darwin') return callback();
 	if (!fileExistsSync(dest_dir)) return callback( new Error("Cannot locate init.d directory: " + dest_dir) );
-	if (process.getuid() != 0) return callback( new Error("Must be root to add services to server startup system.") );
+	if (process.getuid?.() !== 0) return callback( new Error("Must be root to add services to server startup system.") );
 	
 	// copy file into place
 	copyFile( src_file, dest_file, function(err) {
@@ -333,10 +410,14 @@ var addToServerStartup = exports.addToServerStartup = function addToServerStartu
 			cp.exec( cmd, callback );
 		} );
 	} );
-};
+}
+exports.addToServerStartup = addToServerStartup;
 
-var printMessage = exports.printMessage = function printMessage( args, callback ) {
+/** @param {{lines: string[]}} args @param {FileCallback} callback */
+function printMessage( args, callback ) {
 	// output a message to the console
 	// use process.stdout.write because console.log has been redirected to a file.
-	process.stdout.write( "\n" + args.lines.join("\n") + "\n\n" );
-};
+	const message = args.lines.join("\n").replaceAll("[displayName]", () => displayName);
+	process.stdout.write( "\n" + message + "\n\n", callback );
+}
+exports.printMessage = printMessage;
